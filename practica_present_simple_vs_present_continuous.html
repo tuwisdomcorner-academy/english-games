@@ -1,0 +1,3900 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wisdom Corner Academy — Present Simple vs. Present Continuous</title>
+
+  <!-- Google Fonts: Playfair Display (títulos académicos) + Plus Jakarta Sans (interfaz y lectura) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS — IDENTIDAD WISDOM CORNER ACADEMY
+       ========================================================================= */
+    :root {
+      --parchment: #FAF8F5;
+      --cream: #F3EFE6;
+      --white: #FFFFFF;
+      --ink: #1E293B;
+      --muted: #526074;
+      --navy: #1B365D;
+      --navy-dark: #122644;
+      --navy-light: #2A4E82;
+      --forest: #2D5A4C;
+      --forest-light: #3C7362;
+      --forest-soft: #EBF4F0;
+      --gold: #C59B27;
+      --gold-dark: #8A6914;
+      --gold-light: #E3C565;
+      --gold-soft: #FBF5E6;
+      --border: #E8E2D6;
+      --ok: #1E8449;
+      --ok-soft: #EAF7EE;
+      --ok-border: #A3D9B1;
+      --err: #C0392B;
+      --err-soft: #FDEDEC;
+      --err-border: #F2B8B5;
+      --shadow-card: 0 4px 20px -2px rgba(27, 54, 93, 0.06), 0 1px 4px rgba(27, 54, 93, 0.04);
+      --shadow-soft: 0 2px 10px rgba(27, 54, 93, 0.05);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--parchment);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: var(--gold-soft);
+      color: var(--navy);
+    }
+
+    .container {
+      max-width: 1060px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 1.5rem;
+      }
+    }
+
+    /* =========================================================================
+       2. CABECERA INSTITUCIONAL Y MARCADOR GLOBAL
+       ========================================================================= */
+    .site-header {
+      background: var(--navy);
+      color: var(--white);
+      border-bottom: 3px solid var(--gold);
+      box-shadow: 0 4px 18px rgba(18, 38, 68, 0.22);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .header-inner {
+      padding: 0.9rem 0 0.75rem;
+    }
+
+    .header-top {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    @media (min-width: 820px) {
+      .header-top {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .logo-frame {
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
+      background: rgba(18, 38, 68, 0.85);
+      border: 1px solid rgba(197, 155, 39, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .logo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 8px rgba(197, 155, 39, 0.5));
+    }
+
+    .logo-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+    }
+
+    .logo-fallback.visible {
+      display: flex;
+    }
+
+    .brand-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .academy-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: var(--gold-light);
+    }
+
+    .level-pill {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(197, 155, 39, 0.22);
+      color: var(--gold-light);
+      border: 1px solid rgba(197, 155, 39, 0.5);
+    }
+
+    .brand-title {
+      margin: 0.15rem 0 0;
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--white);
+    }
+
+    @media (min-width: 640px) {
+      .brand-title {
+        font-size: 1.56rem;
+      }
+    }
+
+    .brand-subtitle {
+      margin: 0.2rem 0 0;
+      font-size: 0.81rem;
+      color: #CBD5E1;
+    }
+
+    /* Marcador Global (80 ejercicios) */
+    .scoreboard {
+      background: rgba(18, 38, 68, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-md);
+      padding: 0.65rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      min-width: 265px;
+    }
+
+    .scoreboard-left {
+      flex: 1;
+    }
+
+    .scoreboard-labels {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.76rem;
+      color: #CBD5E1;
+      margin-bottom: 0.4rem;
+    }
+
+    .scoreboard-score {
+      font-weight: 700;
+      color: var(--gold-light);
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), #4ADE80);
+      border-radius: 999px;
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .scoreboard-pct {
+      border-left: 1px solid rgba(255, 255, 255, 0.16);
+      padding-left: 0.8rem;
+      text-align: right;
+    }
+
+    .scoreboard-pct-val {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--white);
+    }
+
+    .scoreboard-pct-lbl {
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #CBD5E1;
+      margin-top: 0.2rem;
+    }
+
+    /* Navegación por 5 Pestañas */
+    .tabs-nav {
+      margin-top: 0.85rem;
+      display: flex;
+      gap: 0.45rem;
+      overflow-x: auto;
+      padding-bottom: 0.25rem;
+      scrollbar-width: thin;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 0.85rem;
+      border-radius: 10px;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+      background: rgba(255, 255, 255, 0.11);
+      color: #E2E8F0;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .tab-btn.active {
+      background: var(--white);
+      color: var(--navy);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+    }
+
+    .tab-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.1rem 0.45rem;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #E2E8F0;
+    }
+
+    .tab-btn.active .tab-badge {
+      background: var(--cream);
+      color: var(--navy);
+    }
+
+    .tab-badge.graded-high {
+      background: rgba(30, 132, 73, 0.3);
+      color: #A7F3D0;
+    }
+
+    .tab-btn.active .tab-badge.graded-high {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .tab-badge.graded-mid {
+      background: rgba(197, 155, 39, 0.32);
+      color: var(--gold-light);
+    }
+
+    .tab-btn.active .tab-badge.graded-mid {
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+    }
+
+    /* =========================================================================
+       3. LAYOUT PRINCIPAL Y TARJETAS
+       ========================================================================= */
+    main {
+      flex: 1;
+      padding: 1.75rem 0 2.5rem;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .stack-lg > * + * { margin-top: 1.5rem; }
+    .stack-md > * + * { margin-top: 1rem; }
+    .stack-sm > * + * { margin-top: 0.65rem; }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 1.35rem;
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 1.7rem;
+      }
+    }
+
+    .card-top-navy { border-top: 4px solid var(--navy); }
+    .card-top-forest { border-top: 4px solid var(--forest); }
+    .card-top-gold { border-top: 4px solid var(--gold); }
+
+    .challenge-card {
+      background: linear-gradient(180deg, #FFFCF5 0%, #FFFFFF 140px);
+      border: 1.5px solid rgba(197, 155, 39, 0.58);
+      border-top: 5px solid var(--gold);
+      box-shadow: 0 8px 26px -4px rgba(197, 155, 39, 0.16), var(--shadow-card);
+    }
+
+    .gold-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #C59B27 0%, #DFB94C 100%);
+      color: var(--white);
+      box-shadow: 0 2px 8px rgba(197, 155, 39, 0.35);
+      margin-bottom: 0.55rem;
+    }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-accent {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 180px;
+      height: 180px;
+      background: var(--gold-soft);
+      border-bottom-left-radius: 100%;
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-dark);
+      background: var(--gold-soft);
+      border: 1px solid rgba(197, 155, 39, 0.42);
+      padding: 0.25rem 0.72rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+
+    h2.section-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    @media (min-width: 640px) {
+      h2.section-title {
+        font-size: 1.82rem;
+      }
+    }
+
+    h3.card-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .lead-text {
+      margin: 0.5rem 0 0;
+      color: var(--muted);
+      font-size: 0.93rem;
+      max-width: 820px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+    }
+
+    @media (min-width: 768px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 768px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    /* =========================================================================
+       4. ESTILOS DE LA GUÍA DE TEORÍA
+       ========================================================================= */
+    .rule-box {
+      background: var(--parchment);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1.05rem;
+      font-size: 0.87rem;
+    }
+
+    .table-card {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .table-header {
+      padding: 1.05rem 1.45rem;
+      background: rgba(243, 239, 230, 0.78);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table.grammar-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.88rem;
+    }
+
+    table.grammar-table th {
+      background: var(--parchment);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1.15rem;
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    table.grammar-table td {
+      padding: 0.9rem 1.15rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    table.grammar-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .pill-mini {
+      display: inline-block;
+      padding: 0.14rem 0.52rem;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .pill-navy { background: rgba(27, 54, 93, 0.1); color: var(--navy); }
+    .pill-forest { background: var(--forest-soft); color: var(--forest); }
+    .pill-gold { background: var(--gold-soft); color: var(--gold-dark); border: 1px solid rgba(197, 155, 39, 0.4); }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.42rem;
+      margin-top: 0.45rem;
+    }
+
+    .chip {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.22rem 0.62rem;
+      border-radius: 8px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      color: var(--navy);
+    }
+
+    .chip.forest {
+      background: var(--forest-soft);
+      border-color: rgba(45, 90, 76, 0.25);
+      color: var(--forest);
+    }
+
+    .stative-pill {
+      display: inline-block;
+      padding: 0.24rem 0.65rem;
+      border-radius: 999px;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .warning-banner {
+      background: rgba(251, 245, 230, 0.86);
+      border: 1px solid rgba(197, 155, 39, 0.5);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+    }
+
+    .mistake-card {
+      background: var(--white);
+      border: 1px solid rgba(197, 155, 39, 0.35);
+      border-radius: var(--radius-md);
+      padding: 0.95rem;
+      box-shadow: var(--shadow-soft);
+      font-size: 0.85rem;
+    }
+
+    .mistake-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--err);
+      margin-bottom: 0.3rem;
+    }
+
+    .strike {
+      text-decoration: line-through;
+      color: #64748B;
+      margin: 0.12rem 0;
+    }
+
+    .correct-line {
+      color: var(--ok);
+      font-weight: 600;
+      margin: 0.12rem 0;
+    }
+
+    /* =========================================================================
+       5. BOTONES
+       ========================================================================= */
+    .btn {
+      appearance: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.68rem 1.2rem;
+      border-radius: var(--radius-md);
+      font-family: var(--font-sans);
+      font-size: 0.87rem;
+      font-weight: 600;
+      transition: background 0.18s ease, transform 0.14s ease, border-color 0.18s ease;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--navy);
+      color: var(--white);
+      box-shadow: 0 3px 10px rgba(27, 54, 93, 0.22);
+    }
+
+    .btn-primary:hover { background: var(--navy-dark); }
+
+    .btn-forest {
+      background: var(--forest);
+      color: var(--white);
+      box-shadow: 0 3px 10px rgba(45, 90, 76, 0.22);
+    }
+
+    .btn-forest:hover { background: var(--forest-light); }
+
+    .btn-secondary {
+      background: var(--parchment);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover { background: var(--cream); }
+
+    .btn-danger {
+      background: var(--err);
+      color: var(--white);
+    }
+
+    .btn-danger:hover { background: #A93226; }
+
+    .btn-link {
+      background: none;
+      border: none;
+      padding: 0.2rem 0.35rem;
+      color: var(--navy);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-link:hover { text-decoration: underline; }
+
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.7rem;
+      padding-top: 0.4rem;
+    }
+
+    /* =========================================================================
+       6. EJERCICIOS — ESTILOS GENERALES E INPUTS
+       ========================================================================= */
+    .section-header-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 640px) {
+      .section-header-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .count-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: var(--parchment);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--navy);
+      align-self: flex-start;
+      flex-shrink: 0;
+    }
+
+    .block-divider {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.9rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .subblock-title {
+      margin: 1.3rem 0 0.7rem;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .subblock-title:first-child {
+      margin-top: 0;
+    }
+
+    .exercise-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--white);
+      padding: 1rem 1.1rem;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .exercise-item.challenge-item {
+      border-color: rgba(197, 155, 39, 0.38);
+      background: rgba(255, 253, 247, 0.75);
+    }
+
+    .exercise-item.is-correct {
+      border-color: var(--ok-border);
+      background: rgba(234, 247, 238, 0.5);
+    }
+
+    .exercise-item.is-wrong {
+      border-color: var(--err-border);
+      background: rgba(253, 237, 236, 0.5);
+    }
+
+    .exercise-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+    }
+
+    .ex-num {
+      width: 29px;
+      height: 29px;
+      border-radius: 8px;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      color: var(--navy);
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .ex-num.gold-num {
+      background: var(--gold-soft);
+      border-color: rgba(197, 155, 39, 0.52);
+      color: var(--gold-dark);
+    }
+
+    .ex-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .sentence-line {
+      font-size: 0.94rem;
+      line-height: 2.25;
+      color: var(--ink);
+    }
+
+    .verb-hint {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--forest);
+      background: var(--forest-soft);
+      padding: 0.12rem 0.45rem;
+      border-radius: 6px;
+      margin-left: 0.15rem;
+      white-space: nowrap;
+    }
+
+    .transform-prompt {
+      font-size: 0.9rem;
+      color: var(--ink);
+      background: var(--parchment);
+      border-left: 3px solid var(--gold);
+      padding: 0.5rem 0.8rem;
+      border-radius: 6px;
+      margin-bottom: 0.6rem;
+    }
+
+    .gap-input {
+      font-family: var(--font-sans);
+      font-size: 0.89rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: rgba(250, 248, 245, 0.92);
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 0.28rem 0.6rem;
+      margin: 0 0.18rem;
+      width: 155px;
+      max-width: 100%;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .gap-input.w-xs { width: 92px; }
+    .gap-input.w-sm { width: 130px; }
+    .gap-input.w-md { width: 170px; }
+    .gap-input.w-lg { width: 220px; }
+    .gap-input.w-full { width: 100%; margin: 0; padding: 0.58rem 0.8rem; }
+
+    .gap-input:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(27, 54, 93, 0.14);
+      background: var(--white);
+    }
+
+    .gap-input.input-ok {
+      border-color: var(--ok);
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .gap-input.input-err {
+      border-color: var(--err);
+      background: var(--err-soft);
+      color: var(--err);
+    }
+
+    /* =========================================================================
+       7. MECÁNICAS INTERACTIVAS: SELECTOR, ERRORES, FLECHAS SVG, WORD TILES, CLOZE
+       ========================================================================= */
+    .classify-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+    }
+
+    @media (min-width: 680px) {
+      .classify-grid.cols-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .classify-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--white);
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.72rem;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .classify-card.is-correct {
+      border-color: var(--ok-border);
+      background: rgba(234, 247, 238, 0.5);
+    }
+
+    .classify-card.is-wrong {
+      border-color: var(--err-border);
+      background: rgba(253, 237, 236, 0.5);
+    }
+
+    .classify-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+    }
+
+    .classify-prompt {
+      font-size: 0.93rem;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .classify-btns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.45rem;
+    }
+
+    .choice-btn {
+      appearance: none;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.5rem 0.45rem;
+      border-radius: 9px;
+      border: 2px solid var(--border);
+      background: var(--parchment);
+      color: var(--navy);
+      transition: all 0.16s ease;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .choice-btn.selected {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--white);
+      box-shadow: 0 2px 8px rgba(27, 54, 93, 0.22);
+    }
+
+    .choice-btn.graded-ok {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: var(--white);
+    }
+
+    .choice-btn.graded-err {
+      background: var(--err);
+      border-color: var(--err);
+      color: var(--white);
+    }
+
+    /* Detecta y Corrige el Error */
+    .error-segments {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.7rem 0.85rem;
+      border-radius: var(--radius-md);
+      background: var(--parchment);
+      border: 1px solid var(--border);
+      margin-bottom: 0.75rem;
+    }
+
+    .err-seg-btn {
+      appearance: none;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 0.91rem;
+      font-weight: 500;
+      padding: 0.34rem 0.65rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      color: var(--ink);
+      transition: all 0.15s ease;
+    }
+
+    .err-seg-btn:hover {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .err-seg-btn.selected {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+      font-weight: 700;
+      box-shadow: 0 0 0 2px rgba(197, 155, 39, 0.28);
+    }
+
+    .err-seg-btn.graded-ok {
+      border-color: var(--ok);
+      background: var(--ok-soft);
+      color: var(--ok);
+      font-weight: 700;
+    }
+
+    .err-seg-btn.graded-err {
+      border-color: var(--err);
+      background: var(--err-soft);
+      color: var(--err);
+      font-weight: 700;
+    }
+
+    .error-fix-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Unir con Flechas SVG */
+    .match-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--parchment);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.55rem 0.85rem;
+    }
+
+    .match-wrap {
+      position: relative;
+      padding: 0.25rem 0;
+    }
+
+    .match-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+      overflow: visible;
+    }
+
+    .match-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.3rem;
+      position: relative;
+      z-index: 20;
+    }
+
+    @media (min-width: 640px) { .match-columns { gap: 3.5rem; } }
+    @media (min-width: 900px) { .match-columns { gap: 5rem; } }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .match-card {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      padding: 0.72rem 0.85rem;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border);
+      background: var(--white);
+      color: var(--ink);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .match-card.right-card { background: rgba(250, 248, 245, 0.78); }
+    .match-card:hover { border-color: var(--gold); }
+    .match-card.selected {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      box-shadow: 0 0 0 3px rgba(197, 155, 39, 0.25);
+    }
+    .match-card.linked {
+      border-color: var(--navy);
+      background: rgba(27, 54, 93, 0.05);
+    }
+    .match-card.graded-ok { border-color: var(--ok); background: var(--ok-soft); }
+    .match-card.graded-err { border-color: var(--err); background: var(--err-soft); }
+
+    .match-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      color: var(--navy);
+      font-size: 0.73rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .match-card.right-card .match-badge { background: var(--white); color: var(--muted); }
+    .match-text { font-size: 0.82rem; line-height: 1.4; font-weight: 500; }
+    @media (min-width: 640px) { .match-text { font-size: 0.89rem; } }
+
+    /* Word Tiles */
+    .build-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .build-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .build-zone {
+      min-height: 48px;
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--radius-md);
+      border: 2px dashed var(--border);
+      background: rgba(250, 248, 245, 0.85);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .build-placeholder {
+      font-size: 0.8rem;
+      color: #94A3B8;
+      font-style: italic;
+      user-select: none;
+    }
+
+    .build-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .word-tile {
+      appearance: none;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 0.4rem 0.75rem;
+      border-radius: 9px;
+      transition: transform 0.14s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .word-tile:hover:not(:disabled) { transform: translateY(-1px); }
+
+    .word-tile.tile-bank {
+      background: var(--white);
+      color: var(--navy);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .word-tile.tile-bank:hover:not(:disabled) {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .word-tile.tile-bank:disabled {
+      background: #F1F5F9;
+      color: #CBD5E1;
+      border-color: #E2E8F0;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .word-tile.tile-placed {
+      background: var(--navy);
+      color: var(--white);
+      border: 1.5px solid var(--navy);
+      box-shadow: 0 2px 6px rgba(27, 54, 93, 0.18);
+    }
+
+    .word-tile.tile-placed:hover { background: var(--navy-light); }
+
+    /* Cloze Test */
+    .cloze-paper {
+      background: rgba(250, 248, 245, 0.92);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem 1.5rem;
+      box-shadow: inset 0 2px 6px rgba(27, 54, 93, 0.04);
+    }
+
+    .cloze-title {
+      margin: 0 0 0.95rem;
+      font-family: var(--font-serif);
+      font-size: 1.28rem;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .cloze-paragraph {
+      margin: 0 0 0.95rem;
+      font-size: 0.95rem;
+      line-height: 2.38;
+      color: var(--ink);
+    }
+
+    .cloze-paragraph:last-child { margin-bottom: 0; }
+
+    .cloze-unit {
+      display: inline-flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.22rem;
+      margin: 0 0.14rem;
+    }
+
+    .cloze-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 21px;
+      height: 21px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: var(--white);
+      font-size: 0.7rem;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+
+    /* =========================================================================
+       8. FEEDBACK, BARRA DE ACCIÓN, RESUMEN, PIE Y MODAL
+       ========================================================================= */
+    .feedback-slot { margin-top: 0.75rem; }
+    .feedback-slot.hidden { display: none; }
+
+    .fb-ok {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ok);
+      background: var(--ok-soft);
+      border: 1px solid var(--ok-border);
+      border-radius: 10px;
+      padding: 0.55rem 0.85rem;
+    }
+
+    .fb-err {
+      font-size: 0.84rem;
+      background: var(--err-soft);
+      border: 1px solid var(--err-border);
+      border-radius: 10px;
+      padding: 0.8rem 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+    }
+
+    .fb-err-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      color: var(--err);
+      font-weight: 600;
+    }
+
+    .fb-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      color: var(--white);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .fb-icon-ok { background: var(--ok); }
+    .fb-icon-err { background: var(--err); }
+
+    .fb-answer {
+      color: var(--ok);
+      font-weight: 700;
+      background: var(--ok-soft);
+      padding: 0.05rem 0.4rem;
+      border-radius: 5px;
+      border: 1px solid var(--ok-border);
+    }
+
+    .fb-gap-list {
+      margin-left: 1.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .fb-gap-pill {
+      font-size: 0.77rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      border: 1px solid transparent;
+    }
+
+    .fb-gap-pill.ok { background: var(--ok-soft); border-color: var(--ok-border); color: var(--ok); }
+    .fb-gap-pill.err { background: rgba(192, 57, 43, 0.1); border-color: var(--err-border); color: var(--err); }
+
+    .fb-tip {
+      margin-left: 1.8rem;
+      color: #991B1B;
+      background: rgba(192, 57, 43, 0.08);
+      border-left: 3px solid var(--err);
+      padding: 0.35rem 0.6rem;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .fb-expl {
+      margin-left: 1.8rem;
+      color: #334155;
+    }
+
+    .fb-expl strong { color: var(--navy); }
+
+    /* Barra de acción y resumen */
+    .action-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .action-bar-top {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    @media (min-width: 640px) {
+      .action-bar-top {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .summary-card {
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.3rem;
+      border: 1px solid var(--border);
+    }
+
+    .summary-card.hidden { display: none; }
+    .summary-card.lvl-high { background: var(--ok-soft); border-color: var(--ok-border); color: var(--ok); }
+    .summary-card.lvl-good { background: var(--forest-soft); border-color: rgba(45, 90, 76, 0.35); color: var(--forest); }
+    .summary-card.lvl-mid { background: var(--gold-soft); border-color: rgba(197, 155, 39, 0.45); color: var(--gold-dark); }
+    .summary-card.lvl-low { background: var(--err-soft); border-color: var(--err-border); color: var(--err); }
+
+    .summary-top {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-bottom: 0.85rem;
+    }
+
+    @media (min-width: 640px) {
+      .summary-top {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .summary-score {
+      font-family: var(--font-serif);
+      font-size: 1.48rem;
+      font-weight: 700;
+      margin-top: 0.15rem;
+    }
+
+    .summary-grade-pill {
+      display: inline-block;
+      margin-left: 0.45rem;
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .summary-msg {
+      margin: 0;
+      font-size: 0.86rem;
+      font-weight: 500;
+      max-width: 440px;
+    }
+
+    .summary-bar-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.78);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .summary-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.7s ease;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 1.15rem 0;
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    @media (min-width: 640px) {
+      .footer-inner { flex-direction: row; }
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .footer-logo-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--navy);
+      border: 1px solid rgba(197, 155, 39, 0.5);
+      padding: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .footer-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .footer-brand-name {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 0.9rem;
+    }
+
+    /* Modal de reinicio */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(18, 38, 68, 0.52);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 20px 45px rgba(18, 38, 68, 0.25);
+      max-width: 420px;
+      width: 100%;
+      padding: 1.5rem;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .modal-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      color: var(--navy);
+    }
+
+    .modal-desc {
+      margin: 0.2rem 0 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.65rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== CABECERA WISDOM CORNER ACADEMY ==================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <!-- Logotipo Oficial + Identidad -->
+        <div class="brand">
+          <div class="logo-frame">
+            <img
+              src="Logo.png"
+              alt="Wisdom Corner Academy"
+              onerror="this.style.display='none'; document.getElementById('header-logo-fallback').classList.add('visible');"
+            />
+            <div id="header-logo-fallback" class="logo-fallback" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 6.5C2 5.4 2.9 4.5 4 4.5h5.5c1.4 0 2.5 1.1 2.5 2.5v12.5c0-1.1-.9-2-2-2H4c-1.1 0-2-.9-2-2V6.5z"/>
+                <path d="M22 6.5c0-1.1-.9-2-2-2h-5.5C13.1 4.5 12 5.6 12 7v12.5c0-1.1.9-2 2-2h6c1.1 0 2-.9 2-2V6.5z"/>
+                <circle cx="12" cy="3" r="1.2" fill="#E3C565" stroke="none"/>
+              </svg>
+              <span style="font-family: var(--font-serif); font-size: 9px; font-weight: 700; letter-spacing: 0.08em; margin-top: 2px;">WCA</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="brand-eyebrow">
+              <span class="academy-tag">Wisdom Corner Academy</span>
+              <span class="level-pill">Nivel A2–B1</span>
+            </div>
+            <h1 class="brand-title">Present Simple vs. Present Continuous</h1>
+            <p class="brand-subtitle">Gramática Inglesa · Nivel A2–B1</p>
+          </div>
+        </div>
+
+        <!-- Marcador Global (80 ejercicios) -->
+        <div class="scoreboard" aria-live="polite">
+          <div class="scoreboard-left">
+            <div class="scoreboard-labels">
+              <span>Puntuación global:</span>
+              <span id="global-score-text" class="scoreboard-score">0 / 80</span>
+            </div>
+            <div class="progress-track">
+              <div id="global-progress-bar" class="progress-fill"></div>
+            </div>
+          </div>
+          <div class="scoreboard-pct">
+            <div id="global-percent" class="scoreboard-pct-val">0%</div>
+            <div class="scoreboard-pct-lbl">Nota</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navegación por 5 Pestañas -->
+      <nav class="tabs-nav" aria-label="Módulos de Present Simple vs. Present Continuous">
+        <button type="button" class="tab-btn active" data-tab="theory">
+          <span>📖</span>
+          <span>Guía de Teoría</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab1">
+          <span>1. Present Simple</span>
+          <span id="badge-tab1" class="tab-badge">0/20</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab2">
+          <span>2. Present Continuous</span>
+          <span id="badge-tab2" class="tab-badge">0/20</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab3">
+          <span>3. Contraste: Simple vs. Continuous</span>
+          <span id="badge-tab3" class="tab-badge">0/20</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab4">
+          <span>★ 4. Mixto + Desafío B1</span>
+          <span id="badge-tab4" class="tab-badge">0/20</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== CONTENIDO PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+
+      <!-- ========================================================== -->
+      <!-- PESTAÑA 0: GUÍA DE TEORÍA VISUAL                           -->
+      <!-- ========================================================== -->
+      <section id="panel-theory" class="tab-panel active stack-lg">
+
+        <!-- Banner Introductorio -->
+        <div class="card hero-card">
+          <div class="hero-accent"></div>
+          <div class="hero-content">
+            <span class="eyebrow-pill">✦ Guía Completa · Nivel A2–B1</span>
+            <h2 class="section-title"><span style="font-style: italic; color: var(--navy);">Present Simple</span> vs. <span style="font-style: italic; color: var(--forest);">Present Continuous</span></h2>
+            <p class="lead-text">
+              Elegir entre <strong>Present Simple</strong> y <strong>Present Continuous</strong> es una de las destrezas más evaluadas en inglés. La clave está en distinguir entre lo <strong>habitual y permanente</strong> (Present Simple) frente a lo que ocurre <strong>ahora mismo o de forma temporal</strong> (Present Continuous).
+            </p>
+          </div>
+        </div>
+
+        <!-- 1. Comparativa visual de usos -->
+        <div class="grid-2">
+          <div class="card card-top-navy stack-sm">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
+              <h3 class="card-title">1. Present Simple</h3>
+              <span class="pill-mini pill-navy">Rutina / Hecho</span>
+            </div>
+            <div class="rule-box">
+              <div>• <strong>Rutinas y hábitos:</strong> <em>Clara <strong>walks</strong> to school every day.</em></div>
+              <div style="margin-top: 0.35rem;">• <strong>Verdades generales y hechos:</strong> <em>Water <strong>boils</strong> at 100°C.</em></div>
+              <div style="margin-top: 0.35rem;">• <strong>Horarios fijos (trenes, clases):</strong> <em>The train <strong>leaves</strong> at 8:15.</em></div>
+              <div style="margin-top: 0.35rem;">• <strong>Estados permanentes:</strong> <em>Sam <strong>lives</strong> in Bristol.</em></div>
+            </div>
+            <div>
+              <span style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--navy);">Time Expressions (Palabras clave)</span>
+              <div class="chip-row">
+                <span class="chip">always</span>
+                <span class="chip">usually</span>
+                <span class="chip">often</span>
+                <span class="chip">sometimes</span>
+                <span class="chip">never</span>
+                <span class="chip">every day</span>
+                <span class="chip">on Mondays</span>
+                <span class="chip">once a week</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card card-top-forest stack-sm">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
+              <h3 class="card-title">2. Present Continuous</h3>
+              <span class="pill-mini pill-forest">Ahora / Temporal</span>
+            </div>
+            <div class="rule-box">
+              <div>• <strong>Ocurriendo ahora mismo:</strong> <em>Listen! Maya <strong>is playing</strong> the piano.</em></div>
+              <div style="margin-top: 0.35rem;">• <strong>Situaciones temporales (esta semana/mes):</strong> <em>Oliver <strong>is staying</strong> with his aunt this week.</em></div>
+              <div style="margin-top: 0.35rem;">• <strong>Planes futuros confirmados:</strong> <em>We <strong>are meeting</strong> Chloe tonight at 7.</em></div>
+            </div>
+            <div>
+              <span style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--forest);">Time Expressions (Palabras clave)</span>
+              <div class="chip-row">
+                <span class="chip forest">now</span>
+                <span class="chip forest">right now</span>
+                <span class="chip forest">at the moment</span>
+                <span class="chip forest">today</span>
+                <span class="chip forest">this week</span>
+                <span class="chip forest">currently</span>
+                <span class="chip forest">Look!</span>
+                <span class="chip forest">Listen!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Tabla Completa de Estructuras -->
+        <div class="card table-card">
+          <div class="table-header">
+            <h3 class="card-title">3. Tabla de Estructuras Completa</h3>
+            <span class="pill-mini pill-gold">Fíjate en los auxiliares: do/does vs. am/is/are</span>
+          </div>
+          <div class="table-wrap">
+            <table class="grammar-table">
+              <thead>
+                <tr>
+                  <th>Forma</th>
+                  <th style="color: var(--navy);">Present Simple</th>
+                  <th style="color: var(--forest);">Present Continuous</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-weight: 700; color: var(--ok); white-space: nowrap;">Afirmativa (+)</td>
+                  <td>
+                    I/You/We/They + <strong>verbo base</strong> · He/She/It + <strong>verbo-s/-es/-ies</strong><br />
+                    <em style="color: var(--muted);">Ben <strong>works</strong> at a studio. / They <strong>study</strong> art.</em>
+                  </td>
+                  <td>
+                    Sujeto + <strong>am / is / are + verbo-ing</strong><br />
+                    <em style="color: var(--muted);">Ben <strong>is working</strong> right now. / They <strong>are studying</strong>.</em>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 700; color: var(--err); white-space: nowrap;">Negativa (−)</td>
+                  <td>
+                    Sujeto + <strong>don't / doesn't + verbo base</strong><br />
+                    <em style="color: var(--muted);">Lucas <strong>doesn't drink</strong> tea. / We <strong>don't drive</strong>.</em>
+                  </td>
+                  <td>
+                    Sujeto + <strong>'m not / isn't / aren't + verbo-ing</strong><br />
+                    <em style="color: var(--muted);">Lucas <strong>isn't drinking</strong> tea now. / We <strong>aren't driving</strong>.</em>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 700; color: var(--navy); white-space: nowrap;">Interrogativa (?)</td>
+                  <td>
+                    <strong>Do / Does</strong> + sujeto + verbo base?<br />
+                    <em style="color: var(--muted);"><strong>Does</strong> Sophie <strong>play</strong> tennis? / What <strong>do</strong> you <strong>read</strong>?</em>
+                  </td>
+                  <td>
+                    <strong>Am / Is / Are</strong> + sujeto + verbo-ing?<br />
+                    <em style="color: var(--muted);"><strong>Is</strong> Sophie <strong>playing</strong> now? / What <strong>are</strong> you <strong>reading</strong>?</em>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 700; color: var(--gold-dark); white-space: nowrap;">Respuestas cortas</td>
+                  <td>
+                    <em>Yes, I <strong>do</strong>. / No, I <strong>don't</strong>.</em><br />
+                    <em>Yes, she <strong>does</strong>. / No, he <strong>doesn't</strong>.</em>
+                  </td>
+                  <td>
+                    <em>Yes, I <strong>am</strong>. / No, I<strong>'m not</strong>.</em><br />
+                    <em>Yes, she <strong>is</strong>. / No, they <strong>aren't</strong>.</em>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3. Reglas Ortográficas -->
+        <div class="grid-2">
+          <div class="card card-top-navy stack-sm">
+            <h3 class="card-title">4. Ortografía: 3.ª persona (-s / -es / -ies)</h3>
+            <div class="rule-box">
+              <div><strong>• Regla general (+ -s):</strong> work → <strong>works</strong> · play → <strong>plays</strong></div>
+              <div style="margin-top: 0.35rem;"><strong>• -ch, -sh, -s, -x, -o (+ -es):</strong> watch → <strong>watches</strong> · go → <strong>goes</strong> · wash → <strong>washes</strong></div>
+              <div style="margin-top: 0.35rem;"><strong>• Consonante + -y (-ies):</strong> study → <strong>studies</strong> · fly → <strong>flies</strong></div>
+              <div style="margin-top: 0.35rem;"><strong>• Irregular:</strong> have → <strong>has</strong></div>
+            </div>
+          </div>
+
+          <div class="card card-top-forest stack-sm">
+            <h3 class="card-title">5. Ortografía: Gerundio (-ing)</h3>
+            <div class="rule-box">
+              <div><strong>• Quitar «-e» muda:</strong> make → <strong>making</strong> · write → <strong>writing</strong></div>
+              <div style="margin-top: 0.35rem;"><strong>• CVC (dobla consonante):</strong> run → <strong>running</strong> · swim → <strong>swimming</strong> · sit → <strong>sitting</strong></div>
+              <div style="margin-top: 0.35rem;"><strong>• Terminados en «-ie» → «-ying»:</strong> lie → <strong>lying</strong> · die → <strong>dying</strong></div>
+              <div style="margin-top: 0.35rem;"><strong>• Conservar «-y»:</strong> study → <strong>studying</strong> · play → <strong>playing</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Stative Verbs + Cambios de Significado -->
+        <div class="card card-top-gold stack-sm" style="background: linear-gradient(155deg, #FFFFFF 55%, #FBF5E6 100%);">
+          <h3 class="card-title">6. Stative Verbs (Verbos de estado) — ¡Clave en B1!</h3>
+          <p style="margin: 0; font-size: 0.89rem; color: var(--muted);">
+            Describen estados mentales, sentimientos o posesión, NO acciones en movimiento. Normalmente <strong>NO van en Present Continuous</strong> (aunque ocurran ahora mismo):
+          </p>
+          <div class="chip-row">
+            <span class="stative-pill">know</span>
+            <span class="stative-pill">like</span>
+            <span class="stative-pill">love</span>
+            <span class="stative-pill">hate</span>
+            <span class="stative-pill">want</span>
+            <span class="stative-pill">need</span>
+            <span class="stative-pill">understand</span>
+            <span class="stative-pill">believe</span>
+            <span class="stative-pill">remember</span>
+            <span class="stative-pill">seem</span>
+            <span class="stative-pill">belong</span>
+          </div>
+          <div class="grid-2" style="margin-top: 0.45rem;">
+            <div class="rule-box" style="background: var(--white);">
+              <strong style="color: var(--navy);">Cambio de sentido: THINK</strong><br />
+              • <em>Opinar (estático):</em> I <strong>think</strong> this film is great.<br />
+              • <em>Considerar / planear ahora (activo):</em> I <strong>am thinking</strong> about buying a bike.
+            </div>
+            <div class="rule-box" style="background: var(--white);">
+              <strong style="color: var(--forest);">Cambio de sentido: HAVE</strong><br />
+              • <em>Poseer (estático):</em> Hannah <strong>has</strong> two brothers.<br />
+              • <em>Desayunar / pasarlo bien (activo):</em> Hannah <strong>is having</strong> breakfast right now.
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Trampas Típicas de Examen -->
+        <div class="warning-banner stack-md">
+          <h3 class="card-title" style="display: flex; align-items: center; gap: 0.45rem;">
+            <span>⚠️</span> Trampas Típicas de Examen
+          </h3>
+          <div class="grid-3">
+            <div class="mistake-card">
+              <div class="mistake-label">Trampa 1: Olvidar «am / is / are»</div>
+              <p class="strike">They watching a film now. ❌</p>
+              <p class="correct-line">They <u>are watching</u> a film now. ✅</p>
+            </div>
+            <div class="mistake-card">
+              <div class="mistake-label">Trampa 2: «-s» tras DOES / DOESN'T</div>
+              <p class="strike">Does he works on Mondays? ❌</p>
+              <p class="correct-line">Does he <u>work</u> on Mondays? ✅</p>
+            </div>
+            <div class="mistake-card">
+              <div class="mistake-label">Trampa 3: Continuo con rutina o estado</div>
+              <p class="strike">I am usually going by bus. / She is understanding. ❌</p>
+              <p class="correct-line">I <u>usually go</u> by bus. / She <u>understands</u>. ✅</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Accesos rápidos -->
+        <div class="quick-nav">
+          <button type="button" class="btn btn-primary" onclick="switchTab('tab1')">1. Present Simple →</button>
+          <button type="button" class="btn btn-secondary" onclick="switchTab('tab2')">2. Present Continuous</button>
+          <button type="button" class="btn btn-secondary" onclick="switchTab('tab3')">3. Contraste: Simple vs. Continuous</button>
+          <button type="button" class="btn btn-forest" onclick="switchTab('tab4')">★ 4. Mixto + Desafío B1</button>
+        </div>
+      </section>
+
+      <!-- ========================================================== -->
+      <!-- PESTAÑAS DE PRÁCTICA (RENDERIZADAS POR JAVASCRIPT)         -->
+      <!-- ========================================================== -->
+      <section id="panel-tab1" class="tab-panel stack-lg"></section>
+      <section id="panel-tab2" class="tab-panel stack-lg"></section>
+      <section id="panel-tab3" class="tab-panel stack-lg"></section>
+      <section id="panel-tab4" class="tab-panel stack-lg"></section>
+
+    </div>
+  </main>
+
+  <!-- ==================== PIE DE PÁGINA ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo-box">
+          <img
+            src="Logo.png"
+            alt="Wisdom Corner Academy"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';"
+          />
+          <span style="display: none; font-family: var(--font-serif); font-size: 9px; font-weight: 700; color: var(--gold-light);">WCA</span>
+        </div>
+        <span><strong class="footer-brand-name">Wisdom Corner Academy</strong> · Gramática Inglesa · Nivel A2–B1</span>
+      </div>
+      <div>80 ejercicios interactivos · Present Simple vs. Present Continuous</div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL DE REINICIO ==================== -->
+  <div id="reset-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title-text">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div class="modal-icon">↺</div>
+        <div>
+          <h3 id="modal-title-text" class="modal-title">¿Reiniciar esta sección?</h3>
+          <p class="modal-desc">Se borrarán tus respuestas y la puntuación actual de esta pestaña.</p>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button id="modal-cancel" type="button" class="btn btn-secondary">Cancelar</button>
+        <button id="modal-confirm" type="button" class="btn btn-danger">Sí, reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LÓGICA JAVASCRIPT ==================== -->
+  <script>
+    /* =========================================================================
+       1. NORMALIZACIÓN, VALIDACIÓN FLEXIBLE Y DIAGNÓSTICO PEDAGÓGICO
+       ========================================================================= */
+    function normalizeText(str) {
+      if (typeof str !== 'string') return '';
+      return str
+        .replace(/[’‘`´]/g, "'")
+        .toLowerCase()
+        .replace(/\bdo not\b/g, "don't")
+        .replace(/\bdoes not\b/g, "doesn't")
+        .replace(/\bis not\b/g, "isn't")
+        .replace(/\bare not\b/g, "aren't")
+        .replace(/\bi'm not\b/g, 'i am not')
+        .replace(/\bi'm\b/g, 'i am')
+        .replace(/\byou're\b/g, 'you are')
+        .replace(/\bwe're\b/g, 'we are')
+        .replace(/\bthey're\b/g, 'they are')
+        .replace(/\bhe's\b/g, 'he is')
+        .replace(/\bshe's\b/g, 'she is')
+        .replace(/\bit's\b/g, 'it is')
+        .replace(/^'m not\b/g, 'am not')
+        .replace(/^'m\b/g, 'am')
+        .replace(/^'s\b/g, 'is')
+        .replace(/^'re\b/g, 'are')
+        .replace(/[.,?!;:"()]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function isMatchAny(userVal, acceptedArray) {
+      const normUser = normalizeText(userVal);
+      if (!normUser) return false;
+      return acceptedArray.some(acc => normalizeText(acc) === normUser);
+    }
+
+    /* Diagnóstico inteligente de errores frecuentes */
+    function getDiagnosticTip(userVal, expectedDisplay = '', contextType = '') {
+      const norm = normalizeText(userVal);
+      if (!norm) return 'Has dejado algún campo sin responder.';
+
+      // 1. Olvidar am/is/are en Present Continuous
+      if ((contextType === 'pc' || contextType === 'mixed') && /\b[a-z]+ing\b/.test(norm) && !/\b(am|is|are|isn't|aren't)\b/.test(norm)) {
+        return '¡Te falta el verbo «to be» (am / is / are)! El Present Continuous siempre lleva auxiliar delante del gerundio (-ing).';
+      }
+
+      // 2. Usar continuo con un verbo de estado
+      if (contextType === 'stative' && /\b(am|is|are|isn't|aren't)\s+(knowing|wanting|understanding|loving|hating|liking|seeming|belonging|believing|remembering)\b/.test(norm)) {
+        return 'Trampa de Stative Verb: los verbos de estado (know, want, understand, love, seem, belong...) NO se usan en Present Continuous; usa Present Simple.';
+      }
+
+      // 3. Añadir -s tras doesn't o Does
+      if (/\b(doesn't|does)\s+([a-z]+\s+)?(works|likes|plays|lives|eats|speaks|watches|studies|goes|wants|has|drives)\b/.test(norm)) {
+        return '¡Cuidado! Después de «doesn\'t» o «Does», el verbo principal va en infinitivo SIN «-s» (ej. «doesn\'t work», «Does he like»).';
+      }
+
+      return '';
+    }
+
+    /* =========================================================================
+       2. BANCO COMPLETO DE 80 EJERCICIOS (4 MÓDULOS × 20)
+       ========================================================================= */
+    const SECTIONS_DATA = {
+      /* -----------------------------------------------------------------------
+         PESTAÑA 1: PRESENT SIMPLE (20 EJERCICIOS)
+         ----------------------------------------------------------------------- */
+      tab1: {
+        id: 'tab1',
+        title: '1. Present Simple',
+        subtitle: '20 ejercicios sobre rutinas, 3.ª persona (-s/-es/-ies/has), horarios fijos, negativas, preguntas y adverbios de frecuencia.',
+        total: 20,
+        accentClass: 'card-top-navy',
+        blocks: [
+          {
+            id: 't1-fill',
+            type: 'fill',
+            letter: 'Bloque 1',
+            title: 'Rellenar huecos (Ejercicios 1 al 7)',
+            instruction: 'Conjuga el verbo entre paréntesis en <strong>Present Simple</strong> (afirmativa, negativa o interrogativa).',
+            items: [
+              {
+                num: 1,
+                contextType: 'ps',
+                parts: ['Sam ', ' (watch) science documentaries on Friday evenings.'],
+                gaps: [{ accepted: ['watches'], display: 'watches', width: 'w-sm' }],
+                explanation: '«Watch» acaba en «-ch» y «Sam» es 3.ª persona singular → añadimos «-es»: «watches».'
+              },
+              {
+                num: 2,
+                contextType: 'ps',
+                parts: ['Clara ', ' (study) German twice a week at the academy.'],
+                gaps: [{ accepted: ['studies'], display: 'studies', width: 'w-sm' }],
+                explanation: '«Study» termina en consonante + «-y», así que cambia «-y» por «-ies»: «studies».'
+              },
+              {
+                num: 3,
+                contextType: 'ps',
+                parts: ['Oliver ', ' (have) a violin lesson every Wednesday afternoon.'],
+                gaps: [{ accepted: ['has'], display: 'has', width: 'w-xs' }],
+                explanation: 'El verbo «have» es irregular en 3.ª persona del singular: «Oliver has».'
+              },
+              {
+                num: 4,
+                contextType: 'ps',
+                parts: ['The express train to York ', ' (leave) at 7:45 every morning.'],
+                gaps: [{ accepted: ['leaves'], display: 'leaves', width: 'w-sm' }],
+                explanation: 'Para horarios fijos de transporte usamos Present Simple. Con sujeto singular («The express train»): «leaves».'
+              },
+              {
+                num: 5,
+                contextType: 'ps',
+                parts: ['Maya ', ' (not / drink) coffee after 5 p.m.'],
+                gaps: [{ accepted: ["doesn't drink", 'does not drink'], display: "doesn't drink", width: 'w-md' }],
+                explanation: 'Negativa en 3.ª persona singular: «doesn\'t» + infinitivo sin «-s» («doesn\'t drink»).'
+              },
+              {
+                num: 6,
+                contextType: 'ps',
+                parts: ['Ben and Noah ', ' (not / live) near the harbour.'],
+                gaps: [{ accepted: ["don't live", 'do not live'], display: "don't live", width: 'w-md' }],
+                explanation: 'Negativa con sujeto plural («Ben and Noah» = they): «don\'t live».'
+              },
+              {
+                num: 7,
+                contextType: 'ps',
+                parts: ['', ' Chloe ', ' (play) basketball on Saturdays?'],
+                gaps: [
+                  { accepted: ['does'], display: 'Does', width: 'w-xs' },
+                  { accepted: ['play'], display: 'play', width: 'w-sm' }
+                ],
+                explanation: 'Pregunta en 3.ª persona: «Does + sujeto (Chloe) + verbo base sin -s (play)?».'
+              }
+            ]
+          },
+          {
+            id: 't1-match',
+            type: 'match',
+            letter: 'Bloque 2',
+            title: 'Unir con flechas SVG (Ejercicios 8 al 11)',
+            instruction: 'Une cada pregunta o frase en <strong>Present Simple</strong> (izquierda) con su respuesta corta o continuación lógica (derecha).',
+            pairs: [
+              {
+                num: 8,
+                leftId: 't1l8',
+                left: 'Does Lucas walk to school every day?',
+                rightId: 't1r1',
+                right: "No, he doesn't. He takes the bus.",
+                explanation: 'Pregunta con «Does Lucas...» → respuesta corta negativa «No, he doesn\'t.»'
+              },
+              {
+                num: 9,
+                leftId: 't1l9',
+                left: 'Do Sophie and Hannah speak Italian?',
+                rightId: 't1r2',
+                right: 'Yes, they do. Their grandmother is from Milan.',
+                explanation: 'Sujeto plural («Sophie and Hannah» = they) → «Yes, they do.»'
+              },
+              {
+                num: 10,
+                leftId: 't1l10',
+                left: 'What time does the museum open?',
+                rightId: 't1r3',
+                right: 'It opens at 9:30 a.m. from Tuesday to Sunday.',
+                explanation: 'Pregunta sobre horario fijo («What time does... open?») → «It opens at 9:30 a.m.»'
+              },
+              {
+                num: 11,
+                leftId: 't1l11',
+                left: 'Elena never eats fast food,',
+                rightId: 't1r4',
+                right: 'so she always cooks fresh meals at home.',
+                explanation: 'Hábito general («never eats») conectado con otra rutina habitual («always cooks»).'
+              }
+            ],
+            rightOrder: ['t1r3', 't1r1', 't1r4', 't1r2']
+          },
+          {
+            id: 't1-build',
+            type: 'build',
+            letter: 'Bloque 3',
+            title: 'Construir frases con fichas (Ejercicios 12 al 16)',
+            instruction: 'Haz clic en las palabras del banco en el orden correcto (presta atención a los adverbios de frecuencia).',
+            items: [
+              {
+                num: 12,
+                words: ['reads', 'always', 'Mia', 'night.', 'at'],
+                accepted: ['Mia always reads at night'],
+                display: 'Mia always reads at night.',
+                explanation: 'El adverbio de frecuencia («always») va ANTES del verbo principal («reads»).'
+              },
+              {
+                num: 13,
+                words: ['late.', 'arrives', 'Daniel', 'never'],
+                accepted: ['Daniel never arrives late'],
+                display: 'Daniel never arrives late.',
+                explanation: '«Never» se coloca delante del verbo principal («arrives»): «Daniel never arrives late.»'
+              },
+              {
+                num: 14,
+                words: ['usually', 'by', 'travel', 'They', 'train.'],
+                accepted: ['They usually travel by train'],
+                display: 'They usually travel by train.',
+                explanation: 'Orden: Sujeto (They) + adverbio (usually) + verbo (travel) + by train.'
+              },
+              {
+                num: 15,
+                words: ['eat', "doesn't", 'Leo', 'meat.'],
+                accepted: ["Leo doesn't eat meat"],
+                display: "Leo doesn't eat meat.",
+                explanation: 'Negativa en 3.ª persona: «Leo doesn\'t eat meat.»'
+              },
+              {
+                num: 16,
+                words: ['often', 'you', 'How', 'swim?', 'do'],
+                accepted: ['How often do you swim'],
+                display: 'How often do you swim?',
+                explanation: 'Pregunta de frecuencia: How often + do + sujeto (you) + verbo base (swim)?'
+              }
+            ]
+          },
+          {
+            id: 't1-translate',
+            type: 'translate',
+            letter: 'Bloque 4',
+            title: 'Traducción ES → EN (Ejercicios 17 al 20)',
+            instruction: 'Traduce estas frases al inglés usando <strong>Present Simple</strong>.',
+            items: [
+              {
+                num: 17,
+                contextType: 'ps',
+                prompt: 'Hannah trabaja en una biblioteca.',
+                accepted: ['Hannah works in a library', 'Hannah works at a library'],
+                display: 'Hannah works in a library.',
+                explanation: '3.ª persona singular en afirmativa: «Hannah works» (con «-s»).'
+              },
+              {
+                num: 18,
+                contextType: 'ps',
+                prompt: 'Sam no juega al fútbol los lunes.',
+                accepted: ["Sam doesn't play football on Mondays", "Sam doesn't play soccer on Mondays"],
+                display: "Sam doesn't play football on Mondays.",
+                explanation: 'Negativa en 3.ª persona («doesn\'t play») + días de la semana en plural con «on» («on Mondays»).'
+              },
+              {
+                num: 19,
+                contextType: 'ps',
+                prompt: '¿Dónde viven tus primos?',
+                accepted: ['Where do your cousins live'],
+                display: 'Where do your cousins live?',
+                explanation: 'Pregunta Wh- en plural («your cousins»): «Where do your cousins live?».'
+              },
+              {
+                num: 20,
+                contextType: 'ps',
+                prompt: 'Vamos al cine una vez a la semana.',
+                accepted: ['We go to the cinema once a week', 'We go to the movies once a week'],
+                display: 'We go to the cinema once a week.',
+                explanation: 'Rutina semanal: «We go to the cinema (o movies) once a week.»'
+              }
+            ]
+          }
+        ]
+      },
+
+      /* -----------------------------------------------------------------------
+         PESTAÑA 2: PRESENT CONTINUOUS (20 EJERCICIOS)
+         ----------------------------------------------------------------------- */
+      tab2: {
+        id: 'tab2',
+        title: '2. Present Continuous',
+        subtitle: '20 ejercicios sobre acciones en progreso ahora mismo, ortografía del -ing, situaciones temporales y planes futuros confirmados.',
+        total: 20,
+        accentClass: 'card-top-forest',
+        blocks: [
+          {
+            id: 't2-fill',
+            type: 'fill',
+            letter: 'Bloque 1',
+            title: 'Rellenar huecos (Ejercicios 1 al 7)',
+            instruction: 'Conjuga el verbo entre paréntesis en <strong>Present Continuous</strong> (<em>am / is / are + verbo-ing</em>) cuidando la ortografía.',
+            items: [
+              {
+                num: 1,
+                contextType: 'pc',
+                parts: ['Right now, Clara ', ' (write) an email to her teacher.'],
+                gaps: [{ accepted: ['is writing', "'s writing"], display: 'is writing', width: 'w-md' }],
+                explanation: '«Write» pierde la «-e» muda antes de añadir -ing → «is writing».'
+              },
+              {
+                num: 2,
+                contextType: 'pc',
+                parts: ['Look! Leo and Sam ', ' (swim) in the lake.'],
+                gaps: [{ accepted: ['are swimming', "'re swimming"], display: 'are swimming', width: 'w-md' }],
+                explanation: 'Sujeto plural («Leo and Sam») → «are». «Swim» (CVC) dobla la «m»: «are swimming».'
+              },
+              {
+                num: 3,
+                contextType: 'pc',
+                parts: ['The cat ', ' (lie) on the warm sofa at the moment.'],
+                gaps: [{ accepted: ['is lying', "'s lying"], display: 'is lying', width: 'w-md' }],
+                explanation: '«Lie» acaba en «-ie», que cambia a «-ying» en gerundio: «is lying».'
+              },
+              {
+                num: 4,
+                contextType: 'pc',
+                parts: ['Sophie ', ' (study) for her biology test right now.'],
+                gaps: [{ accepted: ['is studying', "'s studying"], display: 'is studying', width: 'w-md' }],
+                explanation: 'Con «-ing», «study» conserva la «y»: «is studying».'
+              },
+              {
+                num: 5,
+                contextType: 'pc',
+                parts: ['I ', ' (stay) at my uncle\'s flat this week while they paint my room.'],
+                gaps: [{ accepted: ['am staying', "'m staying"], display: 'am staying', width: 'w-md' }],
+                explanation: 'Situación temporal («this week») con «I»: «am staying» (o «\'m staying»).'
+              },
+              {
+                num: 6,
+                contextType: 'pc',
+                parts: ['Oliver and Mia ', ' (not / watch) TV; they are doing a puzzle.'],
+                gaps: [{ accepted: ["aren't watching", 'are not watching'], display: "aren't watching", width: 'w-lg' }],
+                explanation: 'Negativa plural en Present Continuous: «aren\'t watching».'
+              },
+              {
+                num: 7,
+                contextType: 'pc',
+                parts: ['', ' Elena ', ' (cook) dinner at the moment?'],
+                gaps: [
+                  { accepted: ['is'], display: 'Is', width: 'w-xs' },
+                  { accepted: ['cooking'], display: 'cooking', width: 'w-sm' }
+                ],
+                explanation: 'Interrogativa en Present Continuous: «Is + sujeto (Elena) + verbo-ing (cooking)?».'
+              }
+            ]
+          },
+          {
+            id: 't2-match',
+            type: 'match',
+            letter: 'Bloque 2',
+            title: 'Unir con flechas SVG: Pistas del Momento (Ejercicios 8 al 11)',
+            instruction: 'Conecta cada pista contextual (izquierda) con la acción que está ocurriendo ahora mismo (derecha).',
+            pairs: [
+              {
+                num: 8,
+                leftId: 't2l8',
+                left: 'Listen!',
+                rightId: 't2r1',
+                right: 'Someone is playing the violin upstairs.',
+                explanation: '«Listen!» llama la atención sobre un sonido que ocurre ahora mismo («is playing the violin»).'
+              },
+              {
+                num: 9,
+                leftId: 't2l9',
+                left: 'Look!',
+                rightId: 't2r2',
+                right: 'The bus is coming down the street.',
+                explanation: '«Look!» señala algo visible en este instante («is coming down the street»).'
+              },
+              {
+                num: 10,
+                leftId: 't2l10',
+                left: 'Shh! Be quiet!',
+                rightId: 't2r3',
+                right: 'The baby is sleeping in the next room.',
+                explanation: 'Pedimos silencio porque el bebé está durmiendo en este momento («is sleeping»).'
+              },
+              {
+                num: 11,
+                leftId: 't2l11',
+                left: 'Take an umbrella!',
+                rightId: 't2r4',
+                right: 'It is raining heavily outside.',
+                explanation: 'Aconsejamos coger el paraguas porque está lloviendo ahora mismo («is raining»).'
+              }
+            ],
+            rightOrder: ['t2r3', 't2r1', 't2r4', 't2r2']
+          },
+          {
+            id: 't2-build',
+            type: 'build',
+            letter: 'Bloque 3',
+            title: 'Construir frases con fichas (Ejercicios 12 al 16)',
+            instruction: 'Ordena las palabras haciendo clic en las fichas para formar frases en <strong>Present Continuous</strong>.',
+            items: [
+              {
+                num: 12,
+                words: ['now.', 'is', 'guitar', 'the', 'playing', 'Noah'],
+                accepted: ['Noah is playing the guitar now'],
+                display: 'Noah is playing the guitar now.',
+                explanation: 'Afirmativa: Sujeto (Noah) + is + playing + the guitar + now.'
+              },
+              {
+                num: 13,
+                words: ['wearing', "isn't", 'a', 'Chloe', 'today.', 'coat'],
+                accepted: ["Chloe isn't wearing a coat today"],
+                display: "Chloe isn't wearing a coat today.",
+                explanation: 'Negativa singular: Chloe + isn\'t + wearing + a coat today.'
+              },
+              {
+                num: 14,
+                words: ['are', 'doing', 'What', 'moment?', 'at', 'you', 'the'],
+                accepted: ['What are you doing at the moment'],
+                display: 'What are you doing at the moment?',
+                explanation: 'Pregunta Wh-: What + are + you + doing + at the moment?'
+              },
+              {
+                num: 15,
+                words: ['month.', 'learning', 'this', 'am', 'photography', 'I'],
+                accepted: ['I am learning photography this month'],
+                display: 'I am learning photography this month.',
+                explanation: 'Situación temporal («this month»): I + am + learning + photography this month.'
+              },
+              {
+                num: 16,
+                words: ['meeting', 'are', 'Ben', 'We', 'tonight.'],
+                accepted: ['We are meeting Ben tonight'],
+                display: 'We are meeting Ben tonight.',
+                explanation: 'Plan futuro confirmado («tonight»): We + are + meeting + Ben tonight.'
+              }
+            ]
+          },
+          {
+            id: 't2-translate',
+            type: 'translate',
+            letter: 'Bloque 4',
+            title: 'Traducción ES → EN (Ejercicios 17 al 20)',
+            instruction: 'Traduce estas frases al inglés usando <strong>Present Continuous</strong>.',
+            items: [
+              {
+                num: 17,
+                contextType: 'pc',
+                prompt: 'Maya está leyendo un libro ahora mismo.',
+                accepted: ['Maya is reading a book right now', "Maya's reading a book right now"],
+                display: 'Maya is reading a book right now.',
+                explanation: 'Acción en progreso ahora mismo: «Maya is reading a book right now.»'
+              },
+              {
+                num: 18,
+                contextType: 'pc',
+                prompt: 'No estamos trabajando hoy.',
+                accepted: ["We aren't working today", 'We are not working today', "We're not working today"],
+                display: "We aren't working today.",
+                explanation: 'Negativa plural: «We aren\'t working today.»'
+              },
+              {
+                num: 19,
+                contextType: 'pc',
+                prompt: '¿Está lloviendo en este momento?',
+                accepted: ['Is it raining at the moment'],
+                display: 'Is it raining at the moment?',
+                explanation: 'Interrogativa impersonal con «it»: «Is it raining at the moment?».'
+              },
+              {
+                num: 20,
+                contextType: 'pc',
+                prompt: 'Lucas y Daniel están esperando el autobús.',
+                accepted: ['Lucas and Daniel are waiting for the bus'],
+                display: 'Lucas and Daniel are waiting for the bus.',
+                explanation: 'Sujeto plural («are waiting») + preposición obligatoria «for» («waiting for the bus»).'
+              }
+            ]
+          }
+        ]
+      },
+
+      /* -----------------------------------------------------------------------
+         PESTAÑA 3: CONTRASTE — SIMPLE VS. CONTINUOUS (20 EJERCICIOS)
+         ----------------------------------------------------------------------- */
+      tab3: {
+        id: 'tab3',
+        title: '3. Contraste: Simple vs. Continuous',
+        subtitle: '20 ejercicios para elegir al instante entre ambos tiempos, respetar los verbos de estado y detectar errores de examen.',
+        total: 20,
+        accentClass: 'card-top-gold',
+        blocks: [
+          {
+            id: 't3-selector',
+            type: 'classify',
+            letter: 'Bloque 1 · Selector Rápido',
+            title: 'Elige la opción correcta (Ejercicios 1 al 6)',
+            instruction: 'Fíjate en las <strong>palabras clave temporales</strong> y en los <strong>verbos de estado</strong>.',
+            items: [
+              {
+                num: 1,
+                prompt: 'Elena ______ the answer to this riddle.',
+                options: ['knows', 'is knowing', 'know'],
+                answer: 'knows',
+                explanation: '«Know» es un verbo de estado y NO se usa en continuo → «knows».'
+              },
+              {
+                num: 2,
+                prompt: 'Hannah ______ a new backpack right now.',
+                options: ['is wanting', 'wants', 'want'],
+                answer: 'wants',
+                explanation: '«Want» es un verbo de estado: aunque diga «right now», va en Present Simple → «wants».'
+              },
+              {
+                num: 3,
+                prompt: 'Oliver ______ his bike at the moment.',
+                options: ['fixes', 'is fixing', 'fix'],
+                answer: 'is fixing',
+                explanation: '«At the moment» indica que la acción ocurre ahora mismo → «is fixing».'
+              },
+              {
+                num: 4,
+                prompt: 'We ______ pizza every Friday night.',
+                options: ['are ordering', 'order', 'orders'],
+                answer: 'order',
+                explanation: '«Every Friday night» expresa una rutina habitual → Present Simple («order»).'
+              },
+              {
+                num: 5,
+                prompt: 'Chloe ______ in Madrid this week for a course.',
+                options: ['stays', 'is staying', 'stay'],
+                answer: 'is staying',
+                explanation: '«This week» describe una situación temporal → Present Continuous («is staying»).'
+              },
+              {
+                num: 6,
+                prompt: 'Listen! The birds ______ outside the window.',
+                options: ['sing', 'are singing', 'sings'],
+                answer: 'are singing',
+                explanation: '«Listen!» señala algo que está sucediendo ahora mismo → «are singing».'
+              }
+            ]
+          },
+          {
+            id: 't3-fill',
+            type: 'fill',
+            letter: 'Bloque 2',
+            title: 'Rellenar huecos de contraste (Ejercicios 7 al 12)',
+            instruction: 'Conjuga el verbo entre paréntesis en <strong>Present Simple</strong> o <strong>Present Continuous</strong> según el contexto.',
+            items: [
+              {
+                num: 7,
+                contextType: 'stative',
+                parts: ['I ', ' (not / understand) this maths exercise right now.'],
+                gaps: [{ accepted: ["don't understand", 'do not understand'], display: "don't understand", width: 'w-md' }],
+                explanation: '«Understand» es un verbo de estado (nunca en continuo): «don\'t understand».'
+              },
+              {
+                num: 8,
+                contextType: 'pc',
+                parts: ['Look at Sam! He ', ' (run) to catch the ferry.'],
+                gaps: [{ accepted: ['is running', "'s running"], display: 'is running', width: 'w-md' }],
+                explanation: '«Look at Sam!» indica acción en directo ahora mismo. «Run» (CVC) dobla la «n»: «is running».'
+              },
+              {
+                num: 9,
+                contextType: 'ps',
+                parts: ['How often ', ' Maya ', ' (visit) her grandparents?'],
+                gaps: [
+                  { accepted: ['does'], display: 'does', width: 'w-xs' },
+                  { accepted: ['visit'], display: 'visit', width: 'w-sm' }
+                ],
+                explanation: '«How often» pregunta por una frecuencia habitual → Present Simple («does Maya visit»).'
+              },
+              {
+                num: 10,
+                contextType: 'pc',
+                parts: ['Currently, Ben ', ' (work) on a documentary about oceans.'],
+                gaps: [{ accepted: ['is working', "'s working"], display: 'is working', width: 'w-md' }],
+                explanation: '«Currently» (actualmente) señala un proyecto temporal en desarrollo → «is working».'
+              },
+              {
+                num: 11,
+                contextType: 'ps',
+                parts: ['Water ', ' (freeze) at 0 degrees Celsius.'],
+                gaps: [{ accepted: ['freezes'], display: 'freezes', width: 'w-sm' }],
+                explanation: 'Es una verdad científica universal → Present Simple («freezes»).'
+              },
+              {
+                num: 12,
+                contextType: 'pc',
+                parts: ['Why ', ' you ', ' (wear) a scarf indoors today, Leo?'],
+                gaps: [
+                  { accepted: ['are'], display: 'are', width: 'w-xs' },
+                  { accepted: ['wearing'], display: 'wearing', width: 'w-sm' }
+                ],
+                explanation: 'Acción inusual que ocurre hoy («today») → Present Continuous («are you wearing»).'
+              }
+            ]
+          },
+          {
+            id: 't3-error',
+            type: 'error',
+            letter: 'Bloque 3 · Detecta y Corrige el Error',
+            title: 'Caza las trampas de examen (Ejercicios 13 al 16)',
+            instruction: 'Paso 1: haz clic en el bloque erróneo de la frase. Paso 2: escribe la corrección correcta de ese bloque.',
+            items: [
+              {
+                num: 13,
+                segments: ['Sophie', 'is knowing', 'my brother', 'very well.'],
+                wrongIndex: 1,
+                accepted: ['knows'],
+                display: 'knows',
+                explanation: '«Know» es un verbo de estado y NO puede ir en Present Continuous: «Sophie knows my brother very well.»'
+              },
+              {
+                num: 14,
+                segments: ['Right now,', 'they watching', 'a tennis match', 'on TV.'],
+                wrongIndex: 1,
+                accepted: ['they are watching', "they're watching"],
+                display: 'they are watching',
+                explanation: 'Falta el verbo «to be» («are») delante de «watching»: «they are watching».'
+              },
+              {
+                num: 15,
+                segments: ['Does', 'Lucas', 'works', 'on Saturdays?'],
+                wrongIndex: 2,
+                accepted: ['work'],
+                display: 'work',
+                explanation: 'Tras el auxiliar «Does», el verbo principal va en infinitivo sin «-s»: «Does Lucas work on Saturdays?».'
+              },
+              {
+                num: 16,
+                segments: ['I', 'am usually going', 'to school', 'by bike.'],
+                wrongIndex: 1,
+                accepted: ['usually go'],
+                display: 'usually go',
+                explanation: '«Usually» indica una rutina habitual, por lo que debemos usar Present Simple: «I usually go to school by bike.»'
+              }
+            ]
+          },
+          {
+            id: 't3-match',
+            type: 'match',
+            letter: 'Bloque 4',
+            title: 'Unir con flechas SVG: Hábito vs. Excepción de Hoy (Ejercicios 17 al 20)',
+            instruction: 'Une cada rutina habitual en <strong>Present Simple</strong> (izquierda) con su excepción de hoy en <strong>Present Continuous</strong> (derecha).',
+            pairs: [
+              {
+                num: 17,
+                leftId: 't3l17',
+                left: 'Clara usually wears trainers,',
+                rightId: 't3r1',
+                right: 'but today she is wearing smart boots.',
+                explanation: 'Contraste entre su ropa habitual («usually wears») y lo que lleva hoy («is wearing»).'
+              },
+              {
+                num: 18,
+                leftId: 't3l18',
+                left: 'Noah normally drinks tea,',
+                rightId: 't3r2',
+                right: 'but right now he is drinking hot chocolate.',
+                explanation: 'Contraste entre su bebida habitual («normally drinks») y la excepción de ahora («is drinking»).'
+              },
+              {
+                num: 19,
+                leftId: 't3l19',
+                left: 'Mia and Daniel often walk to work,',
+                rightId: 't3r3',
+                right: 'but this morning they are taking a taxi.',
+                explanation: 'Contraste entre su rutina («often walk») y lo que hacen esta mañana («are taking a taxi»).'
+              },
+              {
+                num: 20,
+                leftId: 't3l20',
+                left: 'Oliver always studies in his bedroom,',
+                rightId: 't3r4',
+                right: 'but today he is studying in the library.',
+                explanation: 'Contraste entre su lugar habitual («always studies») y hoy («is studying in the library»).'
+              }
+            ],
+            rightOrder: ['t3r3', 't3r1', 't3r4', 't3r2']
+          }
+        ]
+      },
+
+      /* -----------------------------------------------------------------------
+         PESTAÑA 4: ★ MIXTO + DESAFÍO EXAMEN B1 (20 EJERCICIOS)
+         ----------------------------------------------------------------------- */
+      tab4: {
+        id: 'tab4',
+        isExam: true,
+        title: '4. Mixto + Desafío Examen B1',
+        subtitle: '20 ejercicios integrados: Cloze Test de 10 huecos y 10 retos de nivel B1 con doble hueco, stative verbs y cambios de significado.',
+        total: 20,
+        accentClass: 'challenge-card',
+        blocks: [
+          {
+            id: 't4-cloze',
+            type: 'cloze',
+            letter: 'Bloque 1 · Cloze Test',
+            title: 'Texto en contexto: «Usually vs. Today: A Busy Saturday at the Harbour Café» (Ejercicios 1 al 10)',
+            instruction: 'Conjuga los 10 verbos entre paréntesis en <strong>Present Simple</strong> o <strong>Present Continuous</strong>.',
+            storyTitle: 'Usually vs. Today: A Busy Saturday at the Harbour Café',
+            paragraphs: [
+              [
+                { text: 'Every Saturday morning, Elena ' },
+                {
+                  num: 1,
+                  verb: 'open',
+                  contextType: 'ps',
+                  accepted: ['opens'],
+                  display: 'opens',
+                  width: 'w-sm',
+                  explanation: 'Hueco 1: Rutina de todos los sábados («Every Saturday morning») → Present Simple («opens»).'
+                },
+                { text: ' the Harbour Café at 8:00 a.m. Normally, the morning is quiet and she ' },
+                {
+                  num: 2,
+                  verb: 'prepare',
+                  contextType: 'ps',
+                  accepted: ['prepares'],
+                  display: 'prepares',
+                  width: 'w-sm',
+                  explanation: 'Hueco 2: Hábito habitual («Normally») en 3.ª persona → «prepares».'
+                },
+                { text: ' coffee and pastries on her own. She really ' },
+                {
+                  num: 3,
+                  verb: 'love',
+                  contextType: 'stative',
+                  accepted: ['loves'],
+                  display: 'loves',
+                  width: 'w-sm',
+                  explanation: 'Hueco 3: «Love» es un verbo de estado → Present Simple («loves»).'
+                },
+                { text: ' watching the fishing boats while the town wakes up.' }
+              ],
+              [
+                { text: 'However, today is completely different because a sailing festival ' },
+                {
+                  num: 4,
+                  verb: 'take place',
+                  contextType: 'pc',
+                  accepted: ['is taking place', "'s taking place"],
+                  display: 'is taking place',
+                  width: 'w-md',
+                  explanation: 'Hueco 4: Evento ocurriendo hoy («today») → Present Continuous («is taking place», sin la «-e» muda de «take»).'
+                },
+                { text: ' in the bay! Right now, dozens of tourists ' },
+                {
+                  num: 5,
+                  verb: 'wait',
+                  contextType: 'pc',
+                  accepted: ['are waiting', "'re waiting"],
+                  display: 'are waiting',
+                  width: 'w-md',
+                  explanation: 'Hueco 5: Acción en progreso ahora mismo («Right now») en plural → «are waiting».'
+                },
+                { text: ' outside the door. Elena\'s brother Sam ' },
+                {
+                  num: 6,
+                  verb: 'not / usually / work',
+                  contextType: 'ps',
+                  accepted: ["doesn't usually work", 'does not usually work'],
+                  display: "doesn't usually work",
+                  width: 'w-lg',
+                  explanation: 'Hueco 6: Negativa habitual con «usually» en 3.ª persona → «doesn\'t usually work».'
+                },
+                { text: ' on weekends, but this week he ' },
+                {
+                  num: 7,
+                  verb: 'help',
+                  contextType: 'pc',
+                  accepted: ['is helping', "'s helping"],
+                  display: 'is helping',
+                  width: 'w-md',
+                  explanation: 'Hueco 7: Situación temporal («this week») → Present Continuous («is helping»).'
+                },
+                { text: ' her behind the counter. At the moment, he ' },
+                {
+                  num: 8,
+                  verb: 'make',
+                  contextType: 'pc',
+                  accepted: ['is making', "'s making"],
+                  display: 'is making',
+                  width: 'w-md',
+                  explanation: 'Hueco 8: «At the moment» → Present Continuous («is making», quitando la «-e» muda).'
+                },
+                { text: ' fresh lemonade while Elena serves croissants. Everyone ' },
+                {
+                  num: 9,
+                  verb: 'seem',
+                  contextType: 'stative',
+                  accepted: ['seems'],
+                  display: 'seems',
+                  width: 'w-sm',
+                  explanation: 'Hueco 9: «Seem» (parecer) es verbo de estado y «Everyone» es singular → «seems».'
+                },
+                { text: ' cheerful, and the festival music ' },
+                {
+                  num: 10,
+                  verb: 'play',
+                  contextType: 'pc',
+                  accepted: ['is playing', "'s playing"],
+                  display: 'is playing',
+                  width: 'w-md',
+                  explanation: 'Hueco 10: Acción ocurriendo ahora mismo de fondo → Present Continuous («is playing»).'
+                },
+                { text: ' loudly from the pier.' }
+              ]
+            ]
+          },
+          {
+            id: 't4-challenge',
+            type: 'challenge_group',
+            letter: '★ Desafío B1 · Nivel Superior',
+            title: 'Bloque 2 — ★ Desafío Avanzado · Nivel B1 (Ejercicios 11 al 20)',
+            instruction: 'Supera el reto B1: <strong>doble hueco</strong> (ambos deben ser correctos para sumar el punto), <strong>transformaciones avanzadas</strong> y <strong>traducciones combinadas</strong>.',
+            doubleGapItems: [
+              {
+                num: 11,
+                contextType: 'mixed',
+                parts: ['Lucas usually ', ' (drive) to the office, but today he ', ' (take) the train because his car is at the garage.'],
+                gaps: [
+                  { accepted: ['drives'], display: 'drives', width: 'w-sm' },
+                  { accepted: ['is taking', "'s taking"], display: 'is taking', width: 'w-md' }
+                ],
+                explanation: 'Hueco 1: rutina («usually») → Present Simple («drives»). Hueco 2: excepción de hoy («today») → Present Continuous («is taking»).'
+              },
+              {
+                num: 12,
+                contextType: 'stative',
+                parts: ['Mia ', ' (not / believe) that story, even though Ben ', ' (try) to convince her right now.'],
+                gaps: [
+                  { accepted: ["doesn't believe", 'does not believe'], display: "doesn't believe", width: 'w-md' },
+                  { accepted: ['is trying', "'s trying"], display: 'is trying', width: 'w-md' }
+                ],
+                explanation: 'Hueco 1: «believe» es un verbo de estado → Present Simple negativo («doesn\'t believe»). Hueco 2: acción en curso («right now») → «is trying».'
+              },
+              {
+                num: 13,
+                contextType: 'mixed',
+                parts: ['I ', ' (think) Lisbon is a magical city, and I ', ' (think) about moving there next summer.'],
+                gaps: [
+                  { accepted: ['think'], display: 'think', width: 'w-sm' },
+                  { accepted: ['am thinking', "'m thinking"], display: 'am thinking', width: 'w-md' }
+                ],
+                explanation: 'Cambio de significado de «think»: en el hueco 1 expresa opinión (estático → «think»); en el hueco 2 expresa considerar un plan ahora (activo → «am thinking»).'
+              },
+              {
+                num: 14,
+                contextType: 'mixed',
+                parts: ['Hannah ', ' (have) a big garden, and right now she ', ' (have) breakfast outside with her family.'],
+                gaps: [
+                  { accepted: ['has'], display: 'has', width: 'w-xs' },
+                  { accepted: ['is having', "'s having"], display: 'is having', width: 'w-md' }
+                ],
+                explanation: 'Cambio de significado de «have»: en el hueco 1 indica posesión (estático → «has»); en el hueco 2 «have breakfast» es una acción en curso («right now» → «is having»).'
+              }
+            ],
+            transformItems: [
+              {
+                num: 15,
+                contextType: 'pc',
+                original: 'Clara cooks pasta every Sunday. → <strong>Reescribe para «right now» (Present Continuous):</strong>',
+                accepted: [
+                  'Clara is cooking pasta right now',
+                  "Clara's cooking pasta right now"
+                ],
+                display: 'Clara is cooking pasta right now.',
+                explanation: 'Cambiamos la rutina («cooks ... every Sunday») a acción en directo con «is cooking ... right now».'
+              },
+              {
+                num: 16,
+                contextType: 'mixed',
+                original: '<strong>Corrige la doble trampa:</strong> <em>«Does Oliver is playing tennis at the moment?»</em>',
+                accepted: ['Is Oliver playing tennis at the moment'],
+                display: 'Is Oliver playing tennis at the moment?',
+                explanation: 'Nunca mezclamos «Does» con «is playing». En Present Continuous preguntamos simplemente invirtiendo «Is»: «Is Oliver playing tennis at the moment?».'
+              },
+              {
+                num: 17,
+                contextType: 'stative',
+                original: '<strong>Corrige la doble trampa:</strong> <em>«She isn\'t remembering my name and she is wanting to ask again.»</em>',
+                accepted: [
+                  "She doesn't remember my name and she wants to ask again",
+                  'She does not remember my name and she wants to ask again'
+                ],
+                display: "She doesn't remember my name and she wants to ask again.",
+                explanation: 'Tanto «remember» como «want» son verbos de estado (no admiten continuo): «doesn\'t remember» y «wants».'
+              }
+            ],
+            translateItems: [
+              {
+                num: 18,
+                contextType: 'mixed',
+                prompt: 'Normalmente leo novelas, pero esta semana estoy leyendo un cómic.',
+                accepted: [
+                  'I normally read novels, but this week I am reading a comic',
+                  'Normally I read novels, but this week I am reading a comic',
+                  'I usually read novels, but this week I am reading a comic',
+                  'Usually I read novels, but this week I am reading a comic'
+                ],
+                display: 'I normally read novels, but this week I am reading a comic.',
+                explanation: 'Hábito general («normally / usually read») contrastado con situación temporal («this week I am reading»).'
+              },
+              {
+                num: 19,
+                contextType: 'mixed',
+                prompt: '¿Por qué lleva Noah gafas hoy si nunca lleva gafas?',
+                accepted: [
+                  'Why is Noah wearing glasses today if he never wears glasses',
+                  'Why is Noah wearing glasses today if he never wears them'
+                ],
+                display: 'Why is Noah wearing glasses today if he never wears glasses?',
+                explanation: 'Acción temporal de hoy («Why is Noah wearing glasses today») frente a hábito negativo («if he never wears glasses / them»).'
+              },
+              {
+                num: 20,
+                contextType: 'mixed',
+                prompt: 'Sophie no entiende la pregunta, así que está pidiendo ayuda ahora mismo.',
+                accepted: [
+                  "Sophie doesn't understand the question, so she is asking for help right now",
+                  'Sophie does not understand the question, so she is asking for help right now'
+                ],
+                display: "Sophie doesn't understand the question, so she is asking for help right now.",
+                explanation: '«Understand» es verbo de estado («doesn\'t understand») + acción en progreso ahora mismo («she is asking for help right now»).'
+              }
+            ]
+          }
+        ]
+      }
+    };
+
+    /* =========================================================================
+       3. ESTADO GLOBAL DE LA APLICACIÓN
+       ========================================================================= */
+    const appState = {
+      activeTab: 'theory',
+      scores: {
+        tab1: null,
+        tab2: null,
+        tab3: null,
+        tab4: null
+      },
+      matches: {},  // { blockId: { selectedLeft, links: {}, graded, results: {} } }
+      builds: {},   // { key: { placed: [] } }
+      errors: {},   // { key: { selectedSeg: null | number } }
+      classify: {}, // { key: null | string }
+      pendingReset: null
+    };
+
+    const resizeObservers = [];
+
+    /* =========================================================================
+       4. RENDERIZADO DINÁMICO DE LAS 4 PESTAÑAS DE PRÁCTICA
+       ========================================================================= */
+    function renderSection(sectionId) {
+      const sec = SECTIONS_DATA[sectionId];
+      const container = document.getElementById(`panel-${sectionId}`);
+      if (!sec || !container) return;
+
+      const headerBadge = sec.isExam
+        ? `<span class="gold-badge">★ Desafío B1 · Nivel Superior</span>`
+        : '';
+
+      let html = `
+        <div class="card ${sec.accentClass}">
+          <div class="section-header-row">
+            <div>
+              ${headerBadge}
+              <h2 class="section-title">${sec.title}</h2>
+              <p class="lead-text" style="margin-top: 0.35rem;">${sec.subtitle}</p>
+            </div>
+            <div class="count-pill">📝 ${sec.total} ejercicios</div>
+          </div>
+        </div>
+      `;
+
+      sec.blocks.forEach(block => {
+        html += renderBlock(sectionId, block);
+      });
+
+      html += `
+        <div class="card action-bar">
+          <div class="action-bar-top">
+            <div style="font-size: 0.88rem; color: var(--muted);">
+              <strong style="color: var(--navy);">¿Has terminado los ${sec.total} ejercicios?</strong> Pulsa para corregir y consultar tu nota sobre 10 y las explicaciones.
+            </div>
+            <div class="action-buttons">
+              <button type="button" class="btn btn-secondary" onclick="openResetModal('${sectionId}')">↺ Reiniciar sección</button>
+              <button type="button" class="btn btn-primary" onclick="gradeSection('${sectionId}')">✓ Corregir esta sección</button>
+            </div>
+          </div>
+          <div id="summary-${sectionId}" class="summary-card hidden"></div>
+        </div>
+      `;
+
+      container.innerHTML = html;
+
+      sec.blocks.forEach(block => {
+        if (block.type === 'match') {
+          initMatchBlock(block);
+        } else if (block.type === 'build') {
+          block.items.forEach(item => {
+            const key = `${sectionId}-build-${item.num}`;
+            appState.builds[key] = { placed: [] };
+            renderBuildExercise(sectionId, item);
+          });
+        } else if (block.type === 'error') {
+          block.items.forEach(item => {
+            appState.errors[`${sectionId}-err-${item.num}`] = { selectedSeg: null };
+          });
+        } else if (block.type === 'classify') {
+          block.items.forEach(item => {
+            appState.classify[`${sectionId}-cls-${item.num}`] = null;
+          });
+        }
+      });
+    }
+
+    function renderFillItemHTML(sectionId, item, isChallenge = false) {
+      const exId = `${sectionId}-ex-${item.num}`;
+      let sentenceHtml = '';
+      item.parts.forEach((part, idx) => {
+        sentenceHtml += `<span>${part}</span>`;
+        if (idx < item.gaps.length) {
+          const w = item.gaps[idx].width || 'w-md';
+          sentenceHtml += `<input type="text" id="${exId}-gap-${idx}" autocomplete="off" spellcheck="false" placeholder="..." class="gap-input ${w}" aria-label="Ejercicio ${item.num} hueco ${idx + 1}" />`;
+        }
+      });
+
+      const itemCls = isChallenge ? 'exercise-item challenge-item' : 'exercise-item';
+      const numCls = isChallenge ? 'ex-num gold-num' : 'ex-num';
+
+      return `
+        <div id="${exId}" class="${itemCls}">
+          <div class="exercise-row">
+            <span class="${numCls}">${item.num}</span>
+            <div class="ex-body">
+              <div class="sentence-line">${sentenceHtml}</div>
+              <div id="${exId}-feedback" class="feedback-slot hidden"></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTransformItemHTML(sectionId, item) {
+      const exId = `${sectionId}-ex-${item.num}`;
+      return `
+        <div id="${exId}" class="exercise-item challenge-item">
+          <div class="exercise-row">
+            <span class="ex-num gold-num">${item.num}</span>
+            <div class="ex-body">
+              <div class="transform-prompt">${item.original}</div>
+              <input type="text" id="${exId}-input" autocomplete="off" spellcheck="false" placeholder="Escribe la oración completa..." class="gap-input w-full" />
+              <div id="${exId}-feedback" class="feedback-slot hidden"></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTranslateItemHTML(sectionId, item, isChallenge = false) {
+      const exId = `${sectionId}-ex-${item.num}`;
+      const itemCls = isChallenge ? 'exercise-item challenge-item' : 'exercise-item';
+      const numCls = isChallenge ? 'ex-num gold-num' : 'ex-num';
+
+      return `
+        <div id="${exId}" class="${itemCls}">
+          <div class="exercise-row">
+            <span class="${numCls}">${item.num}</span>
+            <div class="ex-body stack-sm">
+              <p style="margin: 0; font-size: 0.94rem; font-weight: 600; color: var(--navy);">«${item.prompt}»</p>
+              <input type="text" id="${exId}-input" autocomplete="off" spellcheck="false" placeholder="Escribe la traducción en inglés..." class="gap-input w-full" />
+              <div id="${exId}-feedback" class="feedback-slot hidden" style="margin-top: 0.25rem;"></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBlock(sectionId, block) {
+      let bodyHtml = '';
+
+      if (block.type === 'fill') {
+        bodyHtml = `<div class="stack-md">${block.items.map(item => renderFillItemHTML(sectionId, item)).join('')}</div>`;
+      }
+
+      else if (block.type === 'classify') {
+        bodyHtml = `<div class="classify-grid cols-2">`;
+        block.items.forEach(item => {
+          const exId = `${sectionId}-ex-${item.num}`;
+          const btnsHtml = item.options.map((opt, idx) => `
+            <button type="button" id="${exId}-opt-${idx}" data-val="${opt}" class="choice-btn"
+              onclick="selectClassify('${sectionId}', ${item.num}, ${idx})">${opt}</button>
+          `).join('');
+
+          bodyHtml += `
+            <div id="${exId}" class="classify-card">
+              <div class="classify-top">
+                <span class="ex-num">${item.num}</span>
+                <div class="classify-prompt">${item.prompt}</div>
+              </div>
+              <div class="classify-btns">${btnsHtml}</div>
+              <div id="${exId}-feedback" class="feedback-slot hidden" style="margin-top: 0;"></div>
+            </div>
+          `;
+        });
+        bodyHtml += `</div>`;
+      }
+
+      else if (block.type === 'match') {
+        const rightMap = {};
+        block.pairs.forEach(p => { rightMap[p.rightId] = p; });
+        const orderedRight = block.rightOrder.map(id => rightMap[id]);
+
+        bodyHtml = `
+          <div class="stack-md">
+            <div class="match-toolbar">
+              <span>💡 Pulsa una tarjeta de la <strong>izquierda</strong> y luego su pareja en la <strong>derecha</strong>. Pulsa de nuevo una tarjeta unida para deshacer o cambiar la flecha.</span>
+              <button type="button" class="btn-link" onclick="clearMatchBlock('${block.id}')">Limpiar flechas</button>
+            </div>
+
+            <div id="match-wrap-${block.id}" class="match-wrap">
+              <svg id="match-svg-${block.id}" class="match-svg">
+                <defs>
+                  <marker id="arrow-pending-${block.id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#C59B27" />
+                  </marker>
+                  <marker id="arrow-ok-${block.id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E8449" />
+                  </marker>
+                  <marker id="arrow-err-${block.id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#C0392B" />
+                  </marker>
+                </defs>
+                <g id="match-lines-${block.id}"></g>
+              </svg>
+
+              <div class="match-columns">
+                <div class="match-col">
+                  ${block.pairs.map(p => `
+                    <button type="button" id="left-${block.id}-${p.leftId}" data-left="${p.leftId}"
+                      class="match-card left-card" onclick="handleMatchLeftClick('${block.id}', '${p.leftId}')">
+                      <span class="match-badge">${p.num}</span>
+                      <span class="match-text">${p.left}</span>
+                    </button>
+                  `).join('')}
+                </div>
+                <div class="match-col">
+                  ${orderedRight.map((p, idx) => `
+                    <button type="button" id="right-${block.id}-${p.rightId}" data-right="${p.rightId}"
+                      class="match-card right-card" onclick="handleMatchRightClick('${block.id}', '${p.rightId}')">
+                      <span class="match-badge">${String.fromCharCode(65 + idx)}</span>
+                      <span class="match-text">${p.right}</span>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+
+            <div id="match-feedback-${block.id}" class="feedback-slot hidden stack-sm"></div>
+          </div>
+        `;
+      }
+
+      else if (block.type === 'build') {
+        bodyHtml = `<div class="stack-md">`;
+        block.items.forEach(item => {
+          const exId = `${sectionId}-ex-${item.num}`;
+          bodyHtml += `
+            <div id="${exId}" class="exercise-item">
+              <div class="exercise-row">
+                <span class="ex-num">${item.num}</span>
+                <div class="ex-body">
+                  <div class="build-header">
+                    <span class="build-label">Tu oración:</span>
+                    <button type="button" class="btn-link" onclick="clearBuildExercise('${sectionId}', ${item.num})">Limpiar frase</button>
+                  </div>
+                  <div id="${sectionId}-build-zone-${item.num}" class="build-zone"></div>
+                  <div id="${sectionId}-build-bank-${item.num}" class="build-bank"></div>
+                  <div id="${exId}-feedback" class="feedback-slot hidden"></div>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+        bodyHtml += `</div>`;
+      }
+
+      else if (block.type === 'error') {
+        bodyHtml = `<div class="stack-md">`;
+        block.items.forEach(item => {
+          const exId = `${sectionId}-ex-${item.num}`;
+          const segBtns = item.segments.map((seg, idx) => `
+            <button type="button" id="${exId}-seg-${idx}" class="err-seg-btn" onclick="selectErrorSegment('${sectionId}', ${item.num}, ${idx})">${seg}</button>
+          `).join('');
+
+          bodyHtml += `
+            <div id="${exId}" class="exercise-item">
+              <div class="exercise-row">
+                <span class="ex-num">${item.num}</span>
+                <div class="ex-body">
+                  <div class="error-segments">${segBtns}</div>
+                  <div class="error-fix-row">
+                    <label for="${exId}-fix"><strong>Corrección del bloque marcado:</strong></label>
+                    <input type="text" id="${exId}-fix" autocomplete="off" spellcheck="false" placeholder="Escribe la forma correcta..." class="gap-input w-md" />
+                  </div>
+                  <div id="${exId}-feedback" class="feedback-slot hidden"></div>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+        bodyHtml += `</div>`;
+      }
+
+      else if (block.type === 'translate') {
+        bodyHtml = `<div class="stack-md">${block.items.map(item => renderTranslateItemHTML(sectionId, item)).join('')}</div>`;
+      }
+
+      else if (block.type === 'cloze') {
+        const paraHtml = block.paragraphs.map(para => {
+          const inner = para.map(seg => {
+            if (seg.text) return `<span>${seg.text}</span>`;
+            const w = seg.width || 'w-sm';
+            return `
+              <span class="cloze-unit">
+                <span class="cloze-num">${seg.num}</span>
+                <input type="text" id="${sectionId}-cloze-${seg.num}" autocomplete="off" spellcheck="false" placeholder="..." class="gap-input ${w}" aria-label="Hueco ${seg.num} (${seg.verb})" />
+                <span class="verb-hint">(${seg.verb})</span>
+              </span>
+            `;
+          }).join('');
+          return `<p class="cloze-paragraph">${inner}</p>`;
+        }).join('');
+
+        bodyHtml = `
+          <div class="stack-md">
+            <div class="cloze-paper">
+              <h4 class="cloze-title"><span>⚓</span><span>${block.storyTitle}</span></h4>
+              ${paraHtml}
+            </div>
+            <div id="${sectionId}-cloze-feedback" class="feedback-slot hidden stack-sm"></div>
+          </div>
+        `;
+      }
+
+      else if (block.type === 'challenge_group') {
+        bodyHtml = `
+          <div class="stack-md">
+            <div class="subblock-title">✦ Parte A · Doble hueco combinado (Ejercicios 11 al 14)</div>
+            <div class="stack-md">${block.doubleGapItems.map(item => renderFillItemHTML(sectionId, item, true)).join('')}</div>
+
+            <div class="subblock-title">✦ Parte B · Transformaciones y correcciones avanzadas (Ejercicios 15 al 17)</div>
+            <div class="stack-md">${block.transformItems.map(item => renderTransformItemHTML(sectionId, item)).join('')}</div>
+
+            <div class="subblock-title">✦ Parte C · Traducciones de examen ES → EN (Ejercicios 18 al 20)</div>
+            <div class="stack-md">${block.translateItems.map(item => renderTranslateItemHTML(sectionId, item, true)).join('')}</div>
+          </div>
+        `;
+      }
+
+      const isChallengeCard = block.type === 'challenge_group';
+      const wrapperCls = isChallengeCard ? 'card challenge-card' : 'card';
+      const pillHtml = isChallengeCard
+        ? `<span class="gold-badge">${block.letter}</span>`
+        : `<span class="eyebrow-pill" style="margin-bottom: 0.45rem;">${block.letter}</span>`;
+
+      return `
+        <div class="${wrapperCls}">
+          <div class="block-divider">
+            ${pillHtml}
+            <h3 class="card-title">${block.title}</h3>
+            <p style="margin: 0.35rem 0 0; font-size: 0.86rem; color: var(--muted);">${block.instruction}</p>
+          </div>
+          ${bodyHtml}
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       5. INTERACTIVIDAD: SELECTOR, ERRORES, FLECHAS SVG Y WORD TILES
+       ========================================================================= */
+    function selectClassify(sectionId, num, optIdx) {
+      const exId = `${sectionId}-ex-${num}`;
+      const card = document.getElementById(exId);
+      const btn = document.getElementById(`${exId}-opt-${optIdx}`);
+      if (!card || !btn) return;
+      appState.classify[`${sectionId}-cls-${num}`] = btn.dataset.val;
+      card.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected', 'graded-ok', 'graded-err'));
+      btn.classList.add('selected');
+    }
+
+    function selectErrorSegment(sectionId, num, segIdx) {
+      appState.errors[`${sectionId}-err-${num}`] = { selectedSeg: segIdx };
+      const exId = `${sectionId}-ex-${num}`;
+      const card = document.getElementById(exId);
+      if (!card) return;
+      card.querySelectorAll('.err-seg-btn').forEach((btn, idx) => {
+        btn.classList.remove('selected', 'graded-ok', 'graded-err');
+        if (idx === segIdx) btn.classList.add('selected');
+      });
+    }
+
+    /* --- Flechas SVG --- */
+    function initMatchBlock(block) {
+      appState.matches[block.id] = {
+        selectedLeft: null,
+        links: {},
+        graded: false,
+        results: {}
+      };
+      const wrap = document.getElementById(`match-wrap-${block.id}`);
+      if (wrap && typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(() => drawMatchLines(block.id));
+        ro.observe(wrap);
+        resizeObservers.push(ro);
+      }
+    }
+
+    function handleMatchLeftClick(blockId, leftId) {
+      const st = appState.matches[blockId];
+      if (!st) return;
+      if (st.selectedLeft === leftId) {
+        st.selectedLeft = null;
+      } else if (st.links[leftId] && !st.selectedLeft) {
+        delete st.links[leftId];
+        st.selectedLeft = leftId;
+      } else {
+        st.selectedLeft = leftId;
+      }
+      st.graded = false;
+      updateMatchVisuals(blockId);
+    }
+
+    function handleMatchRightClick(blockId, rightId) {
+      const st = appState.matches[blockId];
+      if (!st) return;
+      if (st.selectedLeft) {
+        Object.keys(st.links).forEach(lId => {
+          if (st.links[lId] === rightId) delete st.links[lId];
+        });
+        st.links[st.selectedLeft] = rightId;
+        st.selectedLeft = null;
+        st.graded = false;
+        updateMatchVisuals(blockId);
+      } else {
+        const connectedLeft = Object.keys(st.links).find(lId => st.links[lId] === rightId);
+        if (connectedLeft) {
+          delete st.links[connectedLeft];
+          st.graded = false;
+          updateMatchVisuals(blockId);
+        }
+      }
+    }
+
+    function clearMatchBlock(blockId) {
+      const st = appState.matches[blockId];
+      if (!st) return;
+      st.selectedLeft = null;
+      st.links = {};
+      st.graded = false;
+      st.results = {};
+      const fb = document.getElementById(`match-feedback-${blockId}`);
+      if (fb) {
+        fb.innerHTML = '';
+        fb.classList.add('hidden');
+      }
+      updateMatchVisuals(blockId);
+    }
+
+    function updateMatchVisuals(blockId) {
+      const st = appState.matches[blockId];
+      const wrap = document.getElementById(`match-wrap-${blockId}`);
+      if (!st || !wrap) return;
+      const usedRights = new Set(Object.values(st.links));
+
+      wrap.querySelectorAll('.left-card').forEach(btn => {
+        const lId = btn.dataset.left;
+        btn.classList.remove('selected', 'linked', 'graded-ok', 'graded-err');
+        if (st.graded) {
+          btn.classList.add(st.results[lId] ? 'graded-ok' : 'graded-err');
+        } else if (st.selectedLeft === lId) {
+          btn.classList.add('selected');
+        } else if (st.links[lId]) {
+          btn.classList.add('linked');
+        }
+      });
+
+      wrap.querySelectorAll('.right-card').forEach(btn => {
+        const rId = btn.dataset.right;
+        btn.classList.remove('linked', 'graded-ok', 'graded-err');
+        if (st.graded) {
+          const linkedLeft = Object.keys(st.links).find(lId => st.links[lId] === rId);
+          if (linkedLeft) {
+            btn.classList.add(st.results[linkedLeft] ? 'graded-ok' : 'graded-err');
+          }
+        } else if (usedRights.has(rId)) {
+          btn.classList.add('linked');
+        }
+      });
+
+      drawMatchLines(blockId);
+    }
+
+    function drawMatchLines(blockId) {
+      const st = appState.matches[blockId];
+      const wrap = document.getElementById(`match-wrap-${blockId}`);
+      const group = document.getElementById(`match-lines-${blockId}`);
+      if (!st || !wrap || !group) return;
+
+      const wrapRect = wrap.getBoundingClientRect();
+      if (wrapRect.width === 0 || wrapRect.height === 0) return;
+
+      group.innerHTML = '';
+
+      Object.entries(st.links).forEach(([leftId, rightId]) => {
+        const leftEl = document.getElementById(`left-${blockId}-${leftId}`);
+        const rightEl = document.getElementById(`right-${blockId}-${rightId}`);
+        if (!leftEl || !rightEl) return;
+
+        const lRect = leftEl.getBoundingClientRect();
+        const rRect = rightEl.getBoundingClientRect();
+
+        const x1 = lRect.right - wrapRect.left;
+        const y1 = lRect.top + lRect.height / 2 - wrapRect.top;
+        const x2 = rRect.left - wrapRect.left - 3;
+        const y2 = rRect.top + rRect.height / 2 - wrapRect.top;
+
+        const dx = Math.max(22, (x2 - x1) * 0.45);
+        const pathData = `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
+
+        let color = '#C59B27';
+        let marker = `arrow-pending-${blockId}`;
+        if (st.graded) {
+          if (st.results[leftId]) {
+            color = '#1E8449';
+            marker = `arrow-ok-${blockId}`;
+          } else {
+            color = '#C0392B';
+            marker = `arrow-err-${blockId}`;
+          }
+        }
+
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', pathData);
+        path.setAttribute('fill', 'none');
+        path.setAttribute('stroke', color);
+        path.setAttribute('stroke-width', '2.6');
+        path.setAttribute('stroke-linecap', 'round');
+        path.setAttribute('marker-end', `url(#${marker})`);
+        group.appendChild(path);
+
+        const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        dot.setAttribute('cx', x1);
+        dot.setAttribute('cy', y1);
+        dot.setAttribute('r', '3.5');
+        dot.setAttribute('fill', color);
+        group.appendChild(dot);
+      });
+    }
+
+    function redrawAllMatches() {
+      Object.keys(appState.matches).forEach(drawMatchLines);
+    }
+
+    /* --- Word Tiles --- */
+    function renderBuildExercise(sectionId, item) {
+      const key = `${sectionId}-build-${item.num}`;
+      const st = appState.builds[key];
+      const zone = document.getElementById(`${sectionId}-build-zone-${item.num}`);
+      const bank = document.getElementById(`${sectionId}-build-bank-${item.num}`);
+      if (!st || !zone || !bank) return;
+
+      if (st.placed.length === 0) {
+        zone.innerHTML = `<span class="build-placeholder">Haz clic en las palabras de abajo para construir la frase...</span>`;
+      } else {
+        zone.innerHTML = st.placed.map((wordIdx, pos) => `
+          <button type="button" class="word-tile tile-placed" onclick="removeWordTile('${sectionId}', ${item.num}, ${pos})">
+            ${item.words[wordIdx]}
+          </button>
+        `).join('');
+      }
+
+      bank.innerHTML = item.words.map((word, idx) => {
+        const used = st.placed.includes(idx);
+        return `
+          <button type="button" class="word-tile tile-bank" ${used ? 'disabled' : ''} onclick="addWordTile('${sectionId}', ${item.num}, ${idx})">
+            ${word}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function findBuildItem(sectionId, num) {
+      const sec = SECTIONS_DATA[sectionId];
+      for (const b of sec.blocks) {
+        if (b.type === 'build') {
+          const found = b.items.find(i => i.num === num);
+          if (found) return found;
+        }
+      }
+      return null;
+    }
+
+    function addWordTile(sectionId, num, wordIdx) {
+      const key = `${sectionId}-build-${num}`;
+      const st = appState.builds[key];
+      const item = findBuildItem(sectionId, num);
+      if (!st || !item || st.placed.includes(wordIdx)) return;
+      st.placed.push(wordIdx);
+      renderBuildExercise(sectionId, item);
+    }
+
+    function removeWordTile(sectionId, num, pos) {
+      const key = `${sectionId}-build-${num}`;
+      const st = appState.builds[key];
+      const item = findBuildItem(sectionId, num);
+      if (!st || !item) return;
+      st.placed.splice(pos, 1);
+      renderBuildExercise(sectionId, item);
+    }
+
+    function clearBuildExercise(sectionId, num) {
+      const key = `${sectionId}-build-${num}`;
+      const item = findBuildItem(sectionId, num);
+      if (!appState.builds[key] || !item) return;
+      appState.builds[key].placed = [];
+      renderBuildExercise(sectionId, item);
+    }
+
+    /* =========================================================================
+       6. CORRECCIÓN INTELIGENTE BAJO DEMANDA
+       ========================================================================= */
+    function renderFeedbackBox(isCorrect, correctDisplay, explanation, extraTip = '', gapBreakdown = null, prefix = '') {
+      if (isCorrect) {
+        return `
+          <div class="fb-ok">
+            <span class="fb-icon fb-icon-ok">✓</span>
+            <span>${prefix ? `<strong>${prefix}:</strong> ` : ''}¡Correcto! ${correctDisplay ? `(${correctDisplay})` : 'Muy bien hecho.'}</span>
+          </div>
+        `;
+      }
+
+      let breakdownHtml = '';
+      if (Array.isArray(gapBreakdown) && gapBreakdown.length > 1) {
+        breakdownHtml = `
+          <div class="fb-gap-list">
+            ${gapBreakdown.map(g => `
+              <span class="fb-gap-pill ${g.ok ? 'ok' : 'err'}">
+                ${g.label}: ${g.ok ? '✓ correcto' : `✕ esperado «${g.display}»`}
+              </span>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="fb-err">
+          <div class="fb-err-head">
+            <span class="fb-icon fb-icon-err">✕</span>
+            <div>
+              ${prefix ? `<strong>${prefix} — </strong>` : ''}Respuesta correcta: <span class="fb-answer">${correctDisplay}</span>
+            </div>
+          </div>
+          ${breakdownHtml}
+          ${extraTip ? `<div class="fb-tip">${extraTip}</div>` : ''}
+          <div class="fb-expl"><strong>Explicación:</strong> ${explanation}</div>
+        </div>
+      `;
+    }
+
+    function setCardStatus(el, isCorrect) {
+      if (!el) return;
+      el.classList.remove('is-correct', 'is-wrong');
+      el.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
+    }
+
+    function gradeFillItem(sectionId, item) {
+      const exId = `${sectionId}-ex-${item.num}`;
+      const card = document.getElementById(exId);
+      const fb = document.getElementById(`${exId}-feedback`);
+      let allOk = true;
+      let combined = '';
+      const breakdown = [];
+
+      item.gaps.forEach((gap, idx) => {
+        const input = document.getElementById(`${exId}-gap-${idx}`);
+        const val = input ? input.value : '';
+        combined += ' ' + val;
+        const ok = isMatchAny(val, gap.accepted);
+        if (!ok) allOk = false;
+        breakdown.push({ label: `Hueco ${idx + 1}`, ok, display: gap.display });
+        if (input) {
+          input.classList.remove('input-ok', 'input-err');
+          input.classList.add(ok ? 'input-ok' : 'input-err');
+        }
+      });
+
+      setCardStatus(card, allOk);
+      const displayAns = item.gaps.map(g => g.display).join(' / ');
+      const tip = allOk ? '' : getDiagnosticTip(combined.trim(), displayAns, item.contextType);
+      if (fb) {
+        fb.innerHTML = renderFeedbackBox(allOk, displayAns, item.explanation, tip, breakdown);
+        fb.classList.remove('hidden');
+      }
+      return allOk ? 1 : 0;
+    }
+
+    function gradeInputItem(sectionId, item) {
+      const exId = `${sectionId}-ex-${item.num}`;
+      const card = document.getElementById(exId);
+      const input = document.getElementById(`${exId}-input`);
+      const fb = document.getElementById(`${exId}-feedback`);
+      const val = input ? input.value : '';
+      const ok = isMatchAny(val, item.accepted);
+
+      if (input) {
+        input.classList.remove('input-ok', 'input-err');
+        input.classList.add(ok ? 'input-ok' : 'input-err');
+      }
+
+      setCardStatus(card, ok);
+      const tip = ok ? '' : getDiagnosticTip(val, item.display, item.contextType);
+      if (fb) {
+        fb.innerHTML = renderFeedbackBox(ok, item.display, item.explanation, tip);
+        fb.classList.remove('hidden');
+      }
+      return ok ? 1 : 0;
+    }
+
+    function gradeSection(sectionId) {
+      const sec = SECTIONS_DATA[sectionId];
+      if (!sec) return;
+
+      let score = 0;
+      const total = sec.total;
+
+      sec.blocks.forEach(block => {
+        if (block.type === 'fill') {
+          block.items.forEach(item => { score += gradeFillItem(sectionId, item); });
+        }
+
+        else if (block.type === 'classify') {
+          block.items.forEach(item => {
+            const key = `${sectionId}-cls-${item.num}`;
+            const exId = `${sectionId}-ex-${item.num}`;
+            const card = document.getElementById(exId);
+            const fb = document.getElementById(`${exId}-feedback`);
+            const chosen = appState.classify[key];
+            const ok = chosen === item.answer;
+
+            card.querySelectorAll('.choice-btn').forEach(b => {
+              b.classList.remove('selected', 'graded-ok', 'graded-err');
+              if (b.dataset.val === item.answer) {
+                b.classList.add('graded-ok');
+              } else if (b.dataset.val === chosen && !ok) {
+                b.classList.add('graded-err');
+              }
+            });
+
+            if (ok) score++;
+            setCardStatus(card, ok);
+            const tip = chosen ? '' : 'No has seleccionado ninguna opción.';
+            if (fb) {
+              fb.innerHTML = renderFeedbackBox(ok, item.answer, item.explanation, tip);
+              fb.classList.remove('hidden');
+            }
+          });
+        }
+
+        else if (block.type === 'match') {
+          const st = appState.matches[block.id];
+          const fb = document.getElementById(`match-feedback-${block.id}`);
+          st.selectedLeft = null;
+          st.graded = true;
+          st.results = {};
+
+          let fbHtml = '';
+          block.pairs.forEach(pair => {
+            const chosen = st.links[pair.leftId];
+            const ok = chosen === pair.rightId;
+            st.results[pair.leftId] = ok;
+            if (ok) score++;
+
+            if (ok) {
+              fbHtml += renderFeedbackBox(true, '', '', '', null, `Ej. ${pair.num}`);
+            } else {
+              const tip = chosen ? '' : 'No has unido esta tarjeta con ninguna opción de la derecha.';
+              fbHtml += renderFeedbackBox(false, `${pair.left} → ${pair.right}`, pair.explanation, tip, null, `Ej. ${pair.num}`);
+            }
+          });
+
+          updateMatchVisuals(block.id);
+          if (fb) {
+            fb.innerHTML = fbHtml;
+            fb.classList.remove('hidden');
+          }
+        }
+
+        else if (block.type === 'build') {
+          block.items.forEach(item => {
+            const key = `${sectionId}-build-${item.num}`;
+            const exId = `${sectionId}-ex-${item.num}`;
+            const card = document.getElementById(exId);
+            const fb = document.getElementById(`${exId}-feedback`);
+            const placed = appState.builds[key]?.placed || [];
+            const sentence = placed.map(idx => item.words[idx]).join(' ');
+            const ok = isMatchAny(sentence, item.accepted);
+
+            if (ok) score++;
+            setCardStatus(card, ok);
+            const tip = ok || placed.length > 0 ? '' : 'Has dejado la frase sin ordenar.';
+            if (fb) {
+              fb.innerHTML = renderFeedbackBox(ok, item.display, item.explanation, tip);
+              fb.classList.remove('hidden');
+            }
+          });
+        }
+
+        else if (block.type === 'error') {
+          block.items.forEach(item => {
+            const key = `${sectionId}-err-${item.num}`;
+            const exId = `${sectionId}-ex-${item.num}`;
+            const card = document.getElementById(exId);
+            const input = document.getElementById(`${exId}-fix`);
+            const fb = document.getElementById(`${exId}-feedback`);
+
+            const chosenSeg = appState.errors[key]?.selectedSeg;
+            const segOk = chosenSeg === item.wrongIndex;
+            const fixVal = input ? input.value : '';
+            const fixOk = isMatchAny(fixVal, item.accepted);
+            const bothOk = segOk && fixOk;
+
+            card.querySelectorAll('.err-seg-btn').forEach((btn, idx) => {
+              btn.classList.remove('selected', 'graded-ok', 'graded-err');
+              if (idx === item.wrongIndex) {
+                btn.classList.add('graded-ok');
+              } else if (idx === chosenSeg && !segOk) {
+                btn.classList.add('graded-err');
+              }
+            });
+
+            if (input) {
+              input.classList.remove('input-ok', 'input-err');
+              input.classList.add(fixOk ? 'input-ok' : 'input-err');
+            }
+
+            if (bothOk) score++;
+            setCardStatus(card, bothOk);
+
+            const breakdown = [
+              { label: 'Paso 1 (Bloque erróneo)', ok: segOk, display: item.segments[item.wrongIndex] },
+              { label: 'Paso 2 (Corrección)', ok: fixOk, display: item.display }
+            ];
+            let tip = '';
+            if (chosenSeg === null || chosenSeg === undefined) {
+              tip = 'Haz clic primero en el bloque de la frase que contiene el error.';
+            } else if (!fixVal.trim()) {
+              tip = 'Has marcado el bloque, pero te falta escribir la corrección en el campo de texto.';
+            }
+
+            if (fb) {
+              fb.innerHTML = renderFeedbackBox(bothOk, `«${item.segments[item.wrongIndex]}» → ${item.display}`, item.explanation, tip, breakdown);
+              fb.classList.remove('hidden');
+            }
+          });
+        }
+
+        else if (block.type === 'translate') {
+          block.items.forEach(item => { score += gradeInputItem(sectionId, item); });
+        }
+
+        else if (block.type === 'cloze') {
+          const fbContainer = document.getElementById(`${sectionId}-cloze-feedback`);
+          let fbHtml = '';
+
+          block.paragraphs.forEach(para => {
+            para.forEach(seg => {
+              if (!seg.num) return;
+              const input = document.getElementById(`${sectionId}-cloze-${seg.num}`);
+              const val = input ? input.value : '';
+              const ok = isMatchAny(val, seg.accepted);
+
+              if (input) {
+                input.classList.remove('input-ok', 'input-err');
+                input.classList.add(ok ? 'input-ok' : 'input-err');
+              }
+
+              if (ok) {
+                score++;
+                fbHtml += renderFeedbackBox(true, seg.display, '', '', null, `Hueco ${seg.num} (${seg.verb})`);
+              } else {
+                const tip = getDiagnosticTip(val, seg.display, seg.contextType);
+                fbHtml += renderFeedbackBox(false, seg.display, seg.explanation, tip, null, `Hueco ${seg.num} (${seg.verb})`);
+              }
+            });
+          });
+
+          if (fbContainer) {
+            fbContainer.innerHTML = fbHtml;
+            fbContainer.classList.remove('hidden');
+          }
+        }
+
+        else if (block.type === 'challenge_group') {
+          block.doubleGapItems.forEach(item => { score += gradeFillItem(sectionId, item); });
+          block.transformItems.forEach(item => { score += gradeInputItem(sectionId, item); });
+          block.translateItems.forEach(item => { score += gradeInputItem(sectionId, item); });
+        }
+      });
+
+      appState.scores[sectionId] = score;
+      showSectionSummary(sectionId, score, total);
+      updateGlobalProgress();
+
+      const summaryEl = document.getElementById(`summary-${sectionId}`);
+      if (summaryEl) {
+        summaryEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function showSectionSummary(sectionId, score, total) {
+      const el = document.getElementById(`summary-${sectionId}`);
+      if (!el) return;
+
+      const pct = Math.round((score / total) * 100);
+      const grade10 = ((score / total) * 10).toFixed(1).replace('.0', '');
+      let cls = 'lvl-mid';
+      let barBg = 'linear-gradient(90deg, #C59B27, #E3C565)';
+      let message = '¡Buen progreso! Revisa las explicaciones en rojo (especialmente stative verbs y auxiliares) y vuelve a intentarlo.';
+
+      if (pct >= 90) {
+        cls = 'lvl-high';
+        barBg = 'linear-gradient(90deg, #2D5A4C, #1E8449)';
+        message = '¡Sobresaliente, nivel Wisdom Corner Academy! Dominas el contraste entre Present Simple y Present Continuous.';
+      } else if (pct >= 70) {
+        cls = 'lvl-good';
+        barBg = 'linear-gradient(90deg, #2D5A4C, #3C7362)';
+        message = '¡Muy buen resultado! Repasa los pequeños detalles fallados para llegar al 10.';
+      } else if (pct < 50) {
+        cls = 'lvl-low';
+        barBg = 'linear-gradient(90deg, #C0392B, #C59B27)';
+        message = 'Te recomendamos repasar la «Guía de Teoría» (palabras clave, stative verbs y tabla de estructuras) antes de repetirlo.';
+      }
+
+      el.className = `summary-card ${cls}`;
+      el.innerHTML = `
+        <div class="summary-top">
+          <div>
+            <div style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.85;">Resultado de la sección</div>
+            <div class="summary-score">
+              ${score} / ${total} aciertos
+              <span class="summary-grade-pill">Nota: ${grade10} / 10 (${pct}%)</span>
+            </div>
+          </div>
+          <p class="summary-msg">${message}</p>
+        </div>
+        <div class="summary-bar-track">
+          <div class="summary-bar-fill" style="width: ${pct}%; background: ${barBg};"></div>
+        </div>
+      `;
+    }
+
+    function updateGlobalProgress() {
+      const ids = ['tab1', 'tab2', 'tab3', 'tab4'];
+      const grandTotal = 80;
+      let totalCorrect = 0;
+
+      ids.forEach(id => {
+        const sc = appState.scores[id];
+        const max = SECTIONS_DATA[id].total;
+        const badge = document.getElementById(`badge-${id}`);
+
+        if (sc !== null) {
+          totalCorrect += sc;
+          if (badge) {
+            badge.textContent = `${sc}/${max}`;
+            badge.classList.remove('graded-high', 'graded-mid');
+            badge.classList.add(sc / max >= 0.7 ? 'graded-high' : 'graded-mid');
+          }
+        } else if (badge) {
+          badge.textContent = `0/${max}`;
+          badge.classList.remove('graded-high', 'graded-mid');
+        }
+      });
+
+      const pct = Math.round((totalCorrect / grandTotal) * 100);
+      document.getElementById('global-score-text').textContent = `${totalCorrect} / ${grandTotal}`;
+      document.getElementById('global-percent').textContent = `${pct}%`;
+      document.getElementById('global-progress-bar').style.width = `${pct}%`;
+    }
+
+    /* =========================================================================
+       7. MODAL DE REINICIO Y NAVEGACIÓN POR PESTAÑAS
+       ========================================================================= */
+    function openResetModal(sectionId) {
+      appState.pendingReset = sectionId;
+      document.getElementById('reset-modal').classList.add('open');
+    }
+
+    function closeResetModal() {
+      appState.pendingReset = null;
+      document.getElementById('reset-modal').classList.remove('open');
+    }
+
+    function confirmResetSection() {
+      const id = appState.pendingReset;
+      closeResetModal();
+      if (!id) return;
+
+      appState.scores[id] = null;
+      renderSection(id);
+      updateGlobalProgress();
+      requestAnimationFrame(redrawAllMatches);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchTab(tabId) {
+      appState.activeTab = tabId;
+
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === `panel-${tabId}`);
+      });
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      requestAnimationFrame(() => {
+        redrawAllMatches();
+        setTimeout(redrawAllMatches, 120);
+      });
+    }
+
+    /* =========================================================================
+       8. INICIALIZACIÓN
+       ========================================================================= */
+    document.addEventListener('DOMContentLoaded', () => {
+      renderSection('tab1');
+      renderSection('tab2');
+      renderSection('tab3');
+      renderSection('tab4');
+      updateGlobalProgress();
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById('modal-cancel').addEventListener('click', closeResetModal);
+      document.getElementById('modal-confirm').addEventListener('click', confirmResetSection);
+      document.getElementById('reset-modal').addEventListener('click', e => {
+        if (e.target.id === 'reset-modal') closeResetModal();
+      });
+
+      window.addEventListener('resize', () => {
+        requestAnimationFrame(redrawAllMatches);
+      });
+    });
+  </script>
+</body>
+</html>
