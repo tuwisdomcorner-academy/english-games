@@ -1,0 +1,3966 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wisdom Corner Academy — Relative Clauses (Oraciones de Relativo)</title>
+
+  <!-- Google Fonts: Playfair Display (títulos académicos) + Plus Jakarta Sans (interfaz y lectura) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS — IDENTIDAD WISDOM CORNER ACADEMY
+       ========================================================================= */
+    :root {
+      --parchment: #FAF8F5;
+      --cream: #F3EFE6;
+      --white: #FFFFFF;
+      --ink: #1E293B;
+      --muted: #526074;
+      --navy: #1B365D;
+      --navy-dark: #122644;
+      --navy-light: #2A4E82;
+      --forest: #2D5A4C;
+      --forest-light: #3C7362;
+      --forest-soft: #EBF4F0;
+      --gold: #C59B27;
+      --gold-dark: #8A6914;
+      --gold-light: #E3C565;
+      --gold-soft: #FBF5E6;
+      --border: #E8E2D6;
+      --ok: #1E8449;
+      --ok-soft: #EAF7EF;
+      --ok-border: #A3D9B1;
+      --err: #C0392B;
+      --err-soft: #FDEDEC;
+      --err-border: #F2B8B5;
+      --shadow-card: 0 4px 20px -2px rgba(27, 54, 93, 0.06), 0 1px 4px rgba(27, 54, 93, 0.04);
+      --shadow-soft: 0 2px 10px rgba(27, 54, 93, 0.05);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--parchment);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: var(--gold-soft);
+      color: var(--navy);
+    }
+
+    .container {
+      max-width: 1060px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 1.5rem;
+      }
+    }
+
+    /* =========================================================================
+       2. CABECERA INSTITUCIONAL Y MARCADOR GLOBAL
+       ========================================================================= */
+    .site-header {
+      background: var(--navy);
+      color: var(--white);
+      border-bottom: 3px solid var(--gold);
+      box-shadow: 0 4px 18px rgba(18, 38, 68, 0.22);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .header-inner {
+      padding: 0.9rem 0 0.75rem;
+    }
+
+    .header-top {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    @media (min-width: 820px) {
+      .header-top {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .logo-frame {
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
+      background: rgba(18, 38, 68, 0.85);
+      border: 1px solid rgba(197, 155, 39, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .logo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 8px rgba(197, 155, 39, 0.55));
+    }
+
+    .logo-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+    }
+
+    .logo-fallback.visible {
+      display: flex;
+    }
+
+    .brand-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .academy-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: var(--gold-light);
+    }
+
+    .level-pill {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(197, 155, 39, 0.22);
+      color: var(--gold-light);
+      border: 1px solid rgba(197, 155, 39, 0.5);
+    }
+
+    .brand-title {
+      margin: 0.15rem 0 0;
+      font-family: var(--font-serif);
+      font-size: 1.38rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--white);
+    }
+
+    @media (min-width: 640px) {
+      .brand-title {
+        font-size: 1.62rem;
+      }
+    }
+
+    .brand-subtitle {
+      margin: 0.2rem 0 0;
+      font-size: 0.81rem;
+      color: #CBD5E1;
+    }
+
+    /* Marcador Global (80 ejercicios) */
+    .scoreboard {
+      background: rgba(18, 38, 68, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-md);
+      padding: 0.65rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      min-width: 265px;
+    }
+
+    .scoreboard-left {
+      flex: 1;
+    }
+
+    .scoreboard-labels {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.76rem;
+      color: #CBD5E1;
+      margin-bottom: 0.4rem;
+    }
+
+    .scoreboard-score {
+      font-weight: 700;
+      color: var(--gold-light);
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      border-radius: 999px;
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .scoreboard-pct {
+      border-left: 1px solid rgba(255, 255, 255, 0.16);
+      padding-left: 0.8rem;
+      text-align: right;
+    }
+
+    .scoreboard-pct-val {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--white);
+    }
+
+    .scoreboard-pct-lbl {
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #CBD5E1;
+      margin-top: 0.2rem;
+    }
+
+    /* Navegación por 5 Pestañas */
+    .tabs-nav {
+      margin-top: 0.85rem;
+      display: flex;
+      gap: 0.45rem;
+      overflow-x: auto;
+      padding-bottom: 0.25rem;
+      scrollbar-width: thin;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 0.85rem;
+      border-radius: 10px;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+      background: rgba(255, 255, 255, 0.11);
+      color: #E2E8F0;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .tab-btn.active {
+      background: var(--white);
+      color: var(--navy);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+    }
+
+    .tab-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.1rem 0.45rem;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #E2E8F0;
+    }
+
+    .tab-btn.active .tab-badge {
+      background: var(--cream);
+      color: var(--navy);
+    }
+
+    .tab-badge.graded-high {
+      background: rgba(30, 132, 73, 0.3);
+      color: #A7F3D0;
+    }
+
+    .tab-btn.active .tab-badge.graded-high {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .tab-badge.graded-mid {
+      background: rgba(197, 155, 39, 0.32);
+      color: var(--gold-light);
+    }
+
+    .tab-btn.active .tab-badge.graded-mid {
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+    }
+
+    /* =========================================================================
+       3. LAYOUT PRINCIPAL Y TARJETAS
+       ========================================================================= */
+    main {
+      flex: 1;
+      padding: 1.75rem 0 2.5rem;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .stack-lg > * + * { margin-top: 1.5rem; }
+    .stack-md > * + * { margin-top: 1rem; }
+    .stack-sm > * + * { margin-top: 0.65rem; }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 1.35rem;
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 1.7rem;
+      }
+    }
+
+    .card-top-navy { border-top: 4px solid var(--navy); }
+    .card-top-forest { border-top: 4px solid var(--forest); }
+    .card-top-gold { border-top: 4px solid var(--gold); }
+
+    .challenge-card {
+      background: linear-gradient(180deg, #FFFCF5 0%, #FFFFFF 140px);
+      border: 1.5px solid rgba(197, 155, 39, 0.58);
+      border-top: 5px solid var(--gold);
+      box-shadow: 0 8px 26px -4px rgba(197, 155, 39, 0.16), var(--shadow-card);
+    }
+
+    .gold-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #C59B27 0%, #DFB94C 100%);
+      color: var(--white);
+      box-shadow: 0 2px 8px rgba(197, 155, 39, 0.35);
+      margin-bottom: 0.55rem;
+    }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-accent {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 180px;
+      height: 180px;
+      background: var(--gold-soft);
+      border-bottom-left-radius: 100%;
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-dark);
+      background: var(--gold-soft);
+      border: 1px solid rgba(197, 155, 39, 0.42);
+      padding: 0.25rem 0.72rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+
+    h2.section-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    @media (min-width: 640px) {
+      h2.section-title {
+        font-size: 1.82rem;
+      }
+    }
+
+    h3.card-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .lead-text {
+      margin: 0.5rem 0 0;
+      color: var(--muted);
+      font-size: 0.93rem;
+      max-width: 850px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+    }
+
+    @media (min-width: 768px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 768px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    /* =========================================================================
+       4. ESTILOS DE LA GUÍA DE TEORÍA
+       ========================================================================= */
+    .formula-banner {
+      margin-top: 0.95rem;
+      background: var(--parchment);
+      border: 1.5px solid rgba(197, 155, 39, 0.48);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1.1rem;
+      font-size: 0.9rem;
+      color: var(--navy);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .rule-box {
+      background: var(--parchment);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1.05rem;
+      font-size: 0.87rem;
+    }
+
+    .use-card {
+      background: var(--parchment);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.86rem;
+    }
+
+    .use-card-title {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .use-card-ex {
+      font-style: italic;
+      color: var(--forest);
+      font-weight: 600;
+      margin-top: 0.15rem;
+    }
+
+    .table-card {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .table-header {
+      padding: 1.05rem 1.45rem;
+      background: rgba(243, 239, 230, 0.78);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table.grammar-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.88rem;
+    }
+
+    table.grammar-table th {
+      background: var(--parchment);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1.15rem;
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    table.grammar-table td {
+      padding: 0.9rem 1.15rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    table.grammar-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .pill-mini {
+      display: inline-block;
+      padding: 0.14rem 0.52rem;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .pill-navy { background: rgba(27, 54, 93, 0.1); color: var(--navy); }
+    .pill-forest { background: var(--forest-soft); color: var(--forest); }
+    .pill-gold { background: var(--gold-soft); color: var(--gold-dark); border: 1px solid rgba(197, 155, 39, 0.4); }
+
+    .warning-banner {
+      background: rgba(251, 245, 230, 0.86);
+      border: 1px solid rgba(197, 155, 39, 0.5);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+    }
+
+    .mistake-card {
+      background: var(--white);
+      border: 1px solid rgba(197, 155, 39, 0.35);
+      border-radius: var(--radius-md);
+      padding: 0.95rem;
+      box-shadow: var(--shadow-soft);
+      font-size: 0.85rem;
+    }
+
+    .mistake-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--err);
+      margin-bottom: 0.3rem;
+    }
+
+    .strike {
+      text-decoration: line-through;
+      color: #64748B;
+      margin: 0.12rem 0;
+    }
+
+    .correct-line {
+      color: var(--ok);
+      font-weight: 600;
+      margin: 0.12rem 0;
+    }
+
+    /* =========================================================================
+       5. BOTONES
+       ========================================================================= */
+    .btn {
+      appearance: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.68rem 1.2rem;
+      border-radius: var(--radius-md);
+      font-family: var(--font-sans);
+      font-size: 0.87rem;
+      font-weight: 600;
+      transition: background 0.18s ease, transform 0.14s ease, border-color 0.18s ease;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--navy);
+      color: var(--white);
+      box-shadow: 0 3px 10px rgba(27, 54, 93, 0.22);
+    }
+
+    .btn-primary:hover { background: var(--navy-dark); }
+
+    .btn-forest {
+      background: var(--forest);
+      color: var(--white);
+      box-shadow: 0 3px 10px rgba(45, 90, 76, 0.22);
+    }
+
+    .btn-forest:hover { background: var(--forest-light); }
+
+    .btn-secondary {
+      background: var(--parchment);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover { background: var(--cream); }
+
+    .btn-danger {
+      background: var(--err);
+      color: var(--white);
+    }
+
+    .btn-danger:hover { background: #A93226; }
+
+    .btn-link {
+      background: none;
+      border: none;
+      padding: 0.2rem 0.35rem;
+      color: var(--navy);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-link:hover { text-decoration: underline; }
+
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.7rem;
+      padding-top: 0.4rem;
+    }
+
+    /* =========================================================================
+       6. EJERCICIOS — ESTILOS GENERALES E INPUTS
+       ========================================================================= */
+    .section-header-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 640px) {
+      .section-header-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .count-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: var(--parchment);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--navy);
+      align-self: flex-start;
+      flex-shrink: 0;
+    }
+
+    .block-divider {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.9rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .subblock-title {
+      margin: 1.3rem 0 0.7rem;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .subblock-title:first-child {
+      margin-top: 0;
+    }
+
+    .exercise-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--white);
+      padding: 1rem 1.1rem;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .exercise-item.challenge-item {
+      border-color: rgba(197, 155, 39, 0.38);
+      background: rgba(255, 253, 247, 0.75);
+    }
+
+    .exercise-item.is-correct {
+      border-color: var(--ok-border);
+      background: rgba(234, 247, 239, 0.55);
+    }
+
+    .exercise-item.is-wrong {
+      border-color: var(--err-border);
+      background: rgba(253, 237, 236, 0.5);
+    }
+
+    .exercise-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+    }
+
+    .ex-num {
+      width: 29px;
+      height: 29px;
+      border-radius: 8px;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      color: var(--navy);
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .ex-num.gold-num {
+      background: var(--gold-soft);
+      border-color: rgba(197, 155, 39, 0.52);
+      color: var(--gold-dark);
+    }
+
+    .ex-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .sentence-line {
+      font-size: 0.94rem;
+      line-height: 2.25;
+      color: var(--ink);
+    }
+
+    .verb-hint {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--forest);
+      background: var(--forest-soft);
+      padding: 0.12rem 0.45rem;
+      border-radius: 6px;
+      margin-left: 0.15rem;
+      white-space: nowrap;
+    }
+
+    .transform-prompt {
+      font-size: 0.9rem;
+      color: var(--ink);
+      background: var(--parchment);
+      border-left: 3px solid var(--gold);
+      padding: 0.5rem 0.8rem;
+      border-radius: 6px;
+      margin-bottom: 0.6rem;
+    }
+
+    .gap-input {
+      font-family: var(--font-sans);
+      font-size: 0.89rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: rgba(250, 248, 245, 0.92);
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 0.28rem 0.6rem;
+      margin: 0 0.18rem;
+      width: 155px;
+      max-width: 100%;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .gap-input.w-xs { width: 105px; }
+    .gap-input.w-sm { width: 138px; }
+    .gap-input.w-md { width: 175px; }
+    .gap-input.w-lg { width: 225px; }
+    .gap-input.w-full { width: 100%; margin: 0; padding: 0.58rem 0.8rem; }
+
+    .gap-input:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(27, 54, 93, 0.14);
+      background: var(--white);
+    }
+
+    .gap-input.input-ok {
+      border-color: var(--ok);
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .gap-input.input-err {
+      border-color: var(--err);
+      background: var(--err-soft);
+      color: var(--err);
+    }
+
+    /* =========================================================================
+       7. MECÁNICAS INTERACTIVAS: CLASIFICADOR, ERRORES, FLECHAS SVG, WORD TILES, CLOZE
+       ========================================================================= */
+    .classify-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+    }
+
+    @media (min-width: 680px) {
+      .classify-grid.cols-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .classify-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--white);
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.72rem;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .classify-card.is-correct {
+      border-color: var(--ok-border);
+      background: rgba(234, 247, 239, 0.55);
+    }
+
+    .classify-card.is-wrong {
+      border-color: var(--err-border);
+      background: rgba(253, 237, 236, 0.5);
+    }
+
+    .classify-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+    }
+
+    .classify-prompt {
+      font-size: 0.93rem;
+      color: var(--ink);
+      line-height: 1.5;
+      font-weight: 500;
+    }
+
+    .classify-btns {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.45rem;
+    }
+
+    .choice-btn {
+      appearance: none;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.52rem 0.45rem;
+      border-radius: 9px;
+      border: 2px solid var(--border);
+      background: var(--parchment);
+      color: var(--navy);
+      transition: all 0.16s ease;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .choice-btn.selected {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--white);
+      box-shadow: 0 2px 8px rgba(27, 54, 93, 0.22);
+    }
+
+    .choice-btn.graded-ok {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: var(--white);
+    }
+
+    .choice-btn.graded-err {
+      background: var(--err);
+      border-color: var(--err);
+      color: var(--white);
+    }
+
+    /* Detecta y Corrige el Error */
+    .error-segments {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.7rem 0.85rem;
+      border-radius: var(--radius-md);
+      background: var(--parchment);
+      border: 1px solid var(--border);
+      margin-bottom: 0.75rem;
+    }
+
+    .err-seg-btn {
+      appearance: none;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 0.91rem;
+      font-weight: 500;
+      padding: 0.34rem 0.65rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      color: var(--ink);
+      transition: all 0.15s ease;
+    }
+
+    .err-seg-btn:hover {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .err-seg-btn.selected {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+      font-weight: 700;
+      box-shadow: 0 0 0 2px rgba(197, 155, 39, 0.28);
+    }
+
+    .err-seg-btn.graded-ok {
+      border-color: var(--ok);
+      background: var(--ok-soft);
+      color: var(--ok);
+      font-weight: 700;
+    }
+
+    .err-seg-btn.graded-err {
+      border-color: var(--err);
+      background: var(--err-soft);
+      color: var(--err);
+      font-weight: 700;
+    }
+
+    .error-fix-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Unir con Flechas SVG */
+    .match-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--parchment);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.55rem 0.85rem;
+    }
+
+    .match-wrap {
+      position: relative;
+      padding: 0.25rem 0;
+    }
+
+    .match-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+      overflow: visible;
+    }
+
+    .match-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.3rem;
+      position: relative;
+      z-index: 20;
+    }
+
+    @media (min-width: 640px) { .match-columns { gap: 3.5rem; } }
+    @media (min-width: 900px) { .match-columns { gap: 5rem; } }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .match-card {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      padding: 0.72rem 0.85rem;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border);
+      background: var(--white);
+      color: var(--ink);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .match-card.right-card { background: rgba(250, 248, 245, 0.78); }
+    .match-card:hover { border-color: var(--gold); }
+    .match-card.selected {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      box-shadow: 0 0 0 3px rgba(197, 155, 39, 0.25);
+    }
+    .match-card.linked {
+      border-color: var(--navy);
+      background: rgba(27, 54, 93, 0.05);
+    }
+    .match-card.graded-ok { border-color: var(--ok); background: var(--ok-soft); }
+    .match-card.graded-err { border-color: var(--err); background: var(--err-soft); }
+
+    .match-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      color: var(--navy);
+      font-size: 0.73rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .match-card.right-card .match-badge { background: var(--white); color: var(--muted); }
+    .match-text { font-size: 0.82rem; line-height: 1.4; font-weight: 500; }
+    @media (min-width: 640px) { .match-text { font-size: 0.89rem; } }
+
+    /* Word Tiles */
+    .build-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .build-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .build-zone {
+      min-height: 48px;
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--radius-md);
+      border: 2px dashed var(--border);
+      background: rgba(250, 248, 245, 0.85);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .build-placeholder {
+      font-size: 0.8rem;
+      color: #94A3B8;
+      font-style: italic;
+      user-select: none;
+    }
+
+    .build-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .word-tile {
+      appearance: none;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 0.4rem 0.75rem;
+      border-radius: 9px;
+      transition: transform 0.14s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .word-tile:hover:not(:disabled) { transform: translateY(-1px); }
+
+    .word-tile.tile-bank {
+      background: var(--white);
+      color: var(--navy);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .word-tile.tile-bank:hover:not(:disabled) {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .word-tile.tile-bank:disabled {
+      background: #F1F5F9;
+      color: #CBD5E1;
+      border-color: #E2E8F0;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .word-tile.tile-placed {
+      background: var(--navy);
+      color: var(--white);
+      border: 1.5px solid var(--navy);
+      box-shadow: 0 2px 6px rgba(27, 54, 93, 0.18);
+    }
+
+    .word-tile.tile-placed:hover { background: var(--navy-light); }
+
+    /* Cloze Test */
+    .cloze-paper {
+      background: rgba(250, 248, 245, 0.92);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem 1.5rem;
+      box-shadow: inset 0 2px 6px rgba(27, 54, 93, 0.04);
+    }
+
+    .cloze-title {
+      margin: 0 0 0.95rem;
+      font-family: var(--font-serif);
+      font-size: 1.28rem;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .cloze-paragraph {
+      margin: 0 0 0.95rem;
+      font-size: 0.95rem;
+      line-height: 2.38;
+      color: var(--ink);
+    }
+
+    .cloze-paragraph:last-child { margin-bottom: 0; }
+
+    .cloze-unit {
+      display: inline-flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.22rem;
+      margin: 0 0.14rem;
+    }
+
+    .cloze-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 21px;
+      height: 21px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: var(--white);
+      font-size: 0.7rem;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+
+    /* =========================================================================
+       8. FEEDBACK, BARRA DE ACCIÓN, RESUMEN, PIE Y MODAL
+       ========================================================================= */
+    .feedback-slot { margin-top: 0.75rem; }
+    .feedback-slot.hidden { display: none; }
+
+    .fb-ok {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ok);
+      background: var(--ok-soft);
+      border: 1px solid var(--ok-border);
+      border-radius: 10px;
+      padding: 0.55rem 0.85rem;
+    }
+
+    .fb-err {
+      font-size: 0.84rem;
+      background: var(--err-soft);
+      border: 1px solid var(--err-border);
+      border-radius: 10px;
+      padding: 0.8rem 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+    }
+
+    .fb-err-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      color: var(--err);
+      font-weight: 600;
+    }
+
+    .fb-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      color: var(--white);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .fb-icon-ok { background: var(--ok); }
+    .fb-icon-err { background: var(--err); }
+
+    .fb-answer {
+      color: var(--ok);
+      font-weight: 700;
+      background: var(--ok-soft);
+      padding: 0.05rem 0.4rem;
+      border-radius: 5px;
+      border: 1px solid var(--ok-border);
+    }
+
+    .fb-gap-list {
+      margin-left: 1.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .fb-gap-pill {
+      font-size: 0.77rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      border: 1px solid transparent;
+    }
+
+    .fb-gap-pill.ok { background: var(--ok-soft); border-color: var(--ok-border); color: var(--ok); }
+    .fb-gap-pill.err { background: rgba(192, 57, 43, 0.1); border-color: var(--err-border); color: var(--err); }
+
+    .fb-tip {
+      margin-left: 1.8rem;
+      color: #991B1B;
+      background: rgba(192, 57, 43, 0.08);
+      border-left: 3px solid var(--err);
+      padding: 0.35rem 0.6rem;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .fb-expl {
+      margin-left: 1.8rem;
+      color: #334155;
+    }
+
+    .fb-expl strong { color: var(--navy); }
+
+    /* Barra de acción y resumen */
+    .action-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .action-bar-top {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    @media (min-width: 640px) {
+      .action-bar-top {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .summary-card {
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.3rem;
+      border: 1px solid var(--border);
+    }
+
+    .summary-card.hidden { display: none; }
+    .summary-card.lvl-high { background: var(--ok-soft); border-color: var(--ok-border); color: var(--ok); }
+    .summary-card.lvl-good { background: var(--forest-soft); border-color: rgba(45, 90, 76, 0.35); color: var(--forest); }
+    .summary-card.lvl-mid { background: var(--gold-soft); border-color: rgba(197, 155, 39, 0.45); color: var(--gold-dark); }
+    .summary-card.lvl-low { background: var(--err-soft); border-color: var(--err-border); color: var(--err); }
+
+    .summary-top {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-bottom: 0.85rem;
+    }
+
+    @media (min-width: 640px) {
+      .summary-top {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .summary-score {
+      font-family: var(--font-serif);
+      font-size: 1.48rem;
+      font-weight: 700;
+      margin-top: 0.15rem;
+    }
+
+    .summary-grade-pill {
+      display: inline-block;
+      margin-left: 0.45rem;
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .summary-msg {
+      margin: 0;
+      font-size: 0.86rem;
+      font-weight: 500;
+      max-width: 440px;
+    }
+
+    .summary-bar-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.78);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .summary-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.7s ease;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 1.15rem 0;
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    @media (min-width: 640px) {
+      .footer-inner { flex-direction: row; }
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .footer-logo-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--navy);
+      border: 1px solid rgba(197, 155, 39, 0.5);
+      padding: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .footer-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .footer-brand-name {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 0.9rem;
+    }
+
+    /* Modal de reinicio */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(18, 38, 68, 0.52);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 20px 45px rgba(18, 38, 68, 0.25);
+      max-width: 420px;
+      width: 100%;
+      padding: 1.5rem;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .modal-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      color: var(--navy);
+    }
+
+    .modal-desc {
+      margin: 0.2rem 0 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.65rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== CABECERA WISDOM CORNER ACADEMY ==================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <!-- Logotipo Oficial + Identidad -->
+        <div class="brand">
+          <div class="logo-frame">
+            <img
+              src="Logo.png"
+              alt="Wisdom Corner Academy"
+              onerror="this.style.display='none'; document.getElementById('header-logo-fallback').classList.add('visible');"
+            />
+            <div id="header-logo-fallback" class="logo-fallback" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 6.5C2 5.4 2.9 4.5 4 4.5h5.5c1.4 0 2.5 1.1 2.5 2.5v12.5c0-1.1-.9-2-2-2H4c-1.1 0-2-.9-2-2V6.5z"/>
+                <path d="M22 6.5c0-1.1-.9-2-2-2h-5.5C13.1 4.5 12 5.6 12 7v12.5c0-1.1.9-2 2-2h6c1.1 0 2-.9 2-2V6.5z"/>
+                <circle cx="12" cy="3" r="1.2" fill="#E3C565" stroke="none"/>
+              </svg>
+              <span style="font-family: var(--font-serif); font-size: 9px; font-weight: 700; letter-spacing: 0.08em; margin-top: 2px;">WCA</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="brand-eyebrow">
+              <span class="academy-tag">Wisdom Corner Academy</span>
+              <span class="level-pill">Nivel A2–B1</span>
+            </div>
+            <h1 class="brand-title">Relative Clauses (Oraciones de Relativo)</h1>
+            <p class="brand-subtitle">Gramática Inglesa · Who, Which, That, Whose, Where &amp; When</p>
+          </div>
+        </div>
+
+        <!-- Marcador Global (80 ejercicios) -->
+        <div class="scoreboard" aria-live="polite">
+          <div class="scoreboard-left">
+            <div class="scoreboard-labels">
+              <span>Puntuación global:</span>
+              <span id="global-score-text" class="scoreboard-score">0 / 80</span>
+            </div>
+            <div class="progress-track">
+              <div id="global-progress-bar" class="progress-fill"></div>
+            </div>
+          </div>
+          <div class="scoreboard-pct">
+            <div id="global-percent" class="scoreboard-pct-val">0%</div>
+            <div class="scoreboard-pct-lbl">Nota</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navegación por 5 Pestañas -->
+      <nav class="tabs-nav" aria-label="Módulos de Relative Clauses">
+        <button type="button" class="tab-btn active" data-tab="theory">
+          <span>📖</span>
+          <span>Guía de Teoría</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab1">
+          <span>1. Pronombres y Adverbios</span>
+          <span id="badge-tab1" class="tab-badge">0/20</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab2">
+          <span>2. Defining vs. Non-Defining</span>
+          <span id="badge-tab2" class="tab-badge">0/20</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab3">
+          <span>3. Unir Frases y Trampas</span>
+          <span id="badge-tab3" class="tab-badge">0/20</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab4">
+          <span>★ 4. Mixto + Desafío B1</span>
+          <span id="badge-tab4" class="tab-badge">0/20</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== CONTENIDO PRINCIPAL ==================== -->
+  <main>
+    <div class="container">
+
+      <!-- ========================================================== -->
+      <!-- PESTAÑA 0: GUÍA DE TEORÍA VISUAL                           -->
+      <!-- ========================================================== -->
+      <section id="panel-theory" class="tab-panel active stack-lg">
+
+        <!-- Banner Introductorio -->
+        <div class="card hero-card">
+          <div class="hero-accent"></div>
+          <div class="hero-content">
+            <span class="eyebrow-pill">✦ Guía Completa · Nivel A2–B1</span>
+            <h2 class="section-title"><span style="font-style: italic; color: var(--navy);">Relative Clauses</span> (<span style="color: var(--forest);">Oraciones de Relativo</span>)</h2>
+            <p class="lead-text">
+              Las <strong>Relative Clauses</strong> sirven para dar información extra sobre un sustantivo (llamado <strong>antecedente</strong>) o para unir dos frases en una sola sin repetir palabras. Para introducirlas usamos los pronombres y adverbios relativos: <strong>who, which, that, whose, where, when</strong>.
+            </p>
+            <div class="formula-banner">
+              <span>📐 <strong>Estructura base:</strong></span>
+              <span><strong>Antecedente</strong> (persona, cosa, lugar...)</span>
+              <span>+</span>
+              <span class="pill-mini pill-gold">Pronombre / Adverbio Relativo</span>
+              <span>+</span>
+              <span><strong>Frase subordinada</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Tabla Completa de Pronombres y Adverbios Relativos -->
+        <div class="card table-card">
+          <div class="table-header">
+            <h3 class="card-title">1. Pronombres y Adverbios Relativos</h3>
+            <span class="pill-mini pill-navy">6 conectores clave para identificar el antecedente</span>
+          </div>
+          <div class="table-wrap">
+            <table class="grammar-table">
+              <thead>
+                <tr>
+                  <th>Relativo</th>
+                  <th>¿A qué se refiere?</th>
+                  <th>Traducción</th>
+                  <th>Ejemplos en contexto</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="pill-mini pill-navy">WHO</span></td>
+                  <td><strong>Personas</strong></td>
+                  <td>que / quien / quienes</td>
+                  <td>
+                    • <em>The girl <strong>who</strong> lives next door is a doctor.</em> (La chica que vive al lado es médica.)<br />
+                    • <em>I have a friend <strong>who</strong> speaks four languages.</em> (Tengo un amigo que habla cuatro idiomas.)
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="pill-mini pill-forest">WHICH</span></td>
+                  <td><strong>Cosas y animales</strong></td>
+                  <td>que / el cual / la cual</td>
+                  <td>
+                    • <em>This is the book <strong>which</strong> I bought yesterday.</em> (Este es el libro que compré ayer.)<br />
+                    • <em>The dog <strong>which</strong> barked all night belongs to Tom.</em> (El perro que ladró toda la noche es de Tom.)
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="pill-mini pill-gold">THAT</span></td>
+                  <td><strong>Personas, cosas o animales</strong><br /><span style="font-size: 0.78rem; color: var(--err); font-weight: 600;">(solo SIN comas)</span></td>
+                  <td>que</td>
+                  <td>
+                    • <em>She is the teacher <strong>that</strong> helped me.</em> (Ella es la profesora que me ayudó.)<br />
+                    • <em>The phone <strong>that</strong> is on the table is mine.</em> (El teléfono que está en la mesa es mío.)
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="pill-mini pill-navy">WHOSE</span></td>
+                  <td><strong>Posesión</strong><br /><span style="font-size: 0.78rem; color: var(--muted);">(+ sustantivo detrás)</span></td>
+                  <td>cuyo / cuya / cuyos / cuyas</td>
+                  <td>
+                    • <em>That is the boy <strong>whose</strong> sister won the prize.</em> (Ese es el chico cuya hermana ganó el premio.)<br />
+                    • <em>I met a woman <strong>whose</strong> car was stolen.</em> (Conocí a una mujer cuyo coche fue robado.)
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="pill-mini pill-forest">WHERE</span></td>
+                  <td><strong>Lugares</strong><br /><span style="font-size: 0.78rem; color: var(--muted);">(indica ubicación / acción allí)</span></td>
+                  <td>donde / en el que</td>
+                  <td>
+                    • <em>This is the restaurant <strong>where</strong> we had dinner.</em> (Este es el restaurante donde cenamos.)<br />
+                    • <em>Paris is the city <strong>where</strong> I was born.</em> (París es la ciudad donde nací.)
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="pill-mini pill-gold">WHEN</span></td>
+                  <td><strong>Tiempo / Fechas</strong></td>
+                  <td>cuando / en que</td>
+                  <td>
+                    • <em>I remember the day <strong>when</strong> we first met.</em> (Recuerdo el día cuando nos conocimos.)<br />
+                    • <em>Summer is the season <strong>when</strong> people travel most.</em> (El verano es la estación en que más se viaja.)
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 2. Defining vs. Non-Defining Relative Clauses -->
+        <div class="card table-card">
+          <div class="table-header">
+            <h3 class="card-title">2. Defining vs. Non-Defining Relative Clauses</h3>
+            <span class="pill-mini pill-gold">Clave para comas, uso de THAT y omisión</span>
+          </div>
+          <div class="table-wrap">
+            <table class="grammar-table">
+              <thead>
+                <tr>
+                  <th>Característica</th>
+                  <th style="color: var(--navy);">1. DEFINING (Especificativas)</th>
+                  <th style="color: var(--forest);">2. NON-DEFINING (Explicativas)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-weight: 700;">¿Qué función tienen?</td>
+                  <td>Aportan información <strong>ESENCIAL</strong> para saber de quién o de qué hablamos. Si la quitas, la frase pierde sentido.</td>
+                  <td>Aportan información <strong>EXTRA</strong> (un dato adicional sobre alguien o algo ya identificado: nombres propios, <em>my mother, London...</em>).</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 700;">¿Llevan COMAS?</td>
+                  <td><strong style="color: var(--err);">NO llevan comas.</strong></td>
+                  <td><strong style="color: var(--ok);">Sí, van siempre entre COMAS ( , ... , ).</strong></td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 700;">¿Se puede usar THAT?</td>
+                  <td><strong style="color: var(--ok);">Sí</strong> (puede sustituir a <em>who</em> y <em>which</em>).</td>
+                  <td><strong style="color: var(--err);">PROHIBIDO usar THAT</strong> (solo <em>who, which, whose, where, when</em>).</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 700;">¿Se puede OMITIR el relativo?</td>
+                  <td><strong style="color: var(--ok);">Sí</strong>, cuando funciona como objeto (si va seguido de otro sujeto).</td>
+                  <td><strong style="color: var(--err);">NUNCA se puede omitir.</strong></td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 700;">Ejemplos comparativos</td>
+                  <td>
+                    • <em>The students <strong>who/that</strong> studied passed.</em> (Solo aprobaron los que estudiaron.)<br />
+                    • <em>The film <strong>(which/that)</strong> we saw was great.</em> (La película que vimos fue genial.)
+                  </td>
+                  <td>
+                    • <em>My brother<strong>, who</strong> lives in Rome<strong>,</strong> is an architect.</em> (Mi hermano, que vive en Roma, es arquitecto.)<br />
+                    • <em>Madrid<strong>, which</strong> is the capital of Spain<strong>,</strong> is huge.</em> (Madrid, que es la capital de España, es enorme.)
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3. Secretos de 2 segundos y Cómo unir dos frases paso a paso -->
+        <div class="grid-2">
+          <div class="card card-top-forest stack-sm">
+            <h3 class="card-title">3. El secreto en 2 segundos para OMITIR el relativo</h3>
+            <p style="margin: 0; font-size: 0.86rem; color: var(--muted);">En una <strong>Defining Relative Clause</strong> (sin comas), mira qué palabra va justo detrás del pronombre relativo:</p>
+            <div class="rule-box">
+              <strong style="color: var(--err);">• Si detrás va un VERBO (el relativo es sujeto) → NO se puede omitir:</strong><br />
+              <em>The man <strong>who</strong> works here is very kind.</em>
+            </div>
+            <div class="rule-box">
+              <strong style="color: var(--ok);">• Si detrás va un SUJETO (I, you, she, Tom, the dog...) → SÍ se puede omitir:</strong><br />
+              <em>The book <strong>(which/that)</strong> I read was brilliant.</em>
+            </div>
+          </div>
+
+          <div class="card card-top-navy stack-sm">
+            <h3 class="card-title">4. Cómo unir dos frases paso a paso</h3>
+            <div class="rule-box">
+              <strong style="color: var(--navy);">Ejemplo A (Defining):</strong> <em>The girl is my cousin. She won the race.</em><br />
+              1. Localizamos la palabra repetida: <em>The girl = She</em> (persona).<br />
+              2. Pegamos la frase relativa justo detrás de su antecedente (<em>The girl</em>) sustituyendo <em>She</em> por <strong>who / that</strong>:<br />
+              <span class="use-card-ex">→ The girl who / that won the race is my cousin.</span>
+            </div>
+            <div class="rule-box">
+              <strong style="color: var(--forest);">Ejemplo B (Non-Defining):</strong> <em>Mount Everest is the highest mountain in the world. It is in the Himalayas.</em><br />
+              Como <em>Mount Everest</em> es un nombre propio único, va entre comas y usamos <strong>which</strong> (prohibido <em>that</em>):<br />
+              <span class="use-card-ex">→ Mount Everest, which is in the Himalayas, is the highest mountain in the world.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Consejo de Oro y Trampas Mortales de Examen -->
+        <div class="warning-banner stack-md">
+          <h3 class="card-title" style="display: flex; align-items: center; gap: 0.45rem;">
+            <span>⚠️</span> Consejo de Oro y Trampas Mortales de Examen
+          </h3>
+          <div class="grid-2">
+            <div class="mistake-card">
+              <div class="mistake-label">Consejo de Oro: ¡Elimina la palabra repetida!</div>
+              <p class="strike">The man who he lives here is friendly. ❌</p>
+              <p class="correct-line">The man <u>who lives here</u> is friendly. ✅</p>
+              <p class="strike" style="margin-top: 0.35rem;">The city where I live there is quiet. ❌</p>
+              <p class="correct-line">The city <u>where I live</u> is quiet. ✅</p>
+            </div>
+            <div class="mistake-card">
+              <div class="mistake-label">Trampa Mortal: Comas + THAT = Error grave</div>
+              <p class="strike">My car, that is red, is new. ❌</p>
+              <p class="correct-line">My car, <u>which</u> is red, is new. ✅</p>
+              <p style="margin: 0.35rem 0 0; color: var(--muted); font-size: 0.81rem;">Entre comas (Non-Defining) está prohibido usar <strong>that</strong> y nunca se omite el pronombre.</p>
+            </div>
+            <div class="mistake-card">
+              <div class="mistake-label">Duda de examen 1: WHOSE vs. WHO'S</div>
+              <p style="margin: 0 0 0.25rem;"><strong>Whose</strong> indica posesión y lleva un sustantivo detrás:</p>
+              <p class="correct-line">The girl <u>whose bag</u> is blue. ✅</p>
+              <p style="margin: 0.25rem 0 0; color: var(--muted); font-size: 0.81rem;"><strong>Who's</strong> es la contracción de <em>who is</em> o <em>who has</em> (<em>the girl who's wearing a blue jacket</em>).</p>
+            </div>
+            <div class="mistake-card">
+              <div class="mistake-label">Duda de examen 2: WHERE vs. WHICH con lugares</div>
+              <p style="margin: 0 0 0.25rem;">Si hablamos de lo que ocurre <strong>en</strong> ese lugar → <strong>where</strong>:</p>
+              <p class="correct-line">The hotel <u>where</u> we stayed. ✅</p>
+              <p style="margin: 0.25rem 0 0; color: var(--muted); font-size: 0.81rem;">Si el lugar es el <strong>sujeto de un verbo</strong> o lleva preposición al final → <strong>which / that</strong> (<em>The hotel <u>which has</u> a pool</em>).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Accesos rápidos -->
+        <div class="quick-nav">
+          <button type="button" class="btn btn-primary" onclick="switchTab('tab1')">1. Pronombres y Adverbios →</button>
+          <button type="button" class="btn btn-secondary" onclick="switchTab('tab2')">2. Defining vs. Non-Defining</button>
+          <button type="button" class="btn btn-secondary" onclick="switchTab('tab3')">3. Unir Frases y Trampas</button>
+          <button type="button" class="btn btn-forest" onclick="switchTab('tab4')">★ 4. Mixto + Desafío B1</button>
+        </div>
+      </section>
+
+      <!-- ========================================================== -->
+      <!-- PESTAÑAS DE PRÁCTICA (RENDERIZADAS POR JAVASCRIPT)         -->
+      <!-- ========================================================== -->
+      <section id="panel-tab1" class="tab-panel stack-lg"></section>
+      <section id="panel-tab2" class="tab-panel stack-lg"></section>
+      <section id="panel-tab3" class="tab-panel stack-lg"></section>
+      <section id="panel-tab4" class="tab-panel stack-lg"></section>
+
+    </div>
+  </main>
+
+  <!-- ==================== PIE DE PÁGINA ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo-box">
+          <img
+            src="Logo.png"
+            alt="Wisdom Corner Academy"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';"
+          />
+          <span style="display: none; font-family: var(--font-serif); font-size: 9px; font-weight: 700; color: var(--gold-light);">WCA</span>
+        </div>
+        <span><strong class="footer-brand-name">Wisdom Corner Academy</strong> · English Grammar Practice · Nivel A2–B1</span>
+      </div>
+      <div>80 ejercicios interactivos · Relative Clauses (Oraciones de Relativo)</div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL DE REINICIO ==================== -->
+  <div id="reset-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title-text">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div class="modal-icon">↺</div>
+        <div>
+          <h3 id="modal-title-text" class="modal-title">¿Reiniciar esta sección?</h3>
+          <p class="modal-desc">Se borrarán tus respuestas y la puntuación actual de esta pestaña.</p>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button id="modal-cancel" type="button" class="btn btn-secondary">Cancelar</button>
+        <button id="modal-confirm" type="button" class="btn btn-danger">Sí, reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LÓGICA JAVASCRIPT ==================== -->
+  <script>
+    /* =========================================================================
+       1. NORMALIZACIÓN, VALIDACIÓN FLEXIBLE Y DIAGNÓSTICO PEDAGÓGICO
+       ========================================================================= */
+    function normalizeText(str, strictPunctuation = false) {
+      if (typeof str !== 'string') return '';
+      let out = str
+        .replace(/[’‘`´]/g, "'")
+        .toLowerCase();
+
+      if (strictPunctuation) {
+        // Conserva comas para evaluar Defining vs. Non-Defining con precisión
+        out = out
+          .replace(/\s*,\s*/g, ', ')
+          .replace(/[.?!;:"()—–-]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      } else {
+        out = out
+          .replace(/[.,?!;:"()—–-]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+      return out;
+    }
+
+    function isMatchAny(userVal, acceptedArray, strictPunctuation = false) {
+      const normUser = normalizeText(userVal, strictPunctuation);
+      if (!normUser) return false;
+      return acceptedArray.some(acc => normalizeText(acc, strictPunctuation) === normUser);
+    }
+
+    /* Diagnósticos inteligentes específicos de Relative Clauses */
+    function getDiagnosticTip(userVal, expectedDisplay = '', strictPunctuation = false) {
+      const raw = (userVal || '').replace(/[’‘`´]/g, "'").trim();
+      const lower = raw.toLowerCase();
+      if (!raw) return 'Has dejado algún campo sin responder.';
+
+      // 1. Coma + that (Trampa mortal de examen)
+      if (/,\s*that\b/.test(lower)) {
+        return '¡Trampa mortal de examen! En una oración Non-Defining (después de coma) está PROHIBIDO usar «that». Usa «who» (personas) o «which» (cosas/lugares).';
+      }
+
+      // 2. Confusión whose vs who's
+      if (/\bwho's\b/.test(lower) && /\bwhose\b/.test(expectedDisplay.toLowerCase())) {
+        return '¡Ojo! «Who\'s» significa «who is / who has». Para indicar posesión (cuyo/cuya) debes escribir «whose».';
+      }
+      if (/\bwhose\b/.test(lower) && /\bwho's\b|\bwho is\b/.test(expectedDisplay.toLowerCase())) {
+        return '¡Cuidado! Aquí no hay posesión (+ sustantivo), sino el verbo «is/has» contraído: «who\'s» o «who is».';
+      }
+
+      // 3. Confusión where vs which cuando hay un verbo detrás del lugar
+      if (/\bwhere\s+(has|have|had|is|was|were|offers|leads|goes|connects|contains)\b/.test(lower)) {
+        return '¡Atención a la duda de examen! Si el lugar es el SUJETO de un verbo (como «has / is / goes»), no uses «where», sino «which» o «that».';
+      }
+
+      // 4. Palabra repetida (Consejo de oro: he, she, it, there, here, his, her, them)
+      if (/\b(who|which|that)\s+(he|she|it|they)\b/.test(lower) || /\bwhere\b.*\b(there|here)\b/.test(lower)) {
+        return '¡Recuerda el Consejo de Oro! Al unir dos frases con un relativo, elimina el pronombre o adverbio repetido (he, she, it, there, here...).';
+      }
+
+      // 5. Falta de comas en Non-Defining cuando se exige puntuación
+      if (strictPunctuation && expectedDisplay.includes(',') && !raw.includes(',')) {
+        return 'Esta oración es Non-Defining (información extra sobre un nombre propio o persona única), por lo que debe ir obligatoriamente entre COMAS (, ...,).';
+      }
+      if (strictPunctuation && !expectedDisplay.includes(',') && raw.includes(',')) {
+        return 'Esta oración es Defining (información esencial para identificar el sustantivo), por lo que NO lleva comas.';
+      }
+
+      return '';
+    }
+
+    /* =========================================================================
+       2. BANCO COMPLETO DE 80 EJERCICIOS (4 PESTAÑAS × 20)
+       ========================================================================= */
+    const SECTIONS_DATA = {
+      /* -----------------------------------------------------------------------
+         PESTAÑA 1: PRONOMBRES Y ADVERBIOS RELATIVOS (20 EJERCICIOS)
+         ----------------------------------------------------------------------- */
+      tab1: {
+        id: 'tab1',
+        title: '1. Pronombres y Adverbios Relativos',
+        subtitle: '20 ejercicios para dominar who, which, that, whose, where y when según el antecedente.',
+        total: 20,
+        accentClass: 'card-top-navy',
+        blocks: [
+          {
+            id: 't1-fill',
+            type: 'fill',
+            letter: 'Bloque 1 · Cuaderno de Prácticas',
+            title: 'Completa con WHO, WHICH, WHOSE, WHERE o WHEN (Ejercicios 1 al 7)',
+            instruction: 'Escribe el pronombre o adverbio relativo adecuado fijándote en el antecedente (persona, cosa, posesión, lugar o tiempo).',
+            items: [
+              {
+                num: 1,
+                parts: ['A doctor is a person ', ' treats sick people.'],
+                gaps: [{ accepted: ['who', 'that'], display: 'who (o that)', width: 'w-sm' }],
+                explanation: 'Antecedente de persona («a person») como sujeto del verbo «treats» → «who» (o «that» en Defining).'
+              },
+              {
+                num: 2,
+                parts: ['That is the museum ', ' we saw Picasso\'s paintings.'],
+                gaps: [{ accepted: ['where'], display: 'where', width: 'w-sm' }],
+                explanation: 'Antecedente de lugar («the museum») donde ocurre una acción («we saw paintings») → «where».'
+              },
+              {
+                num: 3,
+                parts: ['The smartphone ', ' I bought last week is already broken.'],
+                gaps: [{ accepted: ['which', 'that'], display: 'which (o that)', width: 'w-sm' }],
+                explanation: 'Antecedente de cosa («the smartphone») → «which» o «that» (además se puede omitir porque sigue el sujeto «I»).'
+              },
+              {
+                num: 4,
+                parts: ['I have a classmate ', ' father is an airline pilot.'],
+                gaps: [{ accepted: ['whose'], display: 'whose', width: 'w-sm' }],
+                explanation: 'Indica posesión seguido de sustantivo («su padre = whose father») → «whose».'
+              },
+              {
+                num: 5,
+                parts: ['2020 was the year ', ' everything changed.'],
+                gaps: [{ accepted: ['when', 'that'], display: 'when', width: 'w-sm' }],
+                explanation: 'Antecedente temporal («the year») → «when».'
+              },
+              {
+                num: 6,
+                parts: ['The train ', ' goes to Madrid leaves from platform 4.'],
+                gaps: [{ accepted: ['which', 'that'], display: 'which (o that)', width: 'w-sm' }],
+                explanation: 'Antecedente de cosa («the train») como sujeto del verbo «goes» → «which» o «that».'
+              },
+              {
+                num: 7,
+                parts: ['I met a woman ', ' dog won first prize at the show.'],
+                gaps: [{ accepted: ['whose'], display: 'whose', width: 'w-sm' }],
+                explanation: 'Posesión («su perro = whose dog») → «whose».'
+              }
+            ]
+          },
+          {
+            id: 't1-match',
+            type: 'match',
+            letter: 'Bloque 2',
+            title: 'Une con flechas SVG interactivas (Ejercicios 8 al 11)',
+            instruction: 'Relaciona cada inicio de frase y antecedente (izquierda) con la oración de relativo correcta (derecha).',
+            pairs: [
+              {
+                num: 8,
+                leftId: 't1l8',
+                left: 'Paris is the romantic city...',
+                rightId: 't1r1',
+                right: 'where my parents first met in 1998.',
+                explanation: '«Paris is the city» es un lugar donde ocurrió algo → «where my parents first met».'
+              },
+              {
+                num: 9,
+                leftId: 't1l9',
+                left: 'That is the architect...',
+                rightId: 't1r2',
+                right: 'whose studio designed the new library.',
+                explanation: 'Posesión («cuyo estudio = whose studio») → «whose».'
+              },
+              {
+                num: 10,
+                leftId: 't1l10',
+                left: 'Summer is the season...',
+                rightId: 't1r3',
+                right: 'when most families travel to the coast.',
+                explanation: '«Summer is the season» es un antecedente temporal → «when».'
+              },
+              {
+                num: 11,
+                leftId: 't1l11',
+                left: 'The laptop...',
+                rightId: 't1r4',
+                right: 'which is on the desk belongs to Clara.',
+                explanation: '«The laptop» es una cosa como sujeto del verbo «is» → «which».'
+              }
+            ],
+            rightOrder: ['t1r3', 't1r1', 't1r4', 't1r2']
+          },
+          {
+            id: 't1-build',
+            type: 'build',
+            letter: 'Bloque 3',
+            title: 'Construye las frases con fichas clicables (Ejercicios 12 al 16)',
+            instruction: 'Haz clic en las fichas del banco en el orden correcto para formar oraciones con pronombres y adverbios relativos.',
+            items: [
+              {
+                num: 12,
+                words: ['door', 'is', 'next', 'who', 'girl', 'The', 'lives', 'friendly.'],
+                accepted: ['The girl who lives next door is friendly'],
+                display: 'The girl who lives next door is friendly.',
+                explanation: 'Antecedente (The girl) + relativo (who) + verbo (lives next door) + predicado (is friendly).'
+              },
+              {
+                num: 13,
+                words: ['we', 'where', 'restaurant', 'the', 'is', 'dinner.', 'had', 'This'],
+                accepted: ['This is the restaurant where we had dinner'],
+                display: 'This is the restaurant where we had dinner.',
+                explanation: 'Antecedente de lugar (the restaurant) + adverbio relativo (where) + frase (we had dinner).'
+              },
+              {
+                num: 14,
+                words: ['the', 'boy', 'sister', 'is', 'won', 'whose', 'That', 'prize.', 'the'],
+                accepted: ['That is the boy whose sister won the prize'],
+                display: 'That is the boy whose sister won the prize.',
+                explanation: 'Posesión: Antecedente (the boy) + whose + sustantivo (sister) + won the prize.'
+              },
+              {
+                num: 15,
+                words: ['first', 'day', 'remember', 'when', 'I', 'the', 'met.', 'we'],
+                accepted: ['I remember the day when we first met'],
+                display: 'I remember the day when we first met.',
+                explanation: 'Antecedente temporal (the day) + when + we first met.'
+              },
+              {
+                num: 16,
+                words: ['mine.', 'table', 'is', 'on', 'that', 'The', 'phone', 'is', 'the'],
+                accepted: ['The phone that is on the table is mine'],
+                display: 'The phone that is on the table is mine.',
+                explanation: 'Antecedente de cosa (The phone) + that + is on the table + is mine.'
+              }
+            ]
+          },
+          {
+            id: 't1-translate',
+            type: 'translate',
+            letter: 'Bloque 4',
+            title: 'Traduce al inglés (Ejercicios 17 al 20)',
+            instruction: 'Traduce estas oraciones al inglés usando el relativo adecuado (<strong>who, which/that, whose, where</strong>).',
+            items: [
+              {
+                num: 17,
+                prompt: 'Tengo un amigo que habla cuatro idiomas.',
+                accepted: [
+                  'I have a friend who speaks four languages',
+                  'I have a friend that speaks four languages',
+                  "I've got a friend who speaks four languages",
+                  "I've got a friend that speaks four languages"
+                ],
+                display: 'I have a friend who speaks four languages.',
+                explanation: 'Antecedente de persona («a friend») → «who» (o «that»): «I have a friend who speaks four languages.»'
+              },
+              {
+                num: 18,
+                prompt: 'Este es el libro que compré ayer.',
+                accepted: [
+                  'This is the book which I bought yesterday',
+                  'This is the book that I bought yesterday',
+                  'This is the book I bought yesterday'
+                ],
+                display: 'This is the book which / that I bought yesterday.',
+                explanation: 'Antecedente de cosa («the book») → «which» o «that» (también se puede omitir porque sigue «I»).'
+              },
+              {
+                num: 19,
+                prompt: 'Ese es el chico cuya madre trabaja en el hospital.',
+                accepted: [
+                  'That is the boy whose mother works in the hospital',
+                  'That is the boy whose mother works at the hospital',
+                  "That's the boy whose mother works in the hospital",
+                  "That's the boy whose mother works at the hospital"
+                ],
+                display: 'That is the boy whose mother works in the hospital.',
+                explanation: 'Posesión («cuya madre = whose mother») → «That is the boy whose mother works in the hospital.»'
+              },
+              {
+                num: 20,
+                prompt: 'París es la ciudad donde nací.',
+                accepted: ['Paris is the city where I was born'],
+                display: 'Paris is the city where I was born.',
+                explanation: 'Lugar donde ocurrió un hecho («la ciudad donde nací») → «Paris is the city where I was born.»'
+              }
+            ]
+          }
+        ]
+      },
+
+      /* -----------------------------------------------------------------------
+         PESTAÑA 2: DEFINING VS. NON-DEFINING (COMAS, THAT Y OMISIÓN) (20 EJERCICIOS)
+         ----------------------------------------------------------------------- */
+      tab2: {
+        id: 'tab2',
+        title: '2. Defining vs. Non-Defining',
+        subtitle: '20 ejercicios para distinguir oraciones especificativas y explicativas, poner comas y saber cuándo se puede omitir el relativo.',
+        total: 20,
+        accentClass: 'card-top-forest',
+        blocks: [
+          {
+            id: 't2-classify',
+            type: 'classify',
+            letter: 'Bloque 1 · Clasificador Rápido de Reglas',
+            title: 'Identifica el tipo de oración y si se puede omitir (Ejercicios 1 al 6)',
+            instruction: 'Lee cada oración y elige la etiqueta gramatical exacta según lleve comas o vaya seguida de sujeto/verbo.',
+            options: [
+              'Defining (SÍ se omite)',
+              'Defining (NO se omite)',
+              'Non-Defining (con comas)',
+              'Incorrecta (Comas + that)'
+            ],
+            items: [
+              {
+                num: 1,
+                prompt: '"The film which we saw yesterday was great."',
+                answer: 'Defining (SÍ se omite)',
+                explanation: 'No lleva comas (Defining) y detrás de «which» va un SUJETO («we»), por lo que el relativo SÍ se puede omitir.'
+              },
+              {
+                num: 2,
+                prompt: '"The students who studied hard passed the exam."',
+                answer: 'Defining (NO se omite)',
+                explanation: 'No lleva comas (Defining), pero detrás de «who» va un VERBO («studied»), por lo que actúa como sujeto y NO se puede omitir.'
+              },
+              {
+                num: 3,
+                prompt: '"My brother, who lives in Rome, is an architect."',
+                answer: 'Non-Defining (con comas)',
+                explanation: '«My brother» ya está identificado; la cláusula aporta información extra entre comas (Non-Defining) y nunca se omite.'
+              },
+              {
+                num: 4,
+                prompt: '"My car, that is red, is parked outside."',
+                answer: 'Incorrecta (Comas + that)',
+                explanation: '¡Trampa mortal! Entre comas (Non-Defining) está PROHIBIDO usar «that»; debe ser «which».'
+              },
+              {
+                num: 5,
+                prompt: '"The boy you met at the party is my cousin."',
+                answer: 'Defining (SÍ se omite)',
+                explanation: 'Es una Defining Relative Clause donde «who/that» se ha omitido correctamente porque va seguido del sujeto «you».'
+              },
+              {
+                num: 6,
+                prompt: '"Madrid, which is the capital of Spain, is huge."',
+                answer: 'Non-Defining (con comas)',
+                explanation: '«Madrid» es un nombre propio único; lleva información extra entre comas (Non-Defining).'
+              }
+            ]
+          },
+          {
+            id: 't2-fill',
+            type: 'fill',
+            letter: 'Bloque 2 · Cuaderno de Prácticas (Parte 2)',
+            title: 'Reescribe con comas si hace falta y completa el relativo (Ejercicios 7 al 11)',
+            instruction: 'Escribe la <strong>oración completa</strong> poniendo comas cuando sea <em>Non-Defining</em>, y escribe el pronombre entre paréntesis <strong>(who/that)</strong> o <strong>(which/that)</strong> cuando sea <em>Defining</em> y pueda omitirse.',
+            items: [
+              {
+                num: 7,
+                parts: ['<strong>Frase base:</strong> <em>My best friend ___ lives in Valencia is coming to visit me this weekend.</em><br /><strong>Oración completa:</strong> ', ''],
+                gaps: [{
+                  accepted: ['My best friend, who lives in Valencia, is coming to visit me this weekend'],
+                  display: 'My best friend, who lives in Valencia, is coming to visit me this weekend.',
+                  width: 'w-full',
+                  strictPunctuation: true
+                }],
+                explanation: '«My best friend» es único → Non-Defining entre comas («, who lives in Valencia,»). No se omite ni lleva «that».'
+              },
+              {
+                num: 8,
+                parts: ['<strong>Frase base:</strong> <em>The pizza ___ we ordered was delicious.</em><br /><strong>Oración completa:</strong> ', ''],
+                gaps: [{
+                  accepted: [
+                    'The pizza (which/that) we ordered was delicious',
+                    'The pizza (which / that) we ordered was delicious',
+                    'The pizza which we ordered was delicious',
+                    'The pizza that we ordered was delicious',
+                    'The pizza we ordered was delicious'
+                  ],
+                  display: 'The pizza (which/that) we ordered was delicious.',
+                  width: 'w-full',
+                  strictPunctuation: true
+                }],
+                explanation: 'Defining (sin comas). Como detrás va el sujeto «we», se puede omitir o usar «which / that».'
+              },
+              {
+                num: 9,
+                parts: ['<strong>Frase base:</strong> <em>Shakespeare ___ wrote Hamlet was born in Stratford-upon-Avon.</em><br /><strong>Oración completa:</strong> ', ''],
+                gaps: [{
+                  accepted: ['Shakespeare, who wrote Hamlet, was born in Stratford-upon-Avon'],
+                  display: 'Shakespeare, who wrote Hamlet, was born in Stratford-upon-Avon.',
+                  width: 'w-full',
+                  strictPunctuation: true
+                }],
+                explanation: '«Shakespeare» es un nombre propio → Non-Defining entre comas («, who wrote Hamlet,»). Nunca se omite.'
+              },
+              {
+                num: 10,
+                parts: ['<strong>Frase base:</strong> <em>The boy ___ you met at the party is my brother.</em><br /><strong>Oración completa:</strong> ', ''],
+                gaps: [{
+                  accepted: [
+                    'The boy (who/that) you met at the party is my brother',
+                    'The boy (who / that) you met at the party is my brother',
+                    'The boy who you met at the party is my brother',
+                    'The boy that you met at the party is my brother',
+                    'The boy you met at the party is my brother'
+                  ],
+                  display: 'The boy (who/that) you met at the party is my brother.',
+                  width: 'w-full',
+                  strictPunctuation: true
+                }],
+                explanation: 'Defining (sin comas). Como detrás va el sujeto «you», se puede omitir el relativo o usar «who / that».'
+              },
+              {
+                num: 11,
+                parts: ['<strong>Frase base:</strong> <em>London ___ is the capital of the UK has millions of tourists every year.</em><br /><strong>Oración completa:</strong> ', ''],
+                gaps: [{
+                  accepted: ['London, which is the capital of the UK, has millions of tourists every year'],
+                  display: 'London, which is the capital of the UK, has millions of tourists every year.',
+                  width: 'w-full',
+                  strictPunctuation: true
+                }],
+                explanation: '«London» es una ciudad única → Non-Defining entre comas («, which is the capital of the UK,»). No se omite ni lleva «that».'
+              }
+            ]
+          },
+          {
+            id: 't2-match',
+            type: 'match',
+            letter: 'Bloque 3',
+            title: 'Une con flechas SVG interactivas (Ejercicios 12 al 15)',
+            instruction: 'Relaciona cada antecedente (izquierda) con su cláusula <strong>Defining</strong> o <strong>Non-Defining</strong> correcta (derecha).',
+            pairs: [
+              {
+                num: 12,
+                leftId: 't2l12',
+                left: 'Mount Everest,',
+                rightId: 't2r1',
+                right: 'which is in the Himalayas, is the highest mountain.',
+                explanation: 'Nombre propio único → Non-Defining entre comas con «which».'
+              },
+              {
+                num: 13,
+                leftId: 't2l13',
+                left: 'The students',
+                rightId: 't2r2',
+                right: 'who studied for the test passed easily.',
+                explanation: 'Información esencial (solo los que estudiaron) → Defining sin comas.'
+              },
+              {
+                num: 14,
+                leftId: 't2l14',
+                left: 'My grandmother,',
+                rightId: 't2r3',
+                right: 'who is 85 years old, still swims every morning.',
+                explanation: 'Persona ya identificada («My grandmother») → Non-Defining entre comas con «who».'
+              },
+              {
+                num: 15,
+                leftId: 't2l15',
+                left: 'The dictionary',
+                rightId: 't2r4',
+                right: 'I borrowed from Daniel is very useful.',
+                explanation: 'Defining con el relativo omitido porque va seguido del sujeto «I».'
+              }
+            ],
+            rightOrder: ['t2r3', 't2r1', 't2r4', 't2r2']
+          },
+          {
+            id: 't2-build',
+            type: 'build',
+            letter: 'Bloque 4',
+            title: 'Construye las frases con fichas clicables (Ejercicios 16 al 20)',
+            instruction: 'Ordena las fichas teniendo en cuenta las comas en las Non-Defining y la estructura en las Defining.',
+            items: [
+              {
+                num: 16,
+                words: ['brother,', 'who', 'My', 'Rome,', 'in', 'architect.', 'is', 'an', 'lives'],
+                accepted: ['My brother, who lives in Rome, is an architect'],
+                display: 'My brother, who lives in Rome, is an architect.',
+                explanation: 'Non-Defining entre comas: My brother, who lives in Rome, is an architect.'
+              },
+              {
+                num: 17,
+                words: ['was', 'saw', 'we', 'film', 'The', 'great.'],
+                accepted: ['The film we saw was great'],
+                display: 'The film we saw was great.',
+                explanation: 'Defining con omisión del relativo: The film (which/that) we saw was great.'
+              },
+              {
+                num: 18,
+                words: ['huge.', 'Spain,', 'capital', 'is', 'Madrid,', 'which', 'of', 'the', 'is'],
+                accepted: ['Madrid, which is the capital of Spain, is huge'],
+                display: 'Madrid, which is the capital of Spain, is huge.',
+                explanation: 'Non-Defining entre comas: Madrid, which is the capital of Spain, is huge.'
+              },
+              {
+                num: 19,
+                words: ['who', 'is', 'man', 'The', 'here', 'kind.', 'works', 'very'],
+                accepted: ['The man who works here is very kind'],
+                display: 'The man who works here is very kind.',
+                explanation: 'Defining sin comas (no se omite «who» porque le sigue el verbo «works»): The man who works here is very kind.'
+              },
+              {
+                num: 20,
+                words: ['new.', 'red,', 'car,', 'My', 'is', 'which', 'is'],
+                accepted: ['My car, which is red, is new'],
+                display: 'My car, which is red, is new.',
+                explanation: 'Non-Defining entre comas con «which» (prohibido «that»): My car, which is red, is new.'
+              }
+            ]
+          }
+        ]
+      },
+
+      /* -----------------------------------------------------------------------
+         PESTAÑA 3: UNIR FRASES PASO A PASO Y TRAMPAS DE EXAMEN (20 EJERCICIOS)
+         ----------------------------------------------------------------------- */
+      tab3: {
+        id: 'tab3',
+        title: '3. Unir Frases y Trampas de Examen',
+        subtitle: '20 ejercicios para unir dos oraciones eliminando la palabra repetida y dominar whose vs. who\'s y where vs. which.',
+        total: 20,
+        accentClass: 'card-top-gold',
+        blocks: [
+          {
+            id: 't3-join',
+            type: 'transform',
+            letter: 'Bloque 1 · Cuaderno de Prácticas (Parte 3)',
+            title: 'Une las dos frases en una sola Relative Clause (Ejercicios 1 al 6)',
+            instruction: 'Localiza el antecedente, coloca la cláusula relativa justo detrás y <strong>elimina la palabra repetida</strong>. Usa comas si es <em>Non-Defining</em>.',
+            items: [
+              {
+                num: 1,
+                original: '<strong>Une:</strong> "The woman is our new English teacher. She is talking to the headmaster."',
+                accepted: [
+                  'The woman who is talking to the headmaster is our new English teacher',
+                  'The woman that is talking to the headmaster is our new English teacher',
+                  "The woman who's talking to the headmaster is our new English teacher"
+                ],
+                display: 'The woman who / that is talking to the headmaster is our new English teacher.',
+                strictPunctuation: true,
+                explanation: 'Defining pegada a su antecedente («The woman»), sustituyendo «She» por «who / that».'
+              },
+              {
+                num: 2,
+                original: '<strong>Une:</strong> "This is the park. We usually play football here."',
+                accepted: ['This is the park where we usually play football'],
+                display: 'This is the park where we usually play football.',
+                strictPunctuation: true,
+                explanation: 'Sustituimos «here» por el adverbio relativo «where» (¡y eliminamos «here» al final!).'
+              },
+              {
+                num: 3,
+                original: '<strong>Une:</strong> "My grandmother is 85 years old. She still goes swimming every morning."',
+                accepted: ['My grandmother, who still goes swimming every morning, is 85 years old'],
+                display: 'My grandmother, who still goes swimming every morning, is 85 years old.',
+                strictPunctuation: true,
+                explanation: '«My grandmother» es única → Non-Defining entre comas con «who» (prohibido «that»).'
+              },
+              {
+                num: 4,
+                original: '<strong>Une:</strong> "That is the boy. His dog ran into our garden yesterday."',
+                accepted: [
+                  'That is the boy whose dog ran into our garden yesterday',
+                  "That's the boy whose dog ran into our garden yesterday"
+                ],
+                display: 'That is the boy whose dog ran into our garden yesterday.',
+                strictPunctuation: true,
+                explanation: 'Sustituimos el posesivo «His» por «whose»: «whose dog ran into our garden yesterday».'
+              },
+              {
+                num: 5,
+                original: '<strong>Une:</strong> "I lost the necklace. My parents gave it to me for my birthday."',
+                accepted: [
+                  'I lost the necklace which my parents gave me for my birthday',
+                  'I lost the necklace that my parents gave me for my birthday',
+                  'I lost the necklace my parents gave me for my birthday',
+                  'I lost the necklace (which/that) my parents gave me for my birthday'
+                ],
+                display: 'I lost the necklace (which/that) my parents gave me for my birthday.',
+                strictPunctuation: true,
+                explanation: 'Defining; eliminamos el pronombre repetido «it» y podemos usar «which/that» u omitirlo.'
+              },
+              {
+                num: 6,
+                original: '<strong>Une:</strong> "The girl is my cousin. She won the race."',
+                accepted: [
+                  'The girl who won the race is my cousin',
+                  'The girl that won the race is my cousin'
+                ],
+                display: 'The girl who / that won the race is my cousin.',
+                strictPunctuation: true,
+                explanation: 'Ejemplo A de la guía: pegamos «who / that won the race» justo detrás de «The girl» y quitamos «She».'
+              }
+            ]
+          },
+          {
+            id: 't3-fill',
+            type: 'fill',
+            letter: 'Bloque 2 · Dudas Clave de Examen',
+            title: 'WHOSE vs. WHO\'S y WHERE vs. WHICH con lugares (Ejercicios 7 al 12)',
+            instruction: 'Completa cada hueco eligiendo con precisión entre <strong>whose / who\'s</strong> o entre <strong>where / which (that)</strong>.',
+            items: [
+              {
+                num: 7,
+                parts: ['Look at the girl ', ' bag is blue and white.'],
+                gaps: [{ accepted: ['whose'], display: 'whose', width: 'w-sm' }],
+                explanation: 'Posesión + sustantivo («su bolso = whose bag») → «whose».'
+              },
+              {
+                num: 8,
+                parts: ['Look at the girl ', ' wearing a blue jacket today.'],
+                gaps: [{ accepted: ["who's", 'who is'], display: "who's (who is)", width: 'w-sm' }],
+                explanation: 'Contracción de «who is» («quien lleva puesta una chaqueta azul») → «who\'s».'
+              },
+              {
+                num: 9,
+                parts: ['The hotel ', ' we stayed last summer was right next to the beach.'],
+                gaps: [{ accepted: ['where'], display: 'where', width: 'w-sm' }],
+                explanation: 'Hablamos de lo que ocurre EN ese lugar («nos alojamos allí») → «where».'
+              },
+              {
+                num: 10,
+                parts: ['The hotel ', ' has a huge swimming pool is very expensive.'],
+                gaps: [{ accepted: ['which', 'that'], display: 'which (o that)', width: 'w-sm' }],
+                explanation: '«The hotel» es el SUJETO del verbo «has» → usamos «which» o «that» (nunca «where»).'
+              },
+              {
+                num: 11,
+                parts: ['The hotel ', ' we stayed in had an amazing view.'],
+                gaps: [{ accepted: ['which', 'that'], display: 'which (o that)', width: 'w-sm' }],
+                explanation: 'Al llevar la preposición «in» al final («stayed in»), usamos «which» o «that» (o lo omitimos).'
+              },
+              {
+                num: 12,
+                parts: ['Do you know the student ', ' phone is ringing in class?'],
+                gaps: [{ accepted: ['whose'], display: 'whose', width: 'w-sm' }],
+                explanation: 'Posesión + sustantivo («su teléfono = whose phone») → «whose».'
+              }
+            ]
+          },
+          {
+            id: 't3-error',
+            type: 'error',
+            letter: 'Bloque 3 · Detecta y Corrige el Error',
+            title: 'Caza las trampas reales de examen (Ejercicios 13 al 16)',
+            instruction: 'Paso 1: haz clic en el bloque erróneo de la frase. Paso 2: escribe la forma correcta de ese bloque.',
+            items: [
+              {
+                num: 13,
+                segments: ['My aunt,', 'that lives in Canada,', 'is a', 'famous writer.'],
+                wrongIndex: 1,
+                accepted: ['who lives in Canada', 'who lives in Canada,'],
+                display: 'who lives in Canada,',
+                explanation: 'Ejercicio 17 del cuaderno: entre comas (Non-Defining) está prohibido usar «that»; debe ser «who».'
+              },
+              {
+                num: 14,
+                segments: ['The hotel', 'where has', 'a big swimming pool', 'is very expensive.'],
+                wrongIndex: 1,
+                accepted: ['which has', 'that has'],
+                display: 'which / that has',
+                explanation: 'Ejercicio 18 del cuaderno: «The hotel» es sujeto del verbo «has», por lo que lleva «which / that».'
+              },
+              {
+                num: 15,
+                segments: ['The man', 'who he lives', 'next door', 'is very friendly.'],
+                wrongIndex: 1,
+                accepted: ['who lives', 'that lives'],
+                display: 'who lives',
+                explanation: 'Consejo de oro: elimina el pronombre repetido «he» tras el relativo «who».'
+              },
+              {
+                num: 16,
+                segments: ['The city', 'where I live there', 'is quiet', 'and safe.'],
+                wrongIndex: 1,
+                accepted: ['where I live'],
+                display: 'where I live',
+                explanation: 'Consejo de oro: «where» ya sustituye al lugar, así que eliminamos el adverbio repetido «there».'
+              }
+            ]
+          },
+          {
+            id: 't3-match',
+            type: 'match',
+            letter: 'Bloque 4',
+            title: 'Une con flechas SVG interactivas (Ejercicios 17 al 20)',
+            instruction: 'Relaciona cada pareja de frases simples (izquierda) con su unión correcta en una sola Relative Clause (derecha).',
+            pairs: [
+              {
+                num: 17,
+                leftId: 't3l17',
+                left: 'I met a woman. Her car was stolen.',
+                rightId: 't3r1',
+                right: 'I met a woman whose car was stolen.',
+                explanation: 'Sustituimos el posesivo «Her» por «whose».'
+              },
+              {
+                num: 18,
+                leftId: 't3l18',
+                left: 'She is the teacher. She helped me.',
+                rightId: 't3r2',
+                right: 'She is the teacher who / that helped me.',
+                explanation: 'Defining con persona como sujeto → «who / that» (eliminando «She»).'
+              },
+              {
+                num: 19,
+                leftId: 't3l19',
+                left: 'The dog belongs to Tom. It barked all night.',
+                rightId: 't3r3',
+                right: 'The dog which barked all night belongs to Tom.',
+                explanation: 'Defining pegada a su antecedente («The dog») con «which».'
+              },
+              {
+                num: 20,
+                leftId: 't3l20',
+                left: 'Rome is a historic city. My cousin lives there.',
+                rightId: 't3r4',
+                right: 'Rome, where my cousin lives, is a historic city.',
+                explanation: 'Nombre propio único → Non-Defining entre comas con «where» (eliminando «there»).'
+              }
+            ],
+            rightOrder: ['t3r3', 't3r1', 't3r4', 't3r2']
+          }
+        ]
+      },
+
+      /* -----------------------------------------------------------------------
+         PESTAÑA 4: ★ MIXTO + DESAFÍO EXAMEN B1 (20 EJERCICIOS)
+         ----------------------------------------------------------------------- */
+      tab4: {
+        id: 'tab4',
+        isExam: true,
+        title: '4. Mixto + Desafío Examen B1',
+        subtitle: '20 ejercicios integrados: Cloze Test "An Unforgettable Exchange Trip" (10 huecos) y 10 retos de examen nivel B1.',
+        total: 20,
+        accentClass: 'challenge-card',
+        blocks: [
+          {
+            id: 't4-cloze',
+            type: 'cloze',
+            letter: 'Bloque 1 · Cloze Test',
+            title: 'Texto en contexto: «An Unforgettable Exchange Trip» (Ejercicios 1 al 10)',
+            instruction: 'Completa los 10 huecos de la lectura con el relativo correcto: <strong>who, which, that, whose, where</strong> o <strong>when</strong> (fíjate en si hay comas).',
+            storyTitle: 'An Unforgettable Exchange Trip',
+            paragraphs: [
+              [
+                { text: 'Last autumn was the time ' },
+                {
+                  num: 1,
+                  verb: 'tiempo',
+                  accepted: ['when'],
+                  display: 'when',
+                  width: 'w-xs',
+                  explanation: 'Hueco 1: Antecedente temporal («the time») → «when».'
+                },
+                { text: ' I travelled to Edinburgh for a school exchange programme. I stayed with a Scottish host family ' },
+                {
+                  num: 2,
+                  verb: 'posesión',
+                  accepted: ['whose'],
+                  display: 'whose',
+                  width: 'w-xs',
+                  explanation: 'Hueco 2: Posesión seguida de sustantivo («cuya casa = whose house») → «whose».'
+                },
+                { text: ' house was right next to a historic park. My host brother, ' },
+                {
+                  num: 3,
+                  verb: 'persona · entre comas',
+                  accepted: ['who'],
+                  display: 'who',
+                  width: 'w-xs',
+                  explanation: 'Hueco 3: Persona en oración Non-Defining entre comas → «who» (prohibido «that»).'
+                },
+                { text: ' plays the guitar in a local band, introduced me to all his friends on the very first day. Together we visited Edinburgh Castle, ' },
+                {
+                  num: 4,
+                  verb: 'cosa/monumento · entre comas',
+                  accepted: ['which'],
+                  display: 'which',
+                  width: 'w-xs',
+                  explanation: 'Hueco 4: Monumento único en Non-Defining entre comas → «which» (prohibido «that»).'
+                },
+                { text: ' stands on top of a huge volcanic rock.' }
+              ],
+              [
+                { text: 'Every morning we walked to the academy ' },
+                {
+                  num: 5,
+                  verb: 'lugar · acción allí',
+                  accepted: ['where'],
+                  display: 'where',
+                  width: 'w-xs',
+                  explanation: 'Hueco 5: Lugar («the academy») donde estudiábamos → «where».'
+                },
+                { text: ' we had our English lessons. Our teacher was a patient woman ' },
+                {
+                  num: 6,
+                  verb: 'persona · sin comas',
+                  accepted: ['who', 'that'],
+                  display: 'who / that',
+                  width: 'w-sm',
+                  explanation: 'Hueco 6: Persona en Defining (sin comas) → «who» o «that».'
+                },
+                { text: ' encouraged us to speak without fear of making mistakes. On Friday afternoon we explored a cosy bookshop ' },
+                {
+                  num: 7,
+                  verb: 'lugar como sujeto de verbo',
+                  accepted: ['which', 'that'],
+                  display: 'which / that',
+                  width: 'w-sm',
+                  explanation: 'Hueco 7: ¡Trampa de examen! «The bookshop» es el SUJETO del verbo «sold», así que usamos «which» o «that» (no «where»).'
+                },
+                { text: ' sold rare second-hand novels. I bought a detective story ' },
+                {
+                  num: 8,
+                  verb: 'cosa · sin comas',
+                  accepted: ['which', 'that'],
+                  display: 'which / that',
+                  width: 'w-sm',
+                  explanation: 'Hueco 8: Cosa («a detective story») en Defining → «which» o «that».'
+                },
+                { text: ' I finished on the flight back home. I will never forget the people ' },
+                {
+                  num: 9,
+                  verb: 'personas · sin comas',
+                  accepted: ['who', 'that'],
+                  display: 'who / that',
+                  width: 'w-sm',
+                  explanation: 'Hueco 9: Personas («the people») en Defining → «who» o «that».'
+                },
+                { text: ' made that week the best experience of my life, and I still keep the silver bookmark ' },
+                {
+                  num: 10,
+                  verb: 'cosa · sin comas',
+                  accepted: ['which', 'that'],
+                  display: 'which / that',
+                  width: 'w-sm',
+                  explanation: 'Hueco 10: Cosa («the silver bookmark») en Defining → «which» o «that».'
+                },
+                { text: ' my host family gave me at the airport.' }
+              ]
+            ]
+          },
+          {
+            id: 't4-challenge',
+            type: 'challenge_group',
+            letter: '★ Desafío B1 · Nivel Superior',
+            title: 'Bloque 2 — ★ Desafío Avanzado · Nivel B1 (Ejercicios 11 al 20)',
+            instruction: 'Supera el reto B1: <strong>doble hueco</strong> (ambos deben ser correctos para sumar el punto), <strong>unión de frases nivel B1</strong> y <strong>traducciones de examen</strong>.',
+            doubleGapItems: [
+              {
+                num: 11,
+                parts: ['The café ', ' we met yesterday is the same place ', ' has the best cheesecake in town.'],
+                gaps: [
+                  { accepted: ['where'], display: 'where', width: 'w-xs' },
+                  { accepted: ['which', 'that'], display: 'which / that', width: 'w-sm' }
+                ],
+                explanation: 'Hueco 1: acción en ese lugar («we met») → «where». Hueco 2: el lugar es sujeto del verbo «has» → «which / that».'
+              },
+              {
+                num: 12,
+                parts: ['My uncle Thomas, ', ' lives in Dublin, has a neighbour ', ' daughter is an Olympic swimmer.'],
+                gaps: [
+                  { accepted: ['who'], display: 'who', width: 'w-xs' },
+                  { accepted: ['whose'], display: 'whose', width: 'w-xs' }
+                ],
+                explanation: 'Hueco 1: Non-Defining entre comas (persona) → «who» (prohibido «that»). Hueco 2: posesión («whose daughter») → «whose».'
+              },
+              {
+                num: 13,
+                parts: ['Do you remember the summer ', ' we visited Oxford, ', ' is famous for its historic university?'],
+                gaps: [
+                  { accepted: ['when'], display: 'when', width: 'w-xs' },
+                  { accepted: ['which'], display: 'which', width: 'w-xs' }
+                ],
+                explanation: 'Hueco 1: tiempo («the summer») → «when». Hueco 2: ciudad única tras coma (Non-Defining) → «which» (prohibido «that»).'
+              },
+              {
+                num: 14,
+                parts: ['That\'s the student ', ' presenting the project today and ', ' essay won the national award.'],
+                gaps: [
+                  { accepted: ["who's", 'who is'], display: "who's (who is)", width: 'w-sm' },
+                  { accepted: ['whose'], display: 'whose', width: 'w-xs' }
+                ],
+                explanation: 'Hueco 1: contracción «who is» («who\'s presenting») → «who\'s». Hueco 2: posesión («cuyo ensayo = whose essay») → «whose».'
+              }
+            ],
+            transformItems: [
+              {
+                num: 15,
+                original: '<strong>Une en una sola frase (Defining):</strong> "The museum is closed on Mondays. We wanted to visit it."',
+                accepted: [
+                  'The museum which we wanted to visit is closed on Mondays',
+                  'The museum that we wanted to visit is closed on Mondays',
+                  'The museum we wanted to visit is closed on Mondays',
+                  'The museum (which/that) we wanted to visit is closed on Mondays'
+                ],
+                display: 'The museum (which/that) we wanted to visit is closed on Mondays.',
+                strictPunctuation: true,
+                explanation: 'Defining pegada a «The museum», eliminando el objeto repetido «it». Se puede omitir «which/that».'
+              },
+              {
+                num: 16,
+                original: '<strong>Une en una sola frase (Non-Defining):</strong> "Cervantes wrote Don Quixote. He was born in Alcalá de Henares."',
+                accepted: [
+                  'Cervantes, who was born in Alcalá de Henares, wrote Don Quixote',
+                  'Cervantes, who wrote Don Quixote, was born in Alcalá de Henares'
+                ],
+                display: 'Cervantes, who was born in Alcalá de Henares, wrote Don Quixote.',
+                strictPunctuation: true,
+                explanation: 'Nombre propio único → Non-Defining entre comas con «who» (prohibido «that»).'
+              },
+              {
+                num: 17,
+                original: '<strong>Une en una sola frase usando «whose»:</strong> "I spoke to the manager. His office is on the third floor."',
+                accepted: ['I spoke to the manager whose office is on the third floor'],
+                display: 'I spoke to the manager whose office is on the third floor.',
+                strictPunctuation: true,
+                explanation: 'Sustituimos el posesivo «His» por «whose»: «whose office is on the third floor».'
+              }
+            ],
+            translateItems: [
+              {
+                num: 18,
+                prompt: 'El libro que estoy leyendo es muy interesante.',
+                accepted: [
+                  'The book which I am reading is very interesting',
+                  'The book that I am reading is very interesting',
+                  'The book I am reading is very interesting',
+                  "The book which I'm reading is very interesting",
+                  "The book that I'm reading is very interesting",
+                  "The book I'm reading is very interesting",
+                  'The book (which/that) I am reading is very interesting'
+                ],
+                display: 'The book (which / that) I am reading is very interesting.',
+                explanation: 'Ejercicio 19 del cuaderno: Defining (sin comas); el relativo puede omitirse porque sigue el sujeto «I».'
+              },
+              {
+                num: 19,
+                prompt: 'Mi hermano, que vive en Roma, es arquitecto.',
+                accepted: [
+                  'My brother, who lives in Rome, is an architect',
+                  'My brother, who lives in Rome, is a architect'
+                ],
+                display: 'My brother, who lives in Rome, is an architect.',
+                strictPunctuation: true,
+                explanation: 'Non-Defining entre comas con «who» (prohibido «that») y artículo indefinido «an architect».'
+              },
+              {
+                num: 20,
+                prompt: 'El hotel que tiene una piscina grande es muy caro.',
+                accepted: [
+                  'The hotel which has a big swimming pool is very expensive',
+                  'The hotel that has a big swimming pool is very expensive',
+                  'The hotel which has a large swimming pool is very expensive',
+                  'The hotel that has a large swimming pool is very expensive',
+                  'The hotel which has a big pool is very expensive',
+                  'The hotel that has a big pool is very expensive'
+                ],
+                display: 'The hotel which / that has a big swimming pool is very expensive.',
+                explanation: 'Como «The hotel» es el sujeto del verbo «has», usamos «which» o «that» (nunca «where»).'
+              }
+            ]
+          }
+        ]
+      }
+    };
+
+    /* =========================================================================
+       3. ESTADO GLOBAL DE LA APLICACIÓN
+       ========================================================================= */
+    const appState = {
+      activeTab: 'theory',
+      scores: {
+        tab1: null,
+        tab2: null,
+        tab3: null,
+        tab4: null
+      },
+      matches: {},  // { blockId: { selectedLeft, links: {}, graded, results: {} } }
+      builds: {},   // { key: { placed: [] } }
+      errors: {},   // { key: { selectedSeg: null | number } }
+      classify: {}, // { key: null | string }
+      pendingReset: null
+    };
+
+    const resizeObservers = [];
+
+    /* =========================================================================
+       4. RENDERIZADO DINÁMICO DE LAS 4 PESTAÑAS DE PRÁCTICA
+       ========================================================================= */
+    function renderSection(sectionId) {
+      const sec = SECTIONS_DATA[sectionId];
+      const container = document.getElementById(`panel-${sectionId}`);
+      if (!sec || !container) return;
+
+      const headerBadge = sec.isExam
+        ? `<span class="gold-badge">★ Desafío B1 · Nivel Superior</span>`
+        : '';
+
+      let html = `
+        <div class="card ${sec.accentClass}">
+          <div class="section-header-row">
+            <div>
+              ${headerBadge}
+              <h2 class="section-title">${sec.title}</h2>
+              <p class="lead-text" style="margin-top: 0.35rem;">${sec.subtitle}</p>
+            </div>
+            <div class="count-pill">📝 ${sec.total} ejercicios</div>
+          </div>
+        </div>
+      `;
+
+      sec.blocks.forEach(block => {
+        html += renderBlock(sectionId, block);
+      });
+
+      html += `
+        <div class="card action-bar">
+          <div class="action-bar-top">
+            <div style="font-size: 0.88rem; color: var(--muted);">
+              <strong style="color: var(--navy);">¿Has terminado los ${sec.total} ejercicios?</strong> Pulsa para corregir y consultar tu nota sobre 10 y las explicaciones.
+            </div>
+            <div class="action-buttons">
+              <button type="button" class="btn btn-secondary" onclick="openResetModal('${sectionId}')">↺ Reiniciar sección</button>
+              <button type="button" class="btn btn-primary" onclick="gradeSection('${sectionId}')">✓ Corregir esta sección</button>
+            </div>
+          </div>
+          <div id="summary-${sectionId}" class="summary-card hidden"></div>
+        </div>
+      `;
+
+      container.innerHTML = html;
+
+      sec.blocks.forEach(block => {
+        if (block.type === 'match') {
+          initMatchBlock(block);
+        } else if (block.type === 'build') {
+          block.items.forEach(item => {
+            const key = `${sectionId}-build-${item.num}`;
+            appState.builds[key] = { placed: [] };
+            renderBuildExercise(sectionId, item);
+          });
+        } else if (block.type === 'error') {
+          block.items.forEach(item => {
+            appState.errors[`${sectionId}-err-${item.num}`] = { selectedSeg: null };
+          });
+        } else if (block.type === 'classify') {
+          block.items.forEach(item => {
+            appState.classify[`${sectionId}-cls-${item.num}`] = null;
+          });
+        }
+      });
+    }
+
+    function renderFillItemHTML(sectionId, item, isChallenge = false) {
+      const exId = `${sectionId}-ex-${item.num}`;
+      let sentenceHtml = '';
+      item.parts.forEach((part, idx) => {
+        sentenceHtml += `<span>${part}</span>`;
+        if (idx < item.gaps.length) {
+          const w = item.gaps[idx].width || 'w-md';
+          const placeholder = w === 'w-full' ? 'Escribe la oración completa...' : '...';
+          sentenceHtml += `<input type="text" id="${exId}-gap-${idx}" autocomplete="off" spellcheck="false" placeholder="${placeholder}" class="gap-input ${w}" aria-label="Ejercicio ${item.num} hueco ${idx + 1}" />`;
+        }
+      });
+
+      const itemCls = isChallenge ? 'exercise-item challenge-item' : 'exercise-item';
+      const numCls = isChallenge ? 'ex-num gold-num' : 'ex-num';
+
+      return `
+        <div id="${exId}" class="${itemCls}">
+          <div class="exercise-row">
+            <span class="${numCls}">${item.num}</span>
+            <div class="ex-body">
+              <div class="sentence-line">${sentenceHtml}</div>
+              <div id="${exId}-feedback" class="feedback-slot hidden"></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTransformItemHTML(sectionId, item, isChallenge = false) {
+      const exId = `${sectionId}-ex-${item.num}`;
+      const itemCls = isChallenge ? 'exercise-item challenge-item' : 'exercise-item';
+      const numCls = isChallenge ? 'ex-num gold-num' : 'ex-num';
+
+      return `
+        <div id="${exId}" class="${itemCls}">
+          <div class="exercise-row">
+            <span class="${numCls}">${item.num}</span>
+            <div class="ex-body">
+              <div class="transform-prompt">${item.original}</div>
+              <input type="text" id="${exId}-input" autocomplete="off" spellcheck="false" placeholder="Escribe la oración unida completa..." class="gap-input w-full" />
+              <div id="${exId}-feedback" class="feedback-slot hidden"></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTranslateItemHTML(sectionId, item, isChallenge = false) {
+      const exId = `${sectionId}-ex-${item.num}`;
+      const itemCls = isChallenge ? 'exercise-item challenge-item' : 'exercise-item';
+      const numCls = isChallenge ? 'ex-num gold-num' : 'ex-num';
+
+      return `
+        <div id="${exId}" class="${itemCls}">
+          <div class="exercise-row">
+            <span class="${numCls}">${item.num}</span>
+            <div class="ex-body stack-sm">
+              <p style="margin: 0; font-size: 0.94rem; font-weight: 600; color: var(--navy);">«${item.prompt}»</p>
+              <input type="text" id="${exId}-input" autocomplete="off" spellcheck="false" placeholder="Escribe la traducción en inglés..." class="gap-input w-full" />
+              <div id="${exId}-feedback" class="feedback-slot hidden" style="margin-top: 0.25rem;"></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBlock(sectionId, block) {
+      let bodyHtml = '';
+
+      if (block.type === 'fill') {
+        bodyHtml = `<div class="stack-md">${block.items.map(item => renderFillItemHTML(sectionId, item)).join('')}</div>`;
+      }
+
+      else if (block.type === 'transform') {
+        bodyHtml = `<div class="stack-md">${block.items.map(item => renderTransformItemHTML(sectionId, item, false)).join('')}</div>`;
+      }
+
+      else if (block.type === 'classify') {
+        bodyHtml = `<div class="classify-grid cols-2">`;
+        block.items.forEach(item => {
+          const exId = `${sectionId}-ex-${item.num}`;
+          const btnsHtml = block.options.map((opt, idx) => `
+            <button type="button" id="${exId}-opt-${idx}" data-val="${opt}" class="choice-btn"
+              onclick="selectClassify('${sectionId}', ${item.num}, ${idx})">${opt}</button>
+          `).join('');
+
+          bodyHtml += `
+            <div id="${exId}" class="classify-card">
+              <div class="classify-top">
+                <span class="ex-num">${item.num}</span>
+                <div class="classify-prompt">${item.prompt}</div>
+              </div>
+              <div class="classify-btns">${btnsHtml}</div>
+              <div id="${exId}-feedback" class="feedback-slot hidden" style="margin-top: 0;"></div>
+            </div>
+          `;
+        });
+        bodyHtml += `</div>`;
+      }
+
+      else if (block.type === 'match') {
+        const rightMap = {};
+        block.pairs.forEach(p => { rightMap[p.rightId] = p; });
+        const orderedRight = block.rightOrder.map(id => rightMap[id]);
+
+        bodyHtml = `
+          <div class="stack-md">
+            <div class="match-toolbar">
+              <span>💡 Pulsa una tarjeta de la <strong>izquierda</strong> y luego su pareja en la <strong>derecha</strong>. Pulsa de nuevo una tarjeta unida para deshacer o cambiar la flecha.</span>
+              <button type="button" class="btn-link" onclick="clearMatchBlock('${block.id}')">Limpiar flechas</button>
+            </div>
+
+            <div id="match-wrap-${block.id}" class="match-wrap">
+              <svg id="match-svg-${block.id}" class="match-svg">
+                <defs>
+                  <marker id="arrow-pending-${block.id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#C59B27" />
+                  </marker>
+                  <marker id="arrow-ok-${block.id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E8449" />
+                  </marker>
+                  <marker id="arrow-err-${block.id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#C0392B" />
+                  </marker>
+                </defs>
+                <g id="match-lines-${block.id}"></g>
+              </svg>
+
+              <div class="match-columns">
+                <div class="match-col">
+                  ${block.pairs.map(p => `
+                    <button type="button" id="left-${block.id}-${p.leftId}" data-left="${p.leftId}"
+                      class="match-card left-card" onclick="handleMatchLeftClick('${block.id}', '${p.leftId}')">
+                      <span class="match-badge">${p.num}</span>
+                      <span class="match-text">${p.left}</span>
+                    </button>
+                  `).join('')}
+                </div>
+                <div class="match-col">
+                  ${orderedRight.map((p, idx) => `
+                    <button type="button" id="right-${block.id}-${p.rightId}" data-right="${p.rightId}"
+                      class="match-card right-card" onclick="handleMatchRightClick('${block.id}', '${p.rightId}')">
+                      <span class="match-badge">${String.fromCharCode(65 + idx)}</span>
+                      <span class="match-text">${p.right}</span>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+
+            <div id="match-feedback-${block.id}" class="feedback-slot hidden stack-sm"></div>
+          </div>
+        `;
+      }
+
+      else if (block.type === 'build') {
+        bodyHtml = `<div class="stack-md">`;
+        block.items.forEach(item => {
+          const exId = `${sectionId}-ex-${item.num}`;
+          bodyHtml += `
+            <div id="${exId}" class="exercise-item">
+              <div class="exercise-row">
+                <span class="ex-num">${item.num}</span>
+                <div class="ex-body">
+                  <div class="build-header">
+                    <span class="build-label">Tu oración:</span>
+                    <button type="button" class="btn-link" onclick="clearBuildExercise('${sectionId}', ${item.num})">Limpiar frase</button>
+                  </div>
+                  <div id="${sectionId}-build-zone-${item.num}" class="build-zone"></div>
+                  <div id="${sectionId}-build-bank-${item.num}" class="build-bank"></div>
+                  <div id="${exId}-feedback" class="feedback-slot hidden"></div>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+        bodyHtml += `</div>`;
+      }
+
+      else if (block.type === 'error') {
+        bodyHtml = `<div class="stack-md">`;
+        block.items.forEach(item => {
+          const exId = `${sectionId}-ex-${item.num}`;
+          const segBtns = item.segments.map((seg, idx) => `
+            <button type="button" id="${exId}-seg-${idx}" class="err-seg-btn" onclick="selectErrorSegment('${sectionId}', ${item.num}, ${idx})">${seg}</button>
+          `).join('');
+
+          bodyHtml += `
+            <div id="${exId}" class="exercise-item">
+              <div class="exercise-row">
+                <span class="ex-num">${item.num}</span>
+                <div class="ex-body">
+                  <div class="error-segments">${segBtns}</div>
+                  <div class="error-fix-row">
+                    <label for="${exId}-fix"><strong>Corrección del bloque marcado:</strong></label>
+                    <input type="text" id="${exId}-fix" autocomplete="off" spellcheck="false" placeholder="Escribe la forma correcta..." class="gap-input w-md" />
+                  </div>
+                  <div id="${exId}-feedback" class="feedback-slot hidden"></div>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+        bodyHtml += `</div>`;
+      }
+
+      else if (block.type === 'translate') {
+        bodyHtml = `<div class="stack-md">${block.items.map(item => renderTranslateItemHTML(sectionId, item)).join('')}</div>`;
+      }
+
+      else if (block.type === 'cloze') {
+        const paraHtml = block.paragraphs.map(para => {
+          const inner = para.map(seg => {
+            if (seg.text !== undefined) return `<span>${seg.text}</span>`;
+            const w = seg.width || 'w-sm';
+            return `
+              <span class="cloze-unit">
+                <span class="cloze-num">${seg.num}</span>
+                <input type="text" id="${sectionId}-cloze-${seg.num}" autocomplete="off" spellcheck="false" placeholder="..." class="gap-input ${w}" aria-label="Hueco ${seg.num} (${seg.verb})" />
+                <span class="verb-hint">(${seg.verb})</span>
+              </span>
+            `;
+          }).join('');
+          return `<p class="cloze-paragraph">${inner}</p>`;
+        }).join('');
+
+        bodyHtml = `
+          <div class="stack-md">
+            <div class="cloze-paper">
+              <h4 class="cloze-title"><span>🏴󠁧󠁢󠁳󠁣󠁴󠁿</span><span>${block.storyTitle}</span></h4>
+              ${paraHtml}
+            </div>
+            <div id="${sectionId}-cloze-feedback" class="feedback-slot hidden stack-sm"></div>
+          </div>
+        `;
+      }
+
+      else if (block.type === 'challenge_group') {
+        bodyHtml = `
+          <div class="stack-md">
+            <div class="subblock-title">✦ Parte A · Doble hueco combinado (Ejercicios 11 al 14)</div>
+            <div class="stack-md">${block.doubleGapItems.map(item => renderFillItemHTML(sectionId, item, true)).join('')}</div>
+
+            <div class="subblock-title">✦ Parte B · Unión de frases nivel B1 (Ejercicios 15 al 17)</div>
+            <div class="stack-md">${block.transformItems.map(item => renderTransformItemHTML(sectionId, item, true)).join('')}</div>
+
+            <div class="subblock-title">✦ Parte C · Traducciones de examen ES → EN nivel B1 (Ejercicios 18 al 20)</div>
+            <div class="stack-md">${block.translateItems.map(item => renderTranslateItemHTML(sectionId, item, true)).join('')}</div>
+          </div>
+        `;
+      }
+
+      const isChallengeCard = block.type === 'challenge_group';
+      const wrapperCls = isChallengeCard ? 'card challenge-card' : 'card';
+      const pillHtml = isChallengeCard
+        ? `<span class="gold-badge">${block.letter}</span>`
+        : `<span class="eyebrow-pill" style="margin-bottom: 0.45rem;">${block.letter}</span>`;
+
+      return `
+        <div class="${wrapperCls}">
+          <div class="block-divider">
+            ${pillHtml}
+            <h3 class="card-title">${block.title}</h3>
+            <p style="margin: 0.35rem 0 0; font-size: 0.86rem; color: var(--muted);">${block.instruction}</p>
+          </div>
+          ${bodyHtml}
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       5. INTERACTIVIDAD: CLASIFICADOR, ERRORES, FLECHAS SVG Y WORD TILES
+       ========================================================================= */
+    function selectClassify(sectionId, num, optIdx) {
+      const exId = `${sectionId}-ex-${num}`;
+      const card = document.getElementById(exId);
+      const btn = document.getElementById(`${exId}-opt-${optIdx}`);
+      if (!card || !btn) return;
+      appState.classify[`${sectionId}-cls-${num}`] = btn.dataset.val;
+      card.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected', 'graded-ok', 'graded-err'));
+      btn.classList.add('selected');
+    }
+
+    function selectErrorSegment(sectionId, num, segIdx) {
+      appState.errors[`${sectionId}-err-${num}`] = { selectedSeg: segIdx };
+      const exId = `${sectionId}-ex-${num}`;
+      const card = document.getElementById(exId);
+      if (!card) return;
+      card.querySelectorAll('.err-seg-btn').forEach((btn, idx) => {
+        btn.classList.remove('selected', 'graded-ok', 'graded-err');
+        if (idx === segIdx) btn.classList.add('selected');
+      });
+    }
+
+    /* --- Flechas SVG --- */
+    function initMatchBlock(block) {
+      appState.matches[block.id] = {
+        selectedLeft: null,
+        links: {},
+        graded: false,
+        results: {}
+      };
+      const wrap = document.getElementById(`match-wrap-${block.id}`);
+      if (wrap && typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(() => drawMatchLines(block.id));
+        ro.observe(wrap);
+        resizeObservers.push(ro);
+      }
+    }
+
+    function handleMatchLeftClick(blockId, leftId) {
+      const st = appState.matches[blockId];
+      if (!st) return;
+      if (st.selectedLeft === leftId) {
+        st.selectedLeft = null;
+      } else if (st.links[leftId] && !st.selectedLeft) {
+        delete st.links[leftId];
+        st.selectedLeft = leftId;
+      } else {
+        st.selectedLeft = leftId;
+      }
+      st.graded = false;
+      updateMatchVisuals(blockId);
+    }
+
+    function handleMatchRightClick(blockId, rightId) {
+      const st = appState.matches[blockId];
+      if (!st) return;
+      if (st.selectedLeft) {
+        Object.keys(st.links).forEach(lId => {
+          if (st.links[lId] === rightId) delete st.links[lId];
+        });
+        st.links[st.selectedLeft] = rightId;
+        st.selectedLeft = null;
+        st.graded = false;
+        updateMatchVisuals(blockId);
+      } else {
+        const connectedLeft = Object.keys(st.links).find(lId => st.links[lId] === rightId);
+        if (connectedLeft) {
+          delete st.links[connectedLeft];
+          st.graded = false;
+          updateMatchVisuals(blockId);
+        }
+      }
+    }
+
+    function clearMatchBlock(blockId) {
+      const st = appState.matches[blockId];
+      if (!st) return;
+      st.selectedLeft = null;
+      st.links = {};
+      st.graded = false;
+      st.results = {};
+      const fb = document.getElementById(`match-feedback-${blockId}`);
+      if (fb) {
+        fb.innerHTML = '';
+        fb.classList.add('hidden');
+      }
+      updateMatchVisuals(blockId);
+    }
+
+    function updateMatchVisuals(blockId) {
+      const st = appState.matches[blockId];
+      const wrap = document.getElementById(`match-wrap-${blockId}`);
+      if (!st || !wrap) return;
+      const usedRights = new Set(Object.values(st.links));
+
+      wrap.querySelectorAll('.left-card').forEach(btn => {
+        const lId = btn.dataset.left;
+        btn.classList.remove('selected', 'linked', 'graded-ok', 'graded-err');
+        if (st.graded) {
+          btn.classList.add(st.results[lId] ? 'graded-ok' : 'graded-err');
+        } else if (st.selectedLeft === lId) {
+          btn.classList.add('selected');
+        } else if (st.links[lId]) {
+          btn.classList.add('linked');
+        }
+      });
+
+      wrap.querySelectorAll('.right-card').forEach(btn => {
+        const rId = btn.dataset.right;
+        btn.classList.remove('linked', 'graded-ok', 'graded-err');
+        if (st.graded) {
+          const linkedLeft = Object.keys(st.links).find(lId => st.links[lId] === rId);
+          if (linkedLeft) {
+            btn.classList.add(st.results[linkedLeft] ? 'graded-ok' : 'graded-err');
+          }
+        } else if (usedRights.has(rId)) {
+          btn.classList.add('linked');
+        }
+      });
+
+      drawMatchLines(blockId);
+    }
+
+    function drawMatchLines(blockId) {
+      const st = appState.matches[blockId];
+      const wrap = document.getElementById(`match-wrap-${blockId}`);
+      const group = document.getElementById(`match-lines-${blockId}`);
+      if (!st || !wrap || !group) return;
+
+      const wrapRect = wrap.getBoundingClientRect();
+      if (wrapRect.width === 0 || wrapRect.height === 0) return;
+
+      group.innerHTML = '';
+
+      Object.entries(st.links).forEach(([leftId, rightId]) => {
+        const leftEl = document.getElementById(`left-${blockId}-${leftId}`);
+        const rightEl = document.getElementById(`right-${blockId}-${rightId}`);
+        if (!leftEl || !rightEl) return;
+
+        const lRect = leftEl.getBoundingClientRect();
+        const rRect = rightEl.getBoundingClientRect();
+
+        const x1 = lRect.right - wrapRect.left;
+        const y1 = lRect.top + lRect.height / 2 - wrapRect.top;
+        const x2 = rRect.left - wrapRect.left - 3;
+        const y2 = rRect.top + rRect.height / 2 - wrapRect.top;
+
+        const dx = Math.max(22, (x2 - x1) * 0.45);
+        const pathData = `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
+
+        let color = '#C59B27';
+        let marker = `arrow-pending-${blockId}`;
+        if (st.graded) {
+          if (st.results[leftId]) {
+            color = '#1E8449';
+            marker = `arrow-ok-${blockId}`;
+          } else {
+            color = '#C0392B';
+            marker = `arrow-err-${blockId}`;
+          }
+        }
+
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', pathData);
+        path.setAttribute('fill', 'none');
+        path.setAttribute('stroke', color);
+        path.setAttribute('stroke-width', '2.6');
+        path.setAttribute('stroke-linecap', 'round');
+        path.setAttribute('marker-end', `url(#${marker})`);
+        group.appendChild(path);
+
+        const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        dot.setAttribute('cx', x1);
+        dot.setAttribute('cy', y1);
+        dot.setAttribute('r', '3.5');
+        dot.setAttribute('fill', color);
+        group.appendChild(dot);
+      });
+    }
+
+    function redrawAllMatches() {
+      Object.keys(appState.matches).forEach(drawMatchLines);
+    }
+
+    /* --- Word Tiles --- */
+    function renderBuildExercise(sectionId, item) {
+      const key = `${sectionId}-build-${item.num}`;
+      const st = appState.builds[key];
+      const zone = document.getElementById(`${sectionId}-build-zone-${item.num}`);
+      const bank = document.getElementById(`${sectionId}-build-bank-${item.num}`);
+      if (!st || !zone || !bank) return;
+
+      if (st.placed.length === 0) {
+        zone.innerHTML = `<span class="build-placeholder">Haz clic en las palabras de abajo para construir la frase...</span>`;
+      } else {
+        zone.innerHTML = st.placed.map((wordIdx, pos) => `
+          <button type="button" class="word-tile tile-placed" onclick="removeWordTile('${sectionId}', ${item.num}, ${pos})">
+            ${item.words[wordIdx]}
+          </button>
+        `).join('');
+      }
+
+      bank.innerHTML = item.words.map((word, idx) => {
+        const used = st.placed.includes(idx);
+        return `
+          <button type="button" class="word-tile tile-bank" ${used ? 'disabled' : ''} onclick="addWordTile('${sectionId}', ${item.num}, ${idx})">
+            ${word}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function findBuildItem(sectionId, num) {
+      const sec = SECTIONS_DATA[sectionId];
+      for (const b of sec.blocks) {
+        if (b.type === 'build') {
+          const found = b.items.find(i => i.num === num);
+          if (found) return found;
+        }
+      }
+      return null;
+    }
+
+    function addWordTile(sectionId, num, wordIdx) {
+      const key = `${sectionId}-build-${num}`;
+      const st = appState.builds[key];
+      const item = findBuildItem(sectionId, num);
+      if (!st || !item || st.placed.includes(wordIdx)) return;
+      st.placed.push(wordIdx);
+      renderBuildExercise(sectionId, item);
+    }
+
+    function removeWordTile(sectionId, num, pos) {
+      const key = `${sectionId}-build-${num}`;
+      const st = appState.builds[key];
+      const item = findBuildItem(sectionId, num);
+      if (!st || !item) return;
+      st.placed.splice(pos, 1);
+      renderBuildExercise(sectionId, item);
+    }
+
+    function clearBuildExercise(sectionId, num) {
+      const key = `${sectionId}-build-${num}`;
+      const item = findBuildItem(sectionId, num);
+      if (!appState.builds[key] || !item) return;
+      appState.builds[key].placed = [];
+      renderBuildExercise(sectionId, item);
+    }
+
+    /* =========================================================================
+       6. CORRECCIÓN INTELIGENTE BAJO DEMANDA
+       ========================================================================= */
+    function renderFeedbackBox(isCorrect, correctDisplay, explanation, extraTip = '', gapBreakdown = null, prefix = '') {
+      if (isCorrect) {
+        return `
+          <div class="fb-ok">
+            <span class="fb-icon fb-icon-ok">✓</span>
+            <span>${prefix ? `<strong>${prefix}:</strong> ` : ''}¡Correcto! ${correctDisplay ? `(${correctDisplay})` : 'Muy bien hecho.'}</span>
+          </div>
+        `;
+      }
+
+      let breakdownHtml = '';
+      if (Array.isArray(gapBreakdown) && gapBreakdown.length > 1) {
+        breakdownHtml = `
+          <div class="fb-gap-list">
+            ${gapBreakdown.map(g => `
+              <span class="fb-gap-pill ${g.ok ? 'ok' : 'err'}">
+                ${g.label}: ${g.ok ? '✓ correcto' : `✕ esperado «${g.display}»`}
+              </span>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="fb-err">
+          <div class="fb-err-head">
+            <span class="fb-icon fb-icon-err">✕</span>
+            <div>
+              ${prefix ? `<strong>${prefix} — </strong>` : ''}Respuesta correcta: <span class="fb-answer">${correctDisplay}</span>
+            </div>
+          </div>
+          ${breakdownHtml}
+          ${extraTip ? `<div class="fb-tip">${extraTip}</div>` : ''}
+          <div class="fb-expl"><strong>Explicación:</strong> ${explanation}</div>
+        </div>
+      `;
+    }
+
+    function setCardStatus(el, isCorrect) {
+      if (!el) return;
+      el.classList.remove('is-correct', 'is-wrong');
+      el.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
+    }
+
+    function gradeFillItem(sectionId, item) {
+      const exId = `${sectionId}-ex-${item.num}`;
+      const card = document.getElementById(exId);
+      const fb = document.getElementById(`${exId}-feedback`);
+      let allOk = true;
+      let combined = '';
+      let hasStrictPunct = false;
+      const breakdown = [];
+
+      item.gaps.forEach((gap, idx) => {
+        const input = document.getElementById(`${exId}-gap-${idx}`);
+        const val = input ? input.value : '';
+        combined += ' ' + val;
+        if (gap.strictPunctuation) hasStrictPunct = true;
+        const ok = isMatchAny(val, gap.accepted, Boolean(gap.strictPunctuation));
+        if (!ok) allOk = false;
+        breakdown.push({ label: `Hueco ${idx + 1}`, ok, display: gap.display });
+        if (input) {
+          input.classList.remove('input-ok', 'input-err');
+          input.classList.add(ok ? 'input-ok' : 'input-err');
+        }
+      });
+
+      setCardStatus(card, allOk);
+      const displayAns = item.gaps.map(g => g.display).join(' / ');
+      const tip = allOk ? '' : getDiagnosticTip(combined.trim(), displayAns, hasStrictPunct);
+      if (fb) {
+        fb.innerHTML = renderFeedbackBox(allOk, displayAns, item.explanation, tip, breakdown);
+        fb.classList.remove('hidden');
+      }
+      return allOk ? 1 : 0;
+    }
+
+    function gradeInputItem(sectionId, item) {
+      const exId = `${sectionId}-ex-${item.num}`;
+      const card = document.getElementById(exId);
+      const input = document.getElementById(`${exId}-input`);
+      const fb = document.getElementById(`${exId}-feedback`);
+      const val = input ? input.value : '';
+      const ok = isMatchAny(val, item.accepted, Boolean(item.strictPunctuation));
+
+      if (input) {
+        input.classList.remove('input-ok', 'input-err');
+        input.classList.add(ok ? 'input-ok' : 'input-err');
+      }
+
+      setCardStatus(card, ok);
+      const tip = ok ? '' : getDiagnosticTip(val, item.display, Boolean(item.strictPunctuation));
+      if (fb) {
+        fb.innerHTML = renderFeedbackBox(ok, item.display, item.explanation, tip);
+        fb.classList.remove('hidden');
+      }
+      return ok ? 1 : 0;
+    }
+
+    function gradeSection(sectionId) {
+      const sec = SECTIONS_DATA[sectionId];
+      if (!sec) return;
+
+      let score = 0;
+      const total = sec.total;
+
+      sec.blocks.forEach(block => {
+        if (block.type === 'fill') {
+          block.items.forEach(item => { score += gradeFillItem(sectionId, item); });
+        }
+
+        else if (block.type === 'transform') {
+          block.items.forEach(item => { score += gradeInputItem(sectionId, item); });
+        }
+
+        else if (block.type === 'classify') {
+          block.items.forEach(item => {
+            const key = `${sectionId}-cls-${item.num}`;
+            const exId = `${sectionId}-ex-${item.num}`;
+            const card = document.getElementById(exId);
+            const fb = document.getElementById(`${exId}-feedback`);
+            const chosen = appState.classify[key];
+            const ok = chosen === item.answer;
+
+            card.querySelectorAll('.choice-btn').forEach(b => {
+              b.classList.remove('selected', 'graded-ok', 'graded-err');
+              if (b.dataset.val === item.answer) {
+                b.classList.add('graded-ok');
+              } else if (b.dataset.val === chosen && !ok) {
+                b.classList.add('graded-err');
+              }
+            });
+
+            if (ok) score++;
+            setCardStatus(card, ok);
+            const tip = chosen ? '' : 'No has seleccionado ninguna opción.';
+            if (fb) {
+              fb.innerHTML = renderFeedbackBox(ok, item.answer, item.explanation, tip);
+              fb.classList.remove('hidden');
+            }
+          });
+        }
+
+        else if (block.type === 'match') {
+          const st = appState.matches[block.id];
+          const fb = document.getElementById(`match-feedback-${block.id}`);
+          st.selectedLeft = null;
+          st.graded = true;
+          st.results = {};
+
+          let fbHtml = '';
+          block.pairs.forEach(pair => {
+            const chosen = st.links[pair.leftId];
+            const ok = chosen === pair.rightId;
+            st.results[pair.leftId] = ok;
+            if (ok) score++;
+
+            if (ok) {
+              fbHtml += renderFeedbackBox(true, '', '', '', null, `Ej. ${pair.num}`);
+            } else {
+              const tip = chosen ? '' : 'No has unido esta tarjeta con ninguna opción de la derecha.';
+              fbHtml += renderFeedbackBox(false, `${pair.left} → ${pair.right}`, pair.explanation, tip, null, `Ej. ${pair.num}`);
+            }
+          });
+
+          updateMatchVisuals(block.id);
+          if (fb) {
+            fb.innerHTML = fbHtml;
+            fb.classList.remove('hidden');
+          }
+        }
+
+        else if (block.type === 'build') {
+          block.items.forEach(item => {
+            const key = `${sectionId}-build-${item.num}`;
+            const exId = `${sectionId}-ex-${item.num}`;
+            const card = document.getElementById(exId);
+            const fb = document.getElementById(`${exId}-feedback`);
+            const placed = appState.builds[key]?.placed || [];
+            const sentence = placed.map(idx => item.words[idx]).join(' ');
+            const ok = isMatchAny(sentence, item.accepted, Boolean(item.strictPunctuation));
+
+            if (ok) score++;
+            setCardStatus(card, ok);
+            const tip = ok || placed.length > 0 ? '' : 'Has dejado la frase sin ordenar.';
+            if (fb) {
+              fb.innerHTML = renderFeedbackBox(ok, item.display, item.explanation, tip);
+              fb.classList.remove('hidden');
+            }
+          });
+        }
+
+        else if (block.type === 'error') {
+          block.items.forEach(item => {
+            const key = `${sectionId}-err-${item.num}`;
+            const exId = `${sectionId}-ex-${item.num}`;
+            const card = document.getElementById(exId);
+            const input = document.getElementById(`${exId}-fix`);
+            const fb = document.getElementById(`${exId}-feedback`);
+
+            const chosenSeg = appState.errors[key]?.selectedSeg;
+            const segOk = chosenSeg === item.wrongIndex;
+            const fixVal = input ? input.value : '';
+            const fixOk = isMatchAny(fixVal, item.accepted);
+            const bothOk = segOk && fixOk;
+
+            card.querySelectorAll('.err-seg-btn').forEach((btn, idx) => {
+              btn.classList.remove('selected', 'graded-ok', 'graded-err');
+              if (idx === item.wrongIndex) {
+                btn.classList.add('graded-ok');
+              } else if (idx === chosenSeg && !segOk) {
+                btn.classList.add('graded-err');
+              }
+            });
+
+            if (input) {
+              input.classList.remove('input-ok', 'input-err');
+              input.classList.add(fixOk ? 'input-ok' : 'input-err');
+            }
+
+            if (bothOk) score++;
+            setCardStatus(card, bothOk);
+
+            const breakdown = [
+              { label: 'Paso 1 (Bloque erróneo)', ok: segOk, display: item.segments[item.wrongIndex] },
+              { label: 'Paso 2 (Corrección)', ok: fixOk, display: item.display }
+            ];
+            let tip = '';
+            if (chosenSeg === null || chosenSeg === undefined) {
+              tip = 'Haz clic primero en el bloque de la frase que contiene el error.';
+            } else if (!fixVal.trim()) {
+              tip = 'Has marcado el bloque, pero te falta escribir la corrección en el campo de texto.';
+            } else if (!fixOk) {
+              tip = getDiagnosticTip(fixVal, item.display);
+            }
+
+            if (fb) {
+              fb.innerHTML = renderFeedbackBox(bothOk, `«${item.segments[item.wrongIndex]}» → ${item.display}`, item.explanation, tip, breakdown);
+              fb.classList.remove('hidden');
+            }
+          });
+        }
+
+        else if (block.type === 'translate') {
+          block.items.forEach(item => { score += gradeInputItem(sectionId, item); });
+        }
+
+        else if (block.type === 'cloze') {
+          const fbContainer = document.getElementById(`${sectionId}-cloze-feedback`);
+          let fbHtml = '';
+
+          block.paragraphs.forEach(para => {
+            para.forEach(seg => {
+              if (!seg.num) return;
+              const input = document.getElementById(`${sectionId}-cloze-${seg.num}`);
+              const val = input ? input.value : '';
+              const ok = isMatchAny(val, seg.accepted);
+
+              if (input) {
+                input.classList.remove('input-ok', 'input-err');
+                input.classList.add(ok ? 'input-ok' : 'input-err');
+              }
+
+              if (ok) {
+                score++;
+                fbHtml += renderFeedbackBox(true, seg.display, '', '', null, `Hueco ${seg.num}`);
+              } else {
+                const tip = getDiagnosticTip(val, seg.display);
+                fbHtml += renderFeedbackBox(false, seg.display, seg.explanation, tip, null, `Hueco ${seg.num} (${seg.verb})`);
+              }
+            });
+          });
+
+          if (fbContainer) {
+            fbContainer.innerHTML = fbHtml;
+            fbContainer.classList.remove('hidden');
+          }
+        }
+
+        else if (block.type === 'challenge_group') {
+          block.doubleGapItems.forEach(item => { score += gradeFillItem(sectionId, item); });
+          block.transformItems.forEach(item => { score += gradeInputItem(sectionId, item); });
+          block.translateItems.forEach(item => { score += gradeInputItem(sectionId, item); });
+        }
+      });
+
+      appState.scores[sectionId] = score;
+      showSectionSummary(sectionId, score, total);
+      updateGlobalProgress();
+
+      const summaryEl = document.getElementById(`summary-${sectionId}`);
+      if (summaryEl) {
+        summaryEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function showSectionSummary(sectionId, score, total) {
+      const el = document.getElementById(`summary-${sectionId}`);
+      if (!el) return;
+
+      const pct = Math.round((score / total) * 100);
+      const grade10 = ((score / total) * 10).toFixed(1).replace('.0', '');
+      let cls = 'lvl-mid';
+      let barBg = 'linear-gradient(90deg, #C59B27, #E3C565)';
+      let message = '¡Buen progreso! Revisa las explicaciones en rojo (especialmente comas, prohibición de «that» en Non-Defining y palabras repetidas) y vuelve a intentarlo.';
+
+      if (pct >= 90) {
+        cls = 'lvl-high';
+        barBg = 'linear-gradient(90deg, #2D5A4C, #1E8449)';
+        message = '¡Sobresaliente, nivel Wisdom Corner Academy! Dominas las Relative Clauses con total precisión.';
+      } else if (pct >= 70) {
+        cls = 'lvl-good';
+        barBg = 'linear-gradient(90deg, #2D5A4C, #3C7362)';
+        message = '¡Muy buen resultado! Repasa los pequeños detalles fallados para alcanzar el 10.';
+      } else if (pct < 50) {
+        cls = 'lvl-low';
+        barBg = 'linear-gradient(90deg, #C0392B, #C59B27)';
+        message = 'Te recomendamos repasar la «Guía de Teoría» (tabla de relativos, Defining vs. Non-Defining y trampas de examen) antes de repetirlo.';
+      }
+
+      el.className = `summary-card ${cls}`;
+      el.innerHTML = `
+        <div class="summary-top">
+          <div>
+            <div style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.85;">Resultado de la sección</div>
+            <div class="summary-score">
+              ${score} / ${total} aciertos
+              <span class="summary-grade-pill">Nota: ${grade10} / 10 (${pct}%)</span>
+            </div>
+          </div>
+          <p class="summary-msg">${message}</p>
+        </div>
+        <div class="summary-bar-track">
+          <div class="summary-bar-fill" style="width: ${pct}%; background: ${barBg};"></div>
+        </div>
+      `;
+    }
+
+    function updateGlobalProgress() {
+      const ids = ['tab1', 'tab2', 'tab3', 'tab4'];
+      const grandTotal = 80;
+      let totalCorrect = 0;
+
+      ids.forEach(id => {
+        const sc = appState.scores[id];
+        const max = SECTIONS_DATA[id].total;
+        const badge = document.getElementById(`badge-${id}`);
+
+        if (sc !== null) {
+          totalCorrect += sc;
+          if (badge) {
+            badge.textContent = `${sc}/${max}`;
+            badge.classList.remove('graded-high', 'graded-mid');
+            badge.classList.add(sc / max >= 0.7 ? 'graded-high' : 'graded-mid');
+          }
+        } else if (badge) {
+          badge.textContent = `0/${max}`;
+          badge.classList.remove('graded-high', 'graded-mid');
+        }
+      });
+
+      const pct = Math.round((totalCorrect / grandTotal) * 100);
+      document.getElementById('global-score-text').textContent = `${totalCorrect} / ${grandTotal}`;
+      document.getElementById('global-percent').textContent = `${pct}%`;
+      document.getElementById('global-progress-bar').style.width = `${pct}%`;
+    }
+
+    /* =========================================================================
+       7. MODAL DE REINICIO Y NAVEGACIÓN POR PESTAÑAS
+       ========================================================================= */
+    function openResetModal(sectionId) {
+      appState.pendingReset = sectionId;
+      document.getElementById('reset-modal').classList.add('open');
+    }
+
+    function closeResetModal() {
+      appState.pendingReset = null;
+      document.getElementById('reset-modal').classList.remove('open');
+    }
+
+    function confirmResetSection() {
+      const id = appState.pendingReset;
+      closeResetModal();
+      if (!id) return;
+
+      appState.scores[id] = null;
+      renderSection(id);
+      updateGlobalProgress();
+      requestAnimationFrame(redrawAllMatches);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchTab(tabId) {
+      appState.activeTab = tabId;
+
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === `panel-${tabId}`);
+      });
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      requestAnimationFrame(() => {
+        redrawAllMatches();
+        setTimeout(redrawAllMatches, 120);
+      });
+    }
+
+    /* =========================================================================
+       8. INICIALIZACIÓN
+       ========================================================================= */
+    document.addEventListener('DOMContentLoaded', () => {
+      renderSection('tab1');
+      renderSection('tab2');
+      renderSection('tab3');
+      renderSection('tab4');
+      updateGlobalProgress();
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById('modal-cancel').addEventListener('click', closeResetModal);
+      document.getElementById('modal-confirm').addEventListener('click', confirmResetSection);
+      document.getElementById('reset-modal').addEventListener('click', e => {
+        if (e.target.id === 'reset-modal') closeResetModal();
+      });
+
+      window.addEventListener('resize', () => {
+        requestAnimationFrame(redrawAllMatches);
+      });
+    });
+  </script>
+</body>
+</html>
